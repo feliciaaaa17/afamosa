@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Famosa — XR Heritage Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #f3ece0;
+      --bg-card: #f8f3ea;
+      --bg-card-hover: #efe6d6;
+      --brown-dark: #4f311c;
+      --brown-deep: #3b2313;
+      --brown-mid: #6d472c;
+      --brown-muted: #7e6c5a;
+      --gold-line: #b99e77;
+      --border-tan: #d8cbb8;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #1a1512;
+      color: var(--brown-deep);
+      font-family: var(--sans);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= SCREEN 1: MAIN MENU ================= */
+    #main-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px 22px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 252, 245, 0.72), transparent 65%),
+        var(--bg-parchment);
+      border: 8px solid #1f1916;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 768px) {
+      #main-menu {
+        padding: 28px 36px 28px;
+      }
+    }
+
+    .menu-header-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+    }
+
+    .menu-header-tag::before,
+    .menu-header-tag::after {
+      content: "";
+      height: 1px;
+      width: 34px;
+      background: var(--gold-line);
+      opacity: 0.7;
+    }
+
+    .menu-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      margin: auto 0;
+    }
+
+    .menu-photo-frame {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-line);
+      box-shadow: 0 8px 22px rgba(59, 35, 19, 0.16);
+      background: #e6dac8;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    #home-afamosa-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      margin: 0 0 2px;
+    }
+
+    .menu-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 7vw, 46px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: var(--brown-deep);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .menu-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: var(--brown-mid);
+      font-size: 12px;
+    }
+
+    .menu-divider::before,
+    .menu-divider::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold-line);
+    }
+
+    .menu-subtag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--brown-mid);
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .menu-desc {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.32;
+      color: var(--brown-muted);
+      margin: 0;
+      max-width: 310px;
+    }
+
+    .menu-footer {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-primary-heritage {
+      position: relative;
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-radius: 6px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(59, 35, 19, 0.25);
+    }
+
+    .btn-primary-heritage::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(253, 249, 242, 0.24);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .btn-primary-heritage .arrow-right {
+      position: absolute;
+      right: 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .btn-secondary-heritage {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--bg-card);
+      color: var(--brown-dark);
+      border: 1px solid var(--border-tan);
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .menu-bottom-quote {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--brown-muted);
+    }
+
+    .menu-bottom-quote::before,
+    .menu-bottom-quote::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--border-tan);
+    }
+
+    /* ================= SCREEN 2: AR SCANNER STAGE ================= */
+    #scan-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      flex-direction: column;
+      background: #14100d;
+    }
+
+    #scan-video {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      object-fit: cover;
+      z-index: 1;
+      display: none;
+    }
+
+    #scan-canvas {
+      display: none;
+    }
+
+    #scan-hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 24px;
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.78) 0%, rgba(22, 18, 14, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hud-circle-btn {
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(34, 28, 23, 0.65);
+      border: 1px solid rgba(255, 248, 238, 0.35);
+      color: #fdf9f2;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-title-wrap {
+      text-align: center;
+      color: #fdf9f2;
+    }
+
+    .hud-title-text {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-sub-text {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 249, 242, 0.85);
+    }
+
+    #viewfinder {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -54%);
+      width: min(74vw, 310px);
+      height: min(44vh, 290px);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: rgba(255, 250, 242, 0.9);
+      border-style: solid;
+    }
+
+    .vf-tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
+    .vf-tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
+    .vf-bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
+    .vf-br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
+
+    .scan-line {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e6c69c, transparent);
+      animation: scan-sweep 2.4s ease-in-out infinite;
+      box-shadow: 0 0 10px rgba(230, 198, 156, 0.85);
+    }
+
+    @keyframes scan-sweep {
+      0%, 100% { top: 14px; opacity: 0.45; }
+      50% { top: calc(100% - 14px); opacity: 1; }
+    }
+
+    #scan-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px 26px;
+      background: linear-gradient(0deg, rgba(20, 16, 13, 0.88) 0%, rgba(20, 16, 13, 0) 100%);
+    }
+
+    .scan-status-card {
+      width: 100%;
+      max-width: 380px;
+      padding: 12px 15px;
+      border-radius: 6px;
+      background: rgba(54, 43, 33, 0.88);
+      border: 1px solid rgba(216, 203, 184, 0.3);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #fdf9f2;
+    }
+
+    .banner-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c59b6d;
+      flex: none;
+    }
+
+    #scan-status-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    #scan-status-sub {
+      font-size: 11.5px;
+      color: rgba(243, 236, 224, 0.82);
+      margin-top: 2px;
+    }
+
+    .scan-actions-row {
+      width: 100%;
+      max-width: 380px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .btn-scan-trigger {
+      padding: 13px 16px;
+      border-radius: 6px;
+      background: #fdf9f2;
+      color: var(--brown-deep);
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .btn-scan-alt {
+      padding: 13px 14px;
+      border-radius: 6px;
+      background: rgba(54, 43, 33, 0.9);
+      color: #fdf9f2;
+      border: 1px solid rgba(216, 203, 184, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ================= SCREEN 3: 3D MODEL VIEWER STAGE ================= */
+    #model-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 24;
+      display: none;
+      touch-action: none;
+    }
+
+    #model-bg-canvas, #model-gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+    }
+
+    #model-bg-canvas {
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    #model-gl-canvas {
+      z-index: 2;
+    }
+
+    #model-hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 28;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 24px;
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.78) 0%, rgba(22, 18, 14, 0) 100%);
+      pointer-events: none;
+    }
+
+    #model-controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      z-index: 27;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      transition: bottom 0.25s ease;
+    }
+
+    body.info-open #model-controls {
+      bottom: 256px;
+    }
+
+    .rotate-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #fdf9f2;
+      text-transform: uppercase;
+      background: rgba(34, 28, 23, 0.62);
+      border: 1px solid rgba(255, 248, 238, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .zoom-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(54, 43, 33, 0.85);
+      border: 1px solid rgba(216, 203, 184, 0.3);
+      backdrop-filter: blur(8px);
+      color: #fdf9f2;
+      font-size: 12px;
+    }
+
+    #zoom-slider {
+      width: 125px;
+      accent-color: #c59b6d;
+      cursor: pointer;
+    }
+
+    /* 3 Hotspots Around the 3D Model */
+    .hotspot-btn {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 29;
+      width: 34px;
+      height: 34px;
+      margin: -17px 0 0 -17px;
+      border-radius: 50%;
+      background: var(--brown-dark);
+      border: 2.5px solid #fdf9f2;
+      color: #fdf9f2;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(197, 155, 109, 0.95);
+    }
+
+    .hotspot-btn.active {
+      background: #c59b6d;
+      color: var(--brown-deep);
+      transform: scale(1.15);
+    }
+
+    .hotspot-btn::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid #e6c69c;
+      animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.7); opacity: 0.95; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    /* Information Card (Hidden until a Hotspot is tapped; closes when tapping outside) */
+    #info-card {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 32;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-parchment);
+      color: var(--brown-deep);
+      border-top: 1px solid var(--border-tan);
+      border-radius: 18px 18px 0 0;
+      padding: 10px 22px 22px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.42);
+      max-height: 54vh;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-tan);
+      margin: 0 auto 10px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    #info-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--brown-deep);
+    }
+
+    #info-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+      color: var(--brown-mid);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #info-desc {
+      margin: 10px 0 14px;
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.42;
+      color: var(--brown-muted);
+    }
+
+    .sheet-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-tan);
+      border-bottom: 1px solid var(--border-tan);
+      padding: 10px 0;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .stat-col:not(:last-child) {
+      border-right: 1px solid var(--border-tan);
+    }
+
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--brown-deep);
+    }
+
+    .stat-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .archive-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+    }
+
+    .archive-thumb {
+      width: 48px;
+      height: 38px;
+      border-radius: 4px;
+      background: #e9decb;
+      border: 1px solid var(--border-tan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .archive-kicker {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brown-mid);
+      text-transform: uppercase;
+    }
+
+    #info-note {
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--brown-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= MODALS (HELP & EXIT PROMPT) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(24, 19, 15, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .dialog-card {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      background: var(--bg-parchment);
+      color: var(--brown-deep);
+      border-radius: 8px;
+      padding: 28px 22px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .dialog-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-tan);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .dialog-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      box-shadow: inset 0 0 0 3px var(--bg-parchment), inset 0 0 0 4px rgba(185, 158, 119, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--brown-dark);
+    }
+
+    .dialog-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--brown-mid);
+      margin-bottom: 4px;
+    }
+
+    .dialog-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--brown-deep);
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .dialog-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--brown-muted);
+      margin: 0 0 20px;
+    }
+
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-dialog-outline {
+      padding: 13px 12px;
+      background: var(--bg-card);
+      color: var(--brown-dark);
+      border: 1px solid var(--border-tan);
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .btn-dialog-solid {
+      padding: 13px 12px;
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .help-list {
+      text-align: left;
+      margin: 0 0 18px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--brown-muted);
+    }
+
+    /* ================= SCREEN 4 & 5: HERITAGE QUIZ & SCORE ================= */
+    #quiz-screen, #result-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-parchment);
+      border: 8px solid #1f1916;
+      padding: 20px 22px 26px;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+      color: var(--brown-deep);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-header-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--brown-deep);
+    }
+
+    #quiz-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border-tan);
+      margin-bottom: 28px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    #quiz-progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: var(--brown-dark);
+      transition: width 0.25s ease;
+    }
+
+    #quiz-q-label {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--brown-mid);
+      margin-bottom: 6px;
+    }
+
+    #quiz-question {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--brown-deep);
+      margin: 0 0 24px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: auto;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      padding: 15px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      color: var(--brown-deep);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .quiz-opt.selected {
+      background: #eadcc6;
+      border-color: var(--brown-dark);
+      box-shadow: 0 4px 12px rgba(79, 49, 28, 0.12);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-tan);
+      background: var(--bg-parchment);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .quiz-opt.selected .opt-letter {
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-color: var(--brown-dark);
+    }
+
+    #quiz-next-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 17px 20px;
+      border-radius: 6px;
+      background: #9f968b;
+      color: #fdf9f2;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #quiz-next-btn.ready {
+      background: var(--brown-dark);
+    }
+
+    #quiz-next-btn .arrow-right {
+      position: absolute;
+      right: 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+
+    .result-body {
+      margin: auto 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-line);
+      box-shadow: inset 0 0 0 4px var(--bg-parchment), inset 0 0 0 5px rgba(185, 158, 119, 0.45);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      padding-top: 26px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      color: var(--brown-deep);
+    }
+
+    #score-num {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-denom {
+      font-size: 16px;
+      color: var(--brown-muted);
+      margin-left: 2px;
+    }
+
+    .result-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--brown-mid);
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--brown-deep);
+      margin: 0 0 12px;
+    }
+
+    #result-desc {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--brown-muted);
+      max-width: 280px;
+      margin: 0 0 28px;
+    }
+
+    .result-actions {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #status-toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(34, 26, 20, 0.92);
+      color: #fdf9f2;
+      border: 1px solid rgba(216, 203, 184, 0.35);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      text-align: center;
+      max-width: 84vw;
+      display: none;
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ================= SCREEN 1: MAIN MENU ================= -->
+  <section id="main-menu" aria-label="Main Menu">
+    <div class="menu-header-tag">MELAKA · EST. 1511</div>
+
+    <div class="menu-hero">
+      <div class="menu-photo-frame">
+        <img
+          id="home-afamosa-photo"
+          src="./assets/afamosa-main.jpg.jpg"
+          alt="A Famosa Historical Gate in Melaka"
+        />
+      </div>
+
+      <p class="menu-kicker">Discover</p>
+      <h1 class="menu-title">A FAMOSA</h1>
+      <div class="menu-divider">✦</div>
+      <p class="menu-subtag">XR HERITAGE EXPERIENCE</p>
+      <p class="menu-desc">Explore Melaka through Augmented Reality</p>
+    </div>
+
+    <div class="menu-footer">
+      <button id="start" class="btn-primary-heritage" type="button">
+        <span>⛶</span>
+        <span>Scan A Famosa</span>
+        <span class="arrow-right">›</span>
+      </button>
+
+      <button id="help-open-btn" class="btn-secondary-heritage" type="button">
+        <span>?</span>
+        <span>HELP &amp; INSTRUCTIONS</span>
+      </button>
+
+      <div class="menu-bottom-quote">A gateway to the past</div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: SCAN A FAMOSA PHOTO ================= -->
+  <section id="scan-stage" aria-label="Scan A Famosa">
+    <video id="scan-video" autoplay playsinline muted></video>
+    <canvas id="scan-canvas"></canvas>
+    <input id="photo-upload" type="file" accept="image/*" hidden>
+
+    <header id="scan-hud-top">
+      <button id="scan-back-btn" class="hud-circle-btn" type="button" aria-label="Back to Menu">‹</button>
+      <div class="hud-title-wrap">
+        <div class="hud-title-text">Scan A Famosa</div>
+        <div class="hud-sub-text">AR PHOTO RECOGNITION</div>
+      </div>
+      <button id="scan-help-btn" class="hud-circle-btn" type="button" aria-label="Help">?</button>
+    </header>
+
+    <div id="viewfinder" aria-hidden="true">
+      <div class="vf-corner vf-tl"></div>
+      <div class="vf-corner vf-tr"></div>
+      <div class="vf-corner vf-bl"></div>
+      <div class="vf-corner vf-br"></div>
+      <div class="scan-line"></div>
+    </div>
+
+    <div id="scan-bottom-bar">
+      <div class="scan-status-card">
+        <span class="banner-dot"></span>
+        <div>
+          <div id="scan-status-title">Point camera at A Famosa photo</div>
+          <div id="scan-status-sub">Align the A Famosa photo inside the frame to reveal the 3D model</div>
+        </div>
+      </div>
+
+      <div class="scan-actions-row">
+        <button id="scan-capture-btn" class="btn-scan-trigger" type="button">
+          Scan &amp; Display 3D Model
+        </button>
+        <button id="scan-upload-btn" class="btn-scan-alt" type="button">
+          Photo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: 3D MODEL VIEWER ================= -->
+  <section id="model-stage" aria-label="A Famosa 3D Model">
+    <canvas id="model-bg-canvas"></canvas>
+    <canvas id="model-gl-canvas"></canvas>
+
+    <header id="model-hud-top">
+      <button id="model-exit-btn" class="hud-circle-btn" type="button" aria-label="Exit to Quiz Prompt">✕</button>
+      <div class="hud-title-wrap">
+        <div class="hud-title-text">A Famosa</div>
+        <div class="hud-sub-text">360° 3D HERITAGE MODEL</div>
+      </div>
+      <button id="model-rescan-btn" class="hud-circle-btn" type="button" aria-label="Rescan Photo">📷</button>
+    </header>
+
+    <!-- 3 Hotspots Around the 3D Model -->
+    <button id="hotspot-1" class="hotspot-btn" type="button" data-sector="1" title="Porta de Santiago">1</button>
+    <button id="hotspot-2" class="hotspot-btn" type="button" data-sector="2" title="Fortress Courtyard">2</button>
+    <button id="hotspot-3" class="hotspot-btn" type="button" data-sector="3" title="Coastal Bastion">3</button>
+
+    <div id="model-controls">
+      <div class="rotate-hint">↔ DRAG 360° TO ROTATE · TAP 1–3 HOTSPOTS</div>
+      <div class="zoom-pill">
+        <span>−</span>
+        <input id="zoom-slider" type="range" min="0.6" max="2.4" step="0.05" value="1.45" aria-label="Zoom model">
+        <span>+</span>
+      </div>
+    </div>
+
+    <!-- History Information Card (Hidden until a Hotspot is tapped; closes when tapping outside) -->
+    <aside id="info-card" aria-label="A Famosa History Information">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <div id="info-kicker" class="sheet-kicker">A FAMOSA HISTORY · HOTSPOT 1</div>
+          <h2 id="info-title">Porta de Santiago</h2>
+        </div>
+        <button id="info-close-btn" type="button" aria-label="Close information">✕</button>
+      </div>
+
+      <p id="info-desc">
+        Built by the Portuguese in 1511, A Famosa once formed part of a vast fortress protecting the port of Melaka. Porta de Santiago is among its last surviving gateways.
+      </p>
+
+      <div class="sheet-stats">
+        <div class="stat-col">
+          <div id="stat-built" class="stat-val">1511</div>
+          <div class="stat-lbl">BUILT</div>
+        </div>
+        <div class="stat-col">
+          <div id="stat-origin" class="stat-val">Portuguese</div>
+          <div class="stat-lbl">ORIGIN</div>
+        </div>
+        <div class="stat-col">
+          <div id="stat-event" class="stat-val">1807</div>
+          <div id="stat-event-lbl" class="stat-lbl">PARTLY DEMOLISHED</div>
+        </div>
+      </div>
+
+      <div class="archive-box">
+        <div class="archive-thumb">
+          <svg width="34" height="24" viewBox="0 0 260 155" fill="none">
+            <path d="M36 146V84L54 66L68 74L84 44L104 54L130 24L156 54L176 44L192 74L206 66L224 84V146" stroke="#8f724d" stroke-width="5"/>
+            <path d="M114 146V116C114 107 121 100 130 100C139 100 146 107 146 116V146" stroke="#8f724d" stroke-width="5"/>
+          </svg>
+        </div>
+        <div>
+          <div id="info-angle-tag" class="archive-kicker">ARCHIVE DETAIL · HOTSPOT 1</div>
+          <div id="info-note">The gate survived after Sir Stamford Raffles intervened in 1808.</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <div id="status-toast"></div>
+
+  <!-- ================= HELP MODAL ================= -->
+  <div id="help-modal" class="modal-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-icon">?</div>
+      <div class="dialog-kicker">Guide</div>
+      <h3 class="dialog-title">How to Experience</h3>
+      <ul class="help-list">
+        <li>Tap <strong>Scan A Famosa</strong>, point your camera at the A Famosa photo (or choose a photo), and tap <strong>Scan &amp; Display 3D Model</strong>.</li>
+        <li>Drag across the screen to rotate the 3D model <strong>360°</strong> and use the slider to zoom in or out.</li>
+        <li>Tap any of the <strong>3 hotspots</strong> around the model to read A Famosa history, and tap anywhere outside to close the card.</li>
+      </ul>
+      <button id="help-close-btn" class="btn-dialog-solid" style="width:100%" type="button">GOT IT</button>
+    </div>
+  </div>
+
+  <!-- ================= EXIT QUIZ PROMPT MODAL ================= -->
+  <div id="exit-modal" class="modal-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-icon">?</div>
+      <div class="dialog-kicker">Before you go</div>
+      <h3 class="dialog-title">Test your knowledge?</h3>
+      <p class="dialog-text">Would you like to answer a short quiz about A Famosa before leaving?</p>
+      <div class="dialog-actions">
+        <button id="exit-no-btn" class="btn-dialog-outline" type="button">NO, EXIT</button>
+        <button id="exit-yes-btn" class="btn-dialog-solid" type="button">YES, START QUIZ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 4: HERITAGE QUIZ ================= -->
+  <section id="quiz-screen" aria-label="Heritage Quiz">
+    <div class="quiz-topbar">
+      <button id="quiz-close-btn" class="quiz-close-btn" type="button" aria-label="Close quiz">✕</button>
+      <span class="quiz-header-title">Heritage quiz</span>
+      <span id="quiz-counter">1 / 3</span>
+    </div>
+
+    <div class="quiz-progress-track">
+      <div id="quiz-progress-fill"></div>
+    </div>
+
+    <div id="quiz-q-label">Question 1</div>
+    <h2 id="quiz-question">In which year was A Famosa built?</h2>
+
+    <div id="quiz-options" class="quiz-options"></div>
+
+    <button id="quiz-next-btn" type="button" disabled>
+      <span id="quiz-next-label">Next question</span>
+      <span class="arrow-right">›</span>
+    </button>
+  </section>
+
+  <!-- ================= SCREEN 5: QUIZ SCORE SCREEN ================= -->
+  <section id="result-screen" aria-label="Quiz Results">
+    <div class="result-body">
+      <div class="score-ring">
+        <span id="score-num">0</span>
+        <span class="score-denom">/3</span>
+      </div>
+      <div class="result-kicker">Journey complete</div>
+      <h2 class="result-title">History Explorer</h2>
+      <p id="result-desc">You scored 0 out of 3. Every visit keeps A Famosa’s story alive.</p>
+
+      <div class="result-actions">
+        <button id="result-menu-btn" class="btn-primary-heritage" type="button">
+          <span>Return to main menu</span>
+        </button>
+        <button id="result-retry-btn" class="btn-secondary-heritage" type="button">
+          <span>TRY THE QUIZ AGAIN</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // DOM Elements
+    const mainMenu = document.getElementById('main-menu');
+    const homePhoto = document.getElementById('home-afamosa-photo');
+
+    const scanStage = document.getElementById('scan-stage');
+    const scanVideo = document.getElementById('scan-video');
+    const scanCanvas = document.getElementById('scan-canvas');
+    const photoUpload = document.getElementById('photo-upload');
+    const scanStatusTitle = document.getElementById('scan-status-title');
+    const scanStatusSub = document.getElementById('scan-status-sub');
+
+    const modelStage = document.getElementById('model-stage');
+    const modelBgCanvas = document.getElementById('model-bg-canvas');
+    const modelGlCanvas = document.getElementById('model-gl-canvas');
+    const modelControls = document.getElementById('model-controls');
+    const zoomSlider = document.getElementById('zoom-slider');
+
+    const infoCard = document.getElementById('info-card');
+    const infoCloseBtn = document.getElementById('info-close-btn');
+    const infoKicker = document.getElementById('info-kicker');
+    const infoTitle = document.getElementById('info-title');
+    const infoDesc = document.getElementById('info-desc');
+    const statBuilt = document.getElementById('stat-built');
+    const statOrigin = document.getElementById('stat-origin');
+    const statEvent = document.getElementById('stat-event');
+    const statEventLbl = document.getElementById('stat-event-lbl');
+    const infoAngleTag = document.getElementById('info-angle-tag');
+    const infoNote = document.getElementById('info-note');
+
+    const helpModal = document.getElementById('help-modal');
+    const exitModal = document.getElementById('exit-modal');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const statusToast = document.getElementById('status-toast');
+
+    const hotspotButtons = {
+      1: document.getElementById('hotspot-1'),
+      2: document.getElementById('hotspot-2'),
+      3: document.getElementById('hotspot-3'),
+    };
+
+    // 3 Hotspots: A Famosa History Information
+    const HOTSPOT_INFO = {
+      1: {
+        kicker: 'A FAMOSA HISTORY · HOTSPOT 1',
+        title: 'Porta de Santiago',
+        desc: 'Built by the Portuguese in 1511 under Afonso de Albuquerque, A Famosa was a massive fortress in Melaka. Porta de Santiago is the surviving gatehouse with its distinctive archway and coat of arms.',
+        built: '1511',
+        origin: 'Portuguese',
+        event: '1808',
+        eventLbl: 'SAVED BY RAFFLES',
+        angleTag: 'ARCHIVE DETAIL · SURVIVING GATEWAY',
+        note: 'Sir Stamford Raffles intervened in 1808 to halt total demolition of the gate.',
+      },
+      2: {
+        kicker: 'A FAMOSA HISTORY · HOTSPOT 2',
+        title: 'Fortress Hill & Baluarte',
+        desc: 'Rising on St. Paul’s Hill, the fortress originally held five towers, barracks, ammunition stores, and administrative halls that anchored Portuguese and later Dutch control over Melaka.',
+        built: '1512',
+        origin: 'Portuguese & Dutch',
+        event: '1641',
+        eventLbl: 'DUTCH CAPTURE',
+        angleTag: 'ARCHIVE DETAIL · HILLTOP STRONGHOLD',
+        note: 'After capturing Melaka in 1641, the Dutch repaired and expanded the fortress defenses.',
+      },
+      3: {
+        kicker: 'A FAMOSA HISTORY · HOTSPOT 3',
+        title: 'Straits & Colonial Legacy',
+        desc: 'Positioned beside the Melaka River mouth and Straits of Malacca, A Famosa shaped centuries of maritime trade, colonial history, and Malaysian national heritage preservation.',
+        built: '1511',
+        origin: 'Melaka Heritage',
+        event: '1824',
+        eventLbl: 'ANGLO-DUTCH TREATY',
+        angleTag: 'ARCHIVE DETAIL · MARITIME FRONT',
+        note: 'Today Porta de Santiago stands as one of Malaysia’s most iconic historical landmarks.',
+      },
+    };
+
+    // Exact Quiz Questions from Previous Version
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'In which year was A Famosa built?',
+        options: ['1405', '1511', '1641', '1807'],
+        correct: 1,
+      },
+      {
+        q: 'Who intervened in 1808 to save Porta de Santiago from total demolition?',
+        options: ['Afonso de Albuquerque', 'Sir Stamford Raffles', 'Hang Tuah', 'Francis Xavier'],
+        correct: 1,
+      },
+      {
+        q: 'Which sea strait did the fortress bastions overlook to defend Melaka?',
+        options: ['Straits of Malacca', 'South China Sea', 'Sunda Strait', 'Johor Strait'],
+        correct: 0,
+      },
+    ];
+
+    // App State
+    let currentScreen = 'menu'; // 'menu' | 'scan' | 'model'
+    let mediaStream = null;
+    let hasScannedPhoto = false;
+
+    // 3D State
+    let yaw = 0;
+    let pitch = 0.08;
+    let modelBaseScale = 1;
+    let zoomFactor = 1.45;
+    let activeHotspot = 0; // 0 = hidden
+    let isDragging = false;
+    let hasMoved = false;
+    let downX = 0;
+    let downY = 0;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+
+    // Three.js State
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let activeObject = null;
+    let hotspotAnchors = {};
+    let animFrameId = null;
+
+    // Quiz State
+    let quizIndex = 0;
+    let selectedOption = null;
+    let quizScore = 0;
+
+    function normalizeAngle(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      statusToast.textContent = msg;
+      statusToast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        statusToast.style.display = 'none';
+      }, 3400);
+    }
+
+    // Home photo fallback chain in case filename varies on host
+    homePhoto.addEventListener('error', function handleImgError() {
+      const fallbacks = [
+        './assets/afamosa-main.jpg',
+        'assets/afamosa-main.jpg.jpg',
+        'assets/afamosa-main.jpg',
+      ];
+      const idx = Number(homePhoto.dataset.fbIdx || '0');
+      if (idx < fallbacks.length) {
+        homePhoto.dataset.fbIdx = String(idx + 1);
+        homePhoto.src = fallbacks[idx];
+      } else {
+        // Draw clean heritage SVG fallback if no image file exists
+        const svg = encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+            <rect width="640" height="400" fill="#e6dac8"/>
+            <path d="M120 350V210L170 165L210 185L255 110L320 65L385 110L430 185L470 165L520 210V350Z" fill="#cbb79b" stroke="#6d472c" stroke-width="5"/>
+            <path d="M275 350V265C275 240 295 220 320 220C345 220 365 240 365 265V350Z" fill="#4f311c"/>
+            <text x="320" y="382" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#4f311c">A FAMOSA · MELAKA</text>
+          </svg>`
+        );
+        homePhoto.onerror = null;
+        homePhoto.src = `data:image/svg+xml,${svg}`;
+      }
+    });
+
+    function drawModelBackdrop() {
+      const w = window.innerWidth || 390;
+      const h = window.innerHeight || 844;
+      modelBgCanvas.width = w;
+      modelBgCanvas.height = h;
+      const ctx = modelBgCanvas.getContext('2d');
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.42, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+      grad.addColorStop(0, '#46382b');
+      grad.addColorStop(0.55, '#2b221a');
+      grad.addColorStop(1, '#17120e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // ================= SCREEN NAVIGATION =================
+    function showMainMenu() {
+      stopCamera();
+      disposeThree();
+      currentScreen = 'menu';
+
+      scanStage.style.display = 'none';
+      modelStage.style.display = 'none';
+      exitModal.style.display = 'none';
+      quizScreen.style.display = 'none';
+      resultScreen.style.display = 'none';
+      closeInfoCard();
+      hideHotspots();
+
+      yaw = 0;
+      pitch = 0.08;
+      hasScannedPhoto = false;
+      mainMenu.style.display = 'flex';
+    }
+
+    async function openScanStage() {
+      currentScreen = 'scan';
+      mainMenu.style.display = 'none';
+      modelStage.style.display = 'none';
+      exitModal.style.display = 'none';
+      quizScreen.style.display = 'none';
+      resultScreen.style.display = 'none';
+      closeInfoCard();
+      hideHotspots();
+
+      scanStage.style.display = 'flex';
+      scanStatusTitle.textContent = 'Starting camera for A Famosa...';
+      scanStatusSub.textContent = 'Point your camera at the A Famosa photo or tap Photo to select one';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        scanStatusTitle.textContent = 'Camera not available in this context';
+        scanStatusSub.textContent = 'Tap "Photo" to choose an A Famosa image or "Scan & Display 3D Model"';
+        return;
+      }
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false,
+        });
+      } catch (err) {
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
+        } catch (fallbackErr) {
+          scanStatusTitle.textContent = 'Camera permission skipped or blocked';
+          scanStatusSub.textContent = 'You can still tap "Photo" or "Scan & Display 3D Model" to continue';
+          return;
+        }
+      }
+
+      scanVideo.srcObject = mediaStream;
+      scanVideo.style.display = 'block';
+      try {
+        await scanVideo.play();
+        scanStatusTitle.textContent = 'Point camera at A Famosa photo';
+        scanStatusSub.textContent = 'Frame the A Famosa photo, then tap "Scan & Display 3D Model"';
+      } catch (playErr) {
+        scanStatusTitle.textContent = 'Camera ready';
+        scanStatusSub.textContent = 'Tap "Scan & Display 3D Model" to view A Famosa in 3D';
+      }
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+        mediaStream = null;
+      }
+      scanVideo.srcObject = null;
+      scanVideo.style.display = 'none';
+    }
+
+    function captureScannedPhotoAndOpen3D() {
+      const w = scanVideo.videoWidth || window.innerWidth || 390;
+      const h = scanVideo.videoHeight || window.innerHeight || 844;
+
+      if (scanVideo.videoWidth > 0 && scanVideo.readyState >= 2) {
+        scanCanvas.width = w;
+        scanCanvas.height = h;
+        const sctx = scanCanvas.getContext('2d');
+        sctx.drawImage(scanVideo, 0, 0, w, h);
+
+        modelBgCanvas.width = window.innerWidth || w;
+        modelBgCanvas.height = window.innerHeight || h;
+        const bctx = modelBgCanvas.getContext('2d');
+        bctx.drawImage(scanCanvas, 0, 0, modelBgCanvas.width, modelBgCanvas.height);
+        hasScannedPhoto = true;
+      } else {
+        drawModelBackdrop();
+        hasScannedPhoto = false;
+      }
+
+      stopCamera();
+      openModelStage();
+    }
+
+    function openModelStage() {
+      currentScreen = 'model';
+      mainMenu.style.display = 'none';
+      scanStage.style.display = 'none';
+      exitModal.style.display = 'none';
+      quizScreen.style.display = 'none';
+      resultScreen.style.display = 'none';
+
+      if (!hasScannedPhoto) {
+        drawModelBackdrop();
+      }
+
+      modelStage.style.display = 'block';
+      closeInfoCard();
+
+      requestAnimationFrame(() => {
+        if (!renderer) {
+          initThree();
+        }
+        updateHotspotPositions();
+      });
+    }
+
+    // ================= 3 HOTSPOTS & HISTORY CARD =================
+    function hideHotspots() {
+      Object.values(hotspotButtons).forEach((btn) => {
+        btn.style.display = 'none';
+      });
+    }
+
+    function updateHotspotPositions() {
+      if (currentScreen !== 'model' || !activeObject || !camera) {
+        hideHotspots();
+        return;
+      }
+
+      activeObject.updateMatrixWorld(true);
+      const halfW = window.innerWidth * 0.5;
+      const halfH = window.innerHeight * 0.5;
+
+      for (const [id, btn] of Object.entries(hotspotButtons)) {
+        const anchor = hotspotAnchors[id];
+        if (!anchor) continue;
+
+        const worldPos = new THREE.Vector3();
+        anchor.getWorldPosition(worldPos);
+        worldPos.project(camera);
+
+        if (worldPos.z < -1 || worldPos.z > 1) {
+          btn.style.display = 'none';
+          continue;
+        }
+
+        const x = (worldPos.x * halfW) + halfW;
+        const y = -(worldPos.y * halfH) + halfH;
+
+        btn.style.display = 'flex';
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        btn.classList.toggle('active', Number(id) === activeHotspot);
+      }
+    }
+
+    function openInfoCard(sectorId) {
+      const data = HOTSPOT_INFO[sectorId];
+      if (!data) return;
+
+      activeHotspot = sectorId;
+      infoKicker.textContent = data.kicker;
+      infoTitle.textContent = data.title;
+      infoDesc.textContent = data.desc;
+      statBuilt.textContent = data.built;
+      statOrigin.textContent = data.origin;
+      statEvent.textContent = data.event;
+      statEventLbl.textContent = data.eventLbl;
+      infoAngleTag.textContent = data.angleTag;
+      infoNote.textContent = data.note;
+
+      infoCard.style.display = 'flex';
+      document.body.classList.add('info-open');
+      updateHotspotPositions();
+    }
+
+    function closeInfoCard() {
+      activeHotspot = 0;
+      infoCard.style.display = 'none';
+      document.body.classList.remove('info-open');
+      updateHotspotPositions();
+    }
+
+    // ================= THREE.JS 360° MODEL =================
+    function initThree() {
+      disposeThree();
+
+      const w = window.innerWidth || 390;
+      const h = window.innerHeight || 844;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+      camera.position.set(0, 0.12, 3.1);
+
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas: modelGlCanvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'default',
+        });
+      } catch (e) {
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: modelGlCanvas,
+            alpha: true,
+            antialias: false,
+          });
+        } catch (err2) {
+          showToast('3D renderer unavailable on this device.');
+          return;
+        }
+      }
+
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      modelGlCanvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+      }, false);
+
+      modelGlCanvas.addEventListener('webglcontextrestored', () => {
+        if (currentScreen === 'model') {
+          initThree();
+        }
+      }, false);
+
+      const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x4a3b2c, 1.25);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xfff3e0, 1.05);
+      dirLight.position.set(2.5, 4, 3);
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xe6c69c, 0.55);
+      fillLight.position.set(-2.5, 2, -3);
+      scene.add(fillLight);
+
+      loadAFamosaModel();
+      animateThree();
+    }
+
+    function attachModelWith3Hotspots(rawObj) {
+      const box = new THREE.Box3().setFromObject(rawObj);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      modelBaseScale = 1.25 / maxDim;
+
+      rawObj.position.sub(center);
+
+      const modelGroup = new THREE.Group();
+      modelGroup.scale.setScalar(modelBaseScale);
+      modelGroup.add(rawObj);
+
+      const pivot = new THREE.Group();
+      pivot.position.y = 0.14;
+      pivot.scale.setScalar(zoomFactor);
+      pivot.add(modelGroup);
+      pivot.rotation.y = THREE.MathUtils.degToRad(yaw);
+      pivot.rotation.x = pitch;
+
+      // 3 Hotspots positioned around the 3D model
+      hotspotAnchors = {};
+      const coords = {
+        1: new THREE.Vector3(0, 0.08, 0.44),
+        2: new THREE.Vector3(0.44, 0.14, -0.14),
+        3: new THREE.Vector3(-0.42, -0.02, -0.32),
+      };
+
+      for (const [id, vec] of Object.entries(coords)) {
+        const anchor = new THREE.Object3D();
+        anchor.position.copy(vec);
+        pivot.add(anchor);
+        hotspotAnchors[id] = anchor;
+      }
+
+      scene.add(pivot);
+      activeObject = pivot;
+      updateHotspotPositions();
+    }
+
+    function addFallbackGateway() {
+      const group = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xc59b6d,
+        roughness: 0.65,
+        metalness: 0.15,
+      });
+
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.85, 0.45), mat);
+      const pediment = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.45, 4), mat);
+      pediment.rotation.y = Math.PI / 4;
+      pediment.position.y = 0.65;
+
+      group.add(base, pediment);
+      attachModelWith3Hotspots(group);
+    }
+
+    function loadAFamosaModel() {
+      const objLoader = new OBJLoader();
+      const gltfLoader = new GLTFLoader();
+
+      showToast('Loading 3D A Famosa model...');
+
+      objLoader.load(
+        './assets/a_famosa_v4.obj',
+        (obj) => {
+          obj.traverse((child) => {
+            if (child.isMesh) {
+              child.material = new THREE.MeshStandardMaterial({
+                color: 0xc59b6d,
+                roughness: 0.72,
+                metalness: 0.12,
+              });
+            }
+          });
+          attachModelWith3Hotspots(obj);
+          statusToast.style.display = 'none';
+        },
+        undefined,
+        () => {
+          gltfLoader.load(
+            './assets/afamosa.glb',
+            (gltf) => {
+              attachModelWith3Hotspots(gltf.scene);
+              statusToast.style.display = 'none';
+            },
+            undefined,
+            () => {
+              addFallbackGateway();
+              statusToast.style.display = 'none';
+            }
+          );
+        }
+      );
+    }
+
+    function animateThree() {
+      animFrameId = requestAnimationFrame(animateThree);
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+        updateHotspotPositions();
+      }
+    }
+
+    function disposeThree() {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+      if (renderer) {
+        renderer.dispose();
+        renderer = null;
+      }
+      scene = null;
+      camera = null;
+      activeObject = null;
+      hotspotAnchors = {};
+    }
+
+    // 360° Pointer/Touch Rotation + Tap-Outside-to-Close Information Card
+    modelGlCanvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      hasMoved = false;
+      downX = e.clientX;
+      downY = e.clientY;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      modelGlCanvas.setPointerCapture(e.pointerId);
+    });
+
+    modelGlCanvas.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastPointerX;
+      const dy = e.clientY - lastPointerY;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+        hasMoved = true;
+      }
+
+      // Full 360° horizontal spin + gentle vertical tilt
+      yaw = normalizeAngle(yaw + dx * 0.55);
+      pitch = Math.max(-0.65, Math.min(0.85, pitch + dy * 0.005));
+
+      if (activeObject) {
+        activeObject.rotation.y = THREE.MathUtils.degToRad(yaw);
+        activeObject.rotation.x = pitch;
+      }
+      updateHotspotPositions();
+    });
+
+    modelGlCanvas.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      if (modelGlCanvas.hasPointerCapture(e.pointerId)) {
+        modelGlCanvas.releasePointerCapture(e.pointerId);
+      }
+
+      // Tapping anywhere outside a hotspot while the info card is open closes it
+      if (!hasMoved && activeHotspot !== 0) {
+        closeInfoCard();
+      }
+    });
+
+    modelGlCanvas.addEventListener('pointercancel', () => {
+      isDragging = false;
+    });
+
+    modelGlCanvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+
+    zoomSlider.addEventListener('input', (e) => {
+      zoomFactor = Number(e.target.value);
+      if (activeObject) {
+        activeObject.scale.setScalar(zoomFactor);
+      }
+      updateHotspotPositions();
+    });
+
+    // ================= QUIZ LOGIC (PREVIOUS VERSION) =================
+    function startQuiz() {
+      exitModal.style.display = 'none';
+      resultScreen.style.display = 'none';
+      quizIndex = 0;
+      quizScore = 0;
+      selectedOption = null;
+      renderQuizQuestion();
+      quizScreen.style.display = 'flex';
+    }
+
+    function renderQuizQuestion() {
+      const item = QUIZ_QUESTIONS[quizIndex];
+      const total = QUIZ_QUESTIONS.length;
+      selectedOption = null;
+
+      document.getElementById('quiz-counter').textContent = `${quizIndex + 1} / ${total}`;
+      document.getElementById('quiz-progress-fill').style.width = `${((quizIndex + 1) / total) * 100}%`;
+      document.getElementById('quiz-q-label').textContent = `Question ${quizIndex + 1}`;
+      document.getElementById('quiz-question').textContent = item.q;
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.disabled = true;
+      nextBtn.classList.remove('ready');
+      document.getElementById('quiz-next-label').textContent =
+        quizIndex === total - 1 ? 'Finish quiz' : 'Next question';
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => {
+          selectedOption = idx;
+          Array.from(optionsContainer.children).forEach((el) => el.classList.remove('selected'));
+          btn.classList.add('selected');
+          nextBtn.disabled = false;
+          nextBtn.classList.add('ready');
+        });
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function advanceQuiz() {
+      if (selectedOption === null) return;
+      if (selectedOption === QUIZ_QUESTIONS[quizIndex].correct) {
+        quizScore += 1;
+      }
+
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        quizScreen.style.display = 'none';
+        document.getElementById('score-num').textContent = String(quizScore);
+        document.getElementById('result-desc').textContent =
+          `You scored ${quizScore} out of ${QUIZ_QUESTIONS.length}. Every visit keeps A Famosa’s story alive.`;
+        resultScreen.style.display = 'flex';
+      }
+    }
+
+    // ================= EVENT BINDINGS =================
+    document.getElementById('start').addEventListener('click', openScanStage);
+
+    document.getElementById('help-open-btn').addEventListener('click', () => {
+      helpModal.style.display = 'flex';
+    });
+    document.getElementById('scan-help-btn').addEventListener('click', () => {
+      helpModal.style.display = 'flex';
+    });
+    document.getElementById('help-close-btn').addEventListener('click', () => {
+      helpModal.style.display = 'none';
+    });
+
+    document.getElementById('scan-back-btn').addEventListener('click', showMainMenu);
+    document.getElementById('scan-capture-btn').addEventListener('click', captureScannedPhotoAndOpen3D);
+
+    document.getElementById('scan-upload-btn').addEventListener('click', () => {
+      photoUpload.click();
+    });
+
+    photoUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        modelBgCanvas.width = window.innerWidth || img.width;
+        modelBgCanvas.height = window.innerHeight || img.height;
+        modelBgCanvas.getContext('2d').drawImage(img, 0, 0, modelBgCanvas.width, modelBgCanvas.height);
+        hasScannedPhoto = true;
+        stopCamera();
+        openModelStage();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById('model-exit-btn').addEventListener('click', () => {
+      exitModal.style.display = 'flex';
+    });
+
+    document.getElementById('model-rescan-btn').addEventListener('click', () => {
+      disposeThree();
+      openScanStage();
+    });
+
+    Object.entries(hotspotButtons).forEach(([id, btn]) => {
+      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openInfoCard(Number(id));
+      });
+    });
+
+    infoCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeInfoCard();
+    });
+
+    infoCard.addEventListener('pointerdown', (e) => e.stopPropagation());
+    infoCard.addEventListener('click', (e) => e.stopPropagation());
+
+    document.getElementById('exit-no-btn').addEventListener('click', showMainMenu);
+    document.getElementById('exit-yes-btn').addEventListener('click', startQuiz);
+    document.getElementById('quiz-close-btn').addEventListener('click', showMainMenu);
+    document.getElementById('quiz-next-btn').addEventListener('click', advanceQuiz);
+    document.getElementById('result-menu-btn').addEventListener('click', showMainMenu);
+    document.getElementById('result-retry-btn').addEventListener('click', startQuiz);
+
+    window.addEventListener('resize', () => {
+      if (!hasScannedPhoto && currentScreen === 'model') {
+        drawModelBackdrop();
+      }
+      if (!renderer || !camera) return;
+      const w = window.innerWidth || 390;
+      const h = window.innerHeight || 844;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      updateHotspotPositions();
+    });
+  </script>
+</body>
+</html>
