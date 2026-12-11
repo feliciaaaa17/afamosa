@@ -1,1194 +1,1869 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#702D32">
-
-    <title>A Famosa XR Heritage Experience</title>
-
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100dvh;
-            font-family: Arial, sans-serif;
-            background: #F5EEE5;
-            color: #382B27;
-            overflow-x: hidden;
-        }
-
-        button {
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-        }
-
-        .app {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100dvh;
-            margin: auto;
-            background: #F5EEE5;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .page {
-            display: none;
-            min-height: 100dvh;
-            padding-bottom: 30px;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        .header {
-            padding: 22px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            color: #702D32;
-            font-size: 18px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        .close-btn {
-            width: 38px;
-            height: 38px;
-            border: none;
-            border-radius: 50%;
-            background: #EADBD0;
-            color: #702D32;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .main-content {
-            padding: 8px 20px 30px;
-        }
-
-        .eyebrow {
-            color: #9B7A62;
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 27px;
-            line-height: 1.3;
-            color: #492B29;
-            margin-bottom: 15px;
-        }
-
-        h2 {
-            color: #492B29;
-        }
-
-        .main-image {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 22px;
-            display: block;
-            background: #D7C5B4;
-        }
-
-        .main-description {
-            font-size: 14px;
-            line-height: 1.7;
-            color: #81736B;
-            margin: 18px 0 22px;
-        }
-
-        .primary-btn {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 14px;
-            background: #702D32;
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-        .primary-btn:active {
-            opacity: 0.9;
-        }
-
-        .secondary-btn {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #702D32;
-            border-radius: 14px;
-            background: transparent;
-            color: #702D32;
-            font-size: 15px;
-            font-weight: bold;
-            margin-top: 12px;
-        }
-
-        .page-title {
-            padding: 6px 20px 18px;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 18px;
-            margin-bottom: 14px;
-        }
-
-        .card h3 {
-            font-size: 17px;
-            margin-bottom: 10px;
-            color: #492B29;
-        }
-
-        .card p {
-            font-size: 14px;
-            line-height: 1.7;
-            color: #81736B;
-        }
-
-        .instruction-number {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 22px;
-            align-items: flex-start;
-        }
-
-        .instruction-number:last-child {
-            margin-bottom: 0;
-        }
-
-        .number {
-            width: 34px;
-            height: 34px;
-            min-width: 34px;
-            border-radius: 50%;
-            background: #702D32;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-
-        .instruction-text h3 {
-            font-size: 15px;
-            margin-bottom: 6px;
-        }
-
-        .instruction-text p {
-            color: #81736B;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .bottom-action {
-            padding: 10px 20px 25px;
-        }
-
-        /* AR SCANNER */
-        .scan-container {
-            padding: 0 18px;
-        }
-
-        .camera-frame {
-            position: relative;
-            width: 100%;
-            height: 62dvh;
-            min-height: 380px;
-            max-height: 500px;
-            border-radius: 22px;
-            overflow: hidden;
-            background: #1E1A18;
-        }
-
-        #ar-scene {
-            width: 100% !important;
-            height: 100% !important;
-            position: absolute !important;
-            inset: 0 !important;
-            z-index: 1;
-        }
-
-        /* 确保 MindAR 注入的 video 在手机屏幕上正常铺满且可见 */
-        .camera-frame video {
-            position: absolute !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
-            z-index: 0 !important;
-        }
-
-        .camera-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 4;
-            pointer-events: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            padding: 25px;
-            background: rgba(0, 0, 0, 0.25);
-        }
-
-        .scan-frame {
-            width: 210px;
-            height: 210px;
-            border: 2px solid rgba(255, 255, 255, 0.9);
-            border-radius: 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.18);
-        }
-
-        .camera-overlay p {
-            font-size: 13px;
-            line-height: 1.6;
-            text-shadow: 0 1px 5px black;
-        }
-
-        .camera-controls {
-            padding: 16px 0;
-        }
-
-        #scan-status {
-            color: #702D32;
-            font-size: 13px;
-            font-weight: bold;
-            text-align: center;
-            margin-top: 14px;
-            line-height: 1.5;
-        }
-
-        /* 3D MODEL VIEWER (A-Frame OBJ) */
-        .model-container {
-            padding: 0 18px;
-        }
-
-        .model-stage {
-            position: relative;
-            width: 100%;
-            height: 360px;
-            background: #E9DED1;
-            border-radius: 22px;
-            overflow: hidden;
-            touch-action: none;
-        }
-
-        #model-scene {
-            width: 100%;
-            height: 100%;
-        }
-
-        .hotspot-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .hotspot-chip {
-            background: white;
-            color: #702D32;
-            border: 1px solid #D7C5B4;
-            border-radius: 12px;
-            padding: 10px 6px;
-            font-size: 12px;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .hotspot-chip.active {
-            background: #702D32;
-            color: white;
-            border-color: #702D32;
-        }
-
-        .model-instructions {
-            text-align: center;
-            color: #81736B;
-            font-size: 12px;
-            padding: 12px 10px;
-        }
-
-        .information-container {
-            padding: 0 18px;
-        }
-
-        .history-card {
-            background: white;
-            border-radius: 18px;
-            padding: 20px;
-            margin-bottom: 15px;
-        }
-
-        .history-card h3 {
-            color: #492B29;
-            margin-bottom: 10px;
-        }
-
-        .history-card p {
-            color: #81736B;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .audio-controls {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        .speaker-btn {
-            border: none;
-            background: #F1E2CE;
-            color: #702D32;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .finish-container {
-            padding: 20px;
-            text-align: center;
-        }
-
-        .finish-container h2 {
-            margin-bottom: 12px;
-        }
-
-        .finish-container p {
-            color: #81736B;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .quiz-progress {
-            width: 100%;
-            height: 7px;
-            border-radius: 10px;
-            background: #E6D9CD;
-            margin: 15px 0 25px;
-            overflow: hidden;
-        }
-
-        .quiz-progress-bar {
-            width: 10%;
-            height: 100%;
-            background: #702D32;
-            transition: width 0.3s;
-        }
-
-        .question-count {
-            color: #9B7A62;
-            font-size: 12px;
-            margin-bottom: 12px;
-        }
-
-        .question {
-            font-size: 20px;
-            line-height: 1.5;
-            margin-bottom: 20px;
-        }
-
-        .answer-btn {
-            display: block;
-            width: 100%;
-            background: white;
-            border: 1px solid #E6D9CD;
-            border-radius: 13px;
-            padding: 16px;
-            margin-bottom: 12px;
-            text-align: left;
-            color: #493B35;
-            font-size: 14px;
-        }
-
-        .answer-btn.correct {
-            background: #DDEBDD;
-            border-color: #56845A;
-        }
-
-        .answer-btn.wrong {
-            background: #F5DEDA;
-            border-color: #B64A42;
-        }
-
-        .answer-btn:disabled {
-            cursor: default;
-        }
-
-        .quiz-feedback {
-            font-size: 14px;
-            font-weight: bold;
-            margin: 15px 0;
-            min-height: 20px;
-        }
-
-        .quiz-result {
-            font-size: 48px;
-            color: #702D32;
-            font-weight: bold;
-            margin: 25px 0;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        @media (min-width: 768px) {
-            body {
-                padding: 20px 0;
-            }
-
-            .app {
-                max-width: 480px;
-                min-height: 850px;
-                border-radius: 25px;
-                box-shadow: 0 5px 30px rgba(0,0,0,0.12);
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Famosa — XR Heritage Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #f3ece0;
+      --bg-card: #f8f3ea;
+      --bg-card-hover: #efe6d6;
+      --brown-dark: #4f311c;
+      --brown-deep: #3b2313;
+      --brown-mid: #6d472c;
+      --brown-muted: #7e6c5a;
+      --gold-line: #b99e77;
+      --border-tan: #d8cbb8;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #1a1512;
+      color: var(--brown-deep);
+      touch-action: none;
+      font-family: var(--sans);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= SCREEN 1: MAIN MENU ================= */
+    #main-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 24px 26px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 252, 245, 0.7), transparent 65%),
+        var(--bg-parchment);
+      border: 10px solid #1f1916;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .menu-header-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+    }
+
+    .menu-header-tag::before,
+    .menu-header-tag::after {
+      content: "";
+      height: 1px;
+      width: 34px;
+      background: var(--gold-line);
+      opacity: 0.7;
+    }
+
+    .menu-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+      margin: auto 0;
+    }
+
+    .arch-illustration {
+      width: 240px;
+      max-width: 72vw;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .menu-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      margin: 0 0 2px;
+    }
+
+    .menu-title {
+      font-family: var(--serif);
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: var(--brown-deep);
+      margin: 0 0 14px;
+      text-transform: uppercase;
+    }
+
+    .menu-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--brown-mid);
+      font-size: 12px;
+    }
+
+    .menu-divider::before,
+    .menu-divider::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold-line);
+    }
+
+    .menu-subtag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--brown-mid);
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    .menu-desc {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--brown-muted);
+      margin: 0;
+      max-width: 290px;
+    }
+
+    .menu-footer {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-primary-heritage {
+      position: relative;
+      width: 100%;
+      padding: 17px 20px;
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-radius: 6px;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(59, 35, 19, 0.25);
+    }
+
+    .btn-primary-heritage::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(253, 249, 242, 0.24);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .btn-primary-heritage .arrow-right {
+      position: absolute;
+      right: 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .btn-secondary-heritage {
+      width: 100%;
+      padding: 15px 18px;
+      background: var(--bg-card);
+      color: var(--brown-dark);
+      border: 1px solid var(--border-tan);
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .menu-bottom-quote {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--brown-muted);
+    }
+
+    .menu-bottom-quote::before,
+    .menu-bottom-quote::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--border-tan);
+    }
+
+    /* ================= SCREEN 2 & 3: CAMERA + AR STAGE ================= */
+    #cam, #photo, #gl {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    #cam, #photo {
+      object-fit: cover;
+    }
+
+    #cam { z-index: 1; display: none; }
+    #photo { z-index: 2; display: none; }
+    #gl { z-index: 3; display: none; }
+
+    /* Top HUD (Shared by Live Camera & AR Reconstruction) */
+    #hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 14;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 24px;
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.72) 0%, rgba(22, 18, 14, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hud-circle-btn {
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(34, 28, 23, 0.55);
+      border: 1px solid rgba(255, 248, 238, 0.35);
+      color: #fdf9f2;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-title-wrap {
+      text-align: center;
+      color: #fdf9f2;
+    }
+
+    #hud-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    #hud-subtitle {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 249, 242, 0.85);
+    }
+
+    /* Corner Framing Guides (Live Camera) */
+    #viewfinder {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -56%);
+      width: min(74vw, 310px);
+      height: min(44vh, 300px);
+      z-index: 8;
+      display: none;
+      pointer-events: none;
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: rgba(255, 250, 242, 0.88);
+      border-style: solid;
+    }
+
+    .vf-tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
+    .vf-tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
+    .vf-bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
+    .vf-br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
+
+    /* Live Camera Bottom Controls */
+    #camera-controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 12;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 20px 28px;
+      background: linear-gradient(0deg, rgba(20, 16, 13, 0.82) 0%, rgba(20, 16, 13, 0) 100%);
+      pointer-events: none;
+    }
+
+    .capture-banner {
+      width: 100%;
+      max-width: 360px;
+      padding: 13px 16px;
+      border-radius: 6px;
+      background: rgba(54, 43, 33, 0.85);
+      border: 1px solid rgba(216, 203, 184, 0.28);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fdf9f2;
+    }
+
+    .banner-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c59b6d;
+      flex: none;
+    }
+
+    .banner-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .banner-sub {
+      font-size: 11px;
+      color: rgba(243, 236, 224, 0.78);
+      margin-top: 2px;
+    }
+
+    .shutter-row {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      pointer-events: auto;
+    }
+
+    .photo-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: rgba(253, 249, 242, 0.85);
+      text-transform: uppercase;
+      width: 44px;
+    }
+
+    #capture {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #fdf9f2;
+      border: 4px solid rgba(253, 249, 242, 0.42);
+      background-clip: padding-box;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    #gallery-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(45, 36, 28, 0.75);
+      border: 1px solid rgba(253, 249, 242, 0.3);
+      color: #fdf9f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* AR Rotation + Zoom Controls */
+    #ar-controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 248px;
+      z-index: 12;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      transition: bottom 0.25s ease;
+    }
+
+    body.sheet-collapsed #ar-controls {
+      bottom: 92px;
+    }
+
+    .rotate-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #fdf9f2;
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .zoom-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(54, 43, 33, 0.82);
+      border: 1px solid rgba(216, 203, 184, 0.3);
+      backdrop-filter: blur(8px);
+      color: #fdf9f2;
+      font-size: 12px;
+    }
+
+    #zoom-slider {
+      width: 125px;
+      accent-color: #c59b6d;
+      cursor: pointer;
+    }
+
+    /* Hint Dots (Angle Sectors) */
+    .hint-dot {
+      position: fixed;
+      z-index: 15;
+      width: 28px;
+      height: 28px;
+      margin: -14px 0 0 -14px;
+      border-radius: 50%;
+      background: var(--brown-dark);
+      border: 2.5px solid #fdf9f2;
+      display: none;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(197, 155, 109, 0.95);
+    }
+
+    .hint-dot::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid #e6c69c;
+      animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.7); opacity: 0.95; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    #dot-90  { top: 42%; left: 74%; }
+    #dot-180 { top: 52%; left: 50%; }
+    #dot-270 { top: 42%; left: 26%; }
+
+    /* Bottom Heritage Sheet (AR Screen) */
+    #heritage-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 16;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-parchment);
+      color: var(--brown-deep);
+      border-top: 1px solid var(--border-tan);
+      border-radius: 18px 18px 0 0;
+      padding: 10px 22px 22px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.38);
+      max-height: 52vh;
+      overflow-y: auto;
+      touch-action: pan-y;
+      transition: transform 0.25s ease;
+    }
+
+    body.sheet-collapsed #heritage-sheet {
+      transform: translateY(calc(100% - 76px));
+      overflow: hidden;
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-tan);
+      margin: 0 auto 10px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    #sheet-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--brown-deep);
+    }
+
+    #sheet-toggle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--brown-mid);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    body.sheet-collapsed #sheet-toggle-btn {
+      transform: rotate(180deg);
+    }
+
+    #sheet-desc {
+      margin: 10px 0 14px;
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.42;
+      color: var(--brown-muted);
+    }
+
+    .sheet-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-tan);
+      border-bottom: 1px solid var(--border-tan);
+      padding: 10px 0;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .stat-col:not(:last-child) {
+      border-right: 1px solid var(--border-tan);
+    }
+
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--brown-deep);
+    }
+
+    .stat-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .archive-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+    }
+
+    .archive-thumb {
+      width: 48px;
+      height: 38px;
+      border-radius: 4px;
+      background: #e9decb;
+      border: 1px solid var(--border-tan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .archive-kicker {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brown-mid);
+      text-transform: uppercase;
+    }
+
+    #sheet-note {
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--brown-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= MODALS (HELP & EXIT PROMPT) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(24, 19, 15, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .dialog-card {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      background: var(--bg-parchment);
+      color: var(--brown-deep);
+      border-radius: 8px;
+      padding: 28px 22px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .dialog-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-tan);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .dialog-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      box-shadow: inset 0 0 0 3px var(--bg-parchment), inset 0 0 0 4px rgba(185, 158, 119, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--brown-dark);
+    }
+
+    .dialog-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--brown-mid);
+      margin-bottom: 4px;
+    }
+
+    .dialog-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--brown-deep);
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .dialog-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--brown-muted);
+      margin: 0 0 20px;
+    }
+
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-dialog-outline {
+      padding: 13px 12px;
+      background: var(--bg-card);
+      color: var(--brown-dark);
+      border: 1px solid var(--border-tan);
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .btn-dialog-solid {
+      padding: 13px 12px;
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .help-list {
+      text-align: left;
+      margin: 0 0 18px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--brown-muted);
+    }
+
+    /* ================= SCREEN 4 & 5: HERITAGE QUIZ & SCORE ================= */
+    #quiz-screen, #result-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-parchment);
+      border: 10px solid #1f1916;
+      padding: 20px 22px 26px;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+      color: var(--brown-deep);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-header-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--brown-deep);
+    }
+
+    #quiz-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border-tan);
+      margin-bottom: 28px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    #quiz-progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: var(--brown-dark);
+      transition: width 0.25s ease;
+    }
+
+    #quiz-q-label {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--brown-mid);
+      margin-bottom: 6px;
+    }
+
+    #quiz-question {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--brown-deep);
+      margin: 0 0 24px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: auto;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      padding: 15px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      color: var(--brown-deep);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .quiz-opt.selected {
+      background: #eadcc6;
+      border-color: var(--brown-dark);
+      box-shadow: 0 4px 12px rgba(79, 49, 28, 0.12);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-tan);
+      background: var(--bg-parchment);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .quiz-opt.selected .opt-letter {
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-color: var(--brown-dark);
+    }
+
+    #quiz-next-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 17px 20px;
+      border-radius: 6px;
+      background: #9f968b;
+      color: #fdf9f2;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #quiz-next-btn.ready {
+      background: var(--brown-dark);
+    }
+
+    #quiz-next-btn .arrow-right {
+      position: absolute;
+      right: 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+
+    /* Result Screen */
+    .result-body {
+      margin: auto 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-line);
+      box-shadow: inset 0 0 0 4px var(--bg-parchment), inset 0 0 0 5px rgba(185, 158, 119, 0.45);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      padding-top: 26px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      color: var(--brown-deep);
+    }
+
+    #score-num {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-denom {
+      font-size: 16px;
+      color: var(--brown-muted);
+      margin-left: 2px;
+    }
+
+    .result-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--brown-mid);
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--brown-deep);
+      margin: 0 0 12px;
+    }
+
+    #result-desc {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--brown-muted);
+      max-width: 280px;
+      margin: 0 0 28px;
+    }
+
+    .result-actions {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Toast Message */
+    #status-toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(34, 26, 20, 0.92);
+      color: #fdf9f2;
+      border: 1px solid rgba(216, 203, 184, 0.35);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      text-align: center;
+      max-width: 84vw;
+      display: none;
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
-
 <body>
+  <!-- ================= SCREEN 1: MAIN MENU ================= -->
+  <section id="main-menu" aria-label="Main Menu">
+    <div class="menu-header-tag">MELAKA · EST. 1511</div>
 
-    <div class="app">
+    <div class="menu-hero">
+      <!-- Architectural Porta de Santiago Line Art -->
+      <svg class="arch-illustration" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M36 146V84L54 66L68 74L84 44L104 54L130 24L156 54L176 44L192 74L206 66L224 84V146" stroke="#b99e77" stroke-width="1.3"/>
+        <path d="M52 146V94L70 82L84 62L106 72L130 46L154 72L176 62L190 82L208 94V146" stroke="#b99e77" stroke-width="1.1"/>
+        <rect x="98" y="84" width="64" height="62" stroke="#b99e77" stroke-width="1.2"/>
+        <path d="M104 84V68L130 56L156 68V84" stroke="#b99e77" stroke-width="1.2"/>
+        <path d="M130 64V76M124 70H136" stroke="#9e8058" stroke-width="1.2"/>
+        <path d="M114 146V116C114 107.163 121.163 100 130 100C138.837 100 146 107.163 146 116V146" stroke="#b99e77" stroke-width="1.3"/>
+        <line x1="66" y1="108" x2="82" y2="108" stroke="#b99e77" stroke-width="1"/>
+        <line x1="66" y1="126" x2="82" y2="126" stroke="#b99e77" stroke-width="1"/>
+        <line x1="178" y1="108" x2="194" y2="108" stroke="#b99e77" stroke-width="1"/>
+        <line x1="178" y1="126" x2="194" y2="126" stroke="#b99e77" stroke-width="1"/>
+        <line x1="16" y1="146" x2="244" y2="146" stroke="#9e8058" stroke-width="1.3"/>
+        <line x1="40" y1="150" x2="220" y2="150" stroke="#b99e77" stroke-width="0.9"/>
+      </svg>
 
-        <!-- MAIN MENU -->
-        <section id="home" class="page active">
-            <header class="header">
-                <div class="logo">A FAMOSA XR</div>
-            </header>
-
-            <div class="main-content">
-                <p class="eyebrow">MELAKA HISTORICAL HERITAGE</p>
-                <h1>Discover the Heritage of A Famosa</h1>
-
-                <!-- 匹配你 assets 文件夹里的实际文件名 afamosa-main.jpg.jpg -->
-                <img class="main-image"
-                     src="./assets/afamosa-main.jpg.jpg"
-                     onerror="this.onerror=null; this.src='./assets/afamosa-main.jpg';"
-                     alt="A Famosa Historical Building">
-
-                <p class="main-description">
-                    Step into history and explore the architecture,
-                    stories and heritage of A Famosa through
-                    an interactive XR experience.
-                </p>
-
-                <button class="primary-btn" onclick="startExperience()">
-                    Explore A Famosa
-                </button>
-
-                <button class="secondary-btn" onclick="showPage('help')">
-                    Help & Instructions
-                </button>
-            </div>
-        </section>
-
-        <!-- HELP AND INSTRUCTIONS -->
-        <section id="help" class="page">
-            <header class="header">
-                <div class="logo">HELP & INSTRUCTIONS</div>
-                <button class="close-btn" onclick="showPage('home')">X</button>
-            </header>
-
-            <div class="main-content">
-                <p class="eyebrow">HOW TO USE THE APPLICATION</p>
-                <h1>Explore A Famosa Step by Step</h1>
-
-                <div class="card">
-                    <div class="instruction-number">
-                        <div class="number">1</div>
-                        <div class="instruction-text">
-                            <h3>Scan the Building</h3>
-                            <p>Allow camera access and point your camera towards the A Famosa building or its designated image target.</p>
-                        </div>
-                    </div>
-
-                    <div class="instruction-number">
-                        <div class="number">2</div>
-                        <div class="instruction-text">
-                            <h3>Explore the 3D Model</h3>
-                            <p>Rotate the A Famosa model horizontally and zoom in or out to explore its architecture.</p>
-                        </div>
-                    </div>
-
-                    <div class="instruction-number">
-                        <div class="number">3</div>
-                        <div class="instruction-text">
-                            <h3>Discover Historical Information</h3>
-                            <p>Tap the interactive viewpoints to discover historical information from different angles.</p>
-                        </div>
-                    </div>
-
-                    <div class="instruction-number">
-                        <div class="number">4</div>
-                        <div class="instruction-text">
-                            <h3>Listen to Information</h3>
-                            <p>Tap the speaker button to listen to the historical information.</p>
-                        </div>
-                    </div>
-
-                    <div class="instruction-number">
-                        <div class="number">5</div>
-                        <div class="instruction-text">
-                            <h3>Complete the Quiz</h3>
-                            <p>After exploring, you can choose to answer the heritage quiz or return to the main menu.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bottom-action">
-                <button class="primary-btn" onclick="startExperience()">
-                    Let's Explore
-                </button>
-            </div>
-        </section>
-
-        <!-- AR SCANNER -->
-        <section id="scan" class="page">
-            <header class="header">
-                <div class="logo">AR SCANNER</div>
-                <button class="close-btn" onclick="leaveScanner()">X</button>
-            </header>
-
-            <div class="page-title">
-                <p class="eyebrow">A FAMOSA RECOGNITION</p>
-                <h1>Scan the Building</h1>
-            </div>
-
-            <div class="scan-container">
-                <div class="camera-frame" id="camera-frame">
-                    <a-scene id="ar-scene"
-                             mindar-image="imageTargetSrc: ./assets/afamosa-target.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;"
-                             embedded
-                             color-space="sRGB"
-                             renderer="colorManagement: true, physicallyCorrectLights: true"
-                             vr-mode-ui="enabled: false"
-                             device-orientation-permission-ui="enabled: false">
-
-                        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-
-                        <a-entity id="building-target"
-                                  mindar-image-target="targetIndex: 0">
-                        </a-entity>
-                    </a-scene>
-
-                    <div class="camera-overlay" id="camera-overlay">
-                        <div class="scan-frame"></div>
-                        <p id="overlay-text">
-                            Tap the button below to allow camera access and scan A Famosa.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="camera-controls">
-                    <button class="primary-btn" id="allow-camera" onclick="startAR()">
-                        Allow Camera & Start Scanning
-                    </button>
-
-                    <p id="scan-status">
-                        Allow camera access to automatically scan the A Famosa target.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3D EXPERIENCE (适配你的 a_famosa_v4.obj) -->
-        <section id="model" class="page">
-            <header class="header">
-                <div class="logo">3D EXPERIENCE</div>
-                <button class="close-btn" onclick="finishExperience()">X</button>
-            </header>
-
-            <div class="page-title">
-                <p class="eyebrow">INTERACTIVE HERITAGE</p>
-                <h1>Explore A Famosa</h1>
-            </div>
-
-            <div class="model-container">
-                <div class="model-stage" id="model-stage">
-                    <a-scene id="model-scene"
-                             embedded
-                             renderer="colorManagement: true, antialias: true"
-                             vr-mode-ui="enabled: false"
-                             device-orientation-permission-ui="enabled: false">
-                        <a-assets>
-                            <a-asset-item id="afamosa-obj-asset" src="./assets/a_famosa_v4.obj"></a-asset-item>
-                        </a-assets>
-
-                        <a-light type="ambient" intensity="1.2"></a-light>
-                        <a-light type="directional" position="2 4 3" intensity="1.3"></a-light>
-
-                        <a-camera id="preview-camera" position="0 1.2 4" look-controls="enabled: false"></a-camera>
-
-                        <a-entity id="afamosa-holder" position="0 0.2 0" rotation="0 0 0">
-                            <a-obj-model src="#afamosa-obj-asset"
-                                         position="0 0 0"
-                                         scale="0.15 0.15 0.15"
-                                         material="color: #B68F72; roughness: 0.85">
-                            </a-obj-model>
-                        </a-entity>
-                    </a-scene>
-                </div>
-
-                <!-- 4 个视角热点按钮（替代原本 model-viewer 热点） -->
-                <div class="hotspot-bar">
-                    <button class="hotspot-chip" id="btn-front" onclick="selectView('front', 0)">1. Front</button>
-                    <button class="hotspot-chip" id="btn-left" onclick="selectView('left', 90)">2. Left</button>
-                    <button class="hotspot-chip" id="btn-right" onclick="selectView('right', -90)">3. Right</button>
-                    <button class="hotspot-chip" id="btn-back" onclick="selectView('back', 180)">4. Back</button>
-                </div>
-
-                <p class="model-instructions">
-                    Swipe left/right on the model to rotate, or tap a viewpoint button above.
-                </p>
-            </div>
-
-            <div class="information-container">
-                <div class="history-card">
-                    <h3 id="model-info-title">About A Famosa</h3>
-                    <p id="model-info-description">
-                        A Famosa was a Portuguese fortress constructed in Melaka in 1511. Today, Porta de Santiago remains as one of the most recognisable remains of the fortress.
-                    </p>
-
-                    <div class="audio-controls">
-                        <button class="speaker-btn" onclick="readCurrentInfo()">
-                            Speaker: Listen
-                        </button>
-                        <button class="speaker-btn" onclick="stopReading()">
-                            Stop Audio
-                        </button>
-                        <button class="speaker-btn" onclick="openFullInformation()">
-                            Read Details
-                        </button>
-                    </div>
-                </div>
-
-                <button class="primary-btn" onclick="finishExperience()">
-                    Finish Exploring
-                </button>
-            </div>
-        </section>
-
-        <!-- HISTORICAL INFORMATION -->
-        <section id="information" class="page">
-            <header class="header">
-                <div class="logo">HISTORICAL INFORMATION</div>
-                <button class="close-btn" onclick="showPage('model')">X</button>
-            </header>
-
-            <div class="main-content">
-                <p class="eyebrow">DISCOVER THE DETAILS</p>
-                <h1 id="history-title">A Famosa Heritage</h1>
-
-                <div class="history-card">
-                    <p id="history-description"></p>
-
-                    <div class="audio-controls">
-                        <button class="speaker-btn" onclick="readHistory()">
-                            Speaker: Listen to Information
-                        </button>
-                        <button class="speaker-btn" onclick="stopReading()">
-                            Stop Audio
-                        </button>
-                    </div>
-                </div>
-
-                <button class="primary-btn" onclick="showPage('model')">
-                    Back to 3D Model
-                </button>
-            </div>
-        </section>
-
-        <!-- FINISH EXPERIENCE -->
-        <section id="finish" class="page">
-            <header class="header">
-                <div class="logo">A FAMOSA XR</div>
-            </header>
-
-            <div class="finish-container">
-                <p class="eyebrow">EXPLORATION COMPLETED</p>
-                <h1>Thank You for Exploring</h1>
-
-                <p>
-                    You have completed the A Famosa heritage exploration.
-                    Would you like to test your knowledge before leaving?
-                </p>
-
-                <button class="primary-btn" onclick="startQuiz()">
-                    Yes, Take the Quiz
-                </button>
-
-                <button class="secondary-btn" onclick="showPage('home')">
-                    No, Back to Main Menu
-                </button>
-            </div>
-        </section>
-
-        <!-- QUIZ -->
-        <section id="quiz" class="page">
-            <header class="header">
-                <div class="logo">HERITAGE QUIZ</div>
-                <button class="close-btn" onclick="showPage('home')">X</button>
-            </header>
-
-            <div class="main-content" id="quiz-content">
-                <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
-                <h1>A Famosa Quiz</h1>
-
-                <p class="question-count" id="question-count">
-                    Question 1 of 10
-                </p>
-
-                <div class="quiz-progress">
-                    <div class="quiz-progress-bar" id="progress-bar"></div>
-                </div>
-
-                <h2 class="question" id="question-text"></h2>
-                <div id="answer-options"></div>
-                <p class="quiz-feedback" id="quiz-feedback"></p>
-
-                <button class="primary-btn hidden"
-                        id="next-question"
-                        onclick="nextQuestion()">
-                    Next Question
-                </button>
-            </div>
-
-            <div class="main-content hidden" id="quiz-result-screen">
-                <p class="eyebrow">QUIZ COMPLETED</p>
-                <h1>Well Done!</h1>
-                <p>Your final score is:</p>
-                <div class="quiz-result" id="final-score"></div>
-                <p id="result-message"></p>
-
-                <button class="primary-btn" onclick="startQuiz()">
-                    Try Again
-                </button>
-
-                <button class="secondary-btn" onclick="showPage('home')">
-                    Back to Main Menu
-                </button>
-            </div>
-        </section>
-
+      <p class="menu-kicker">Discover</p>
+      <h1 class="menu-title">A FAMOSA</h1>
+      <div class="menu-divider">✦</div>
+      <p class="menu-subtag">XR HERITAGE EXPERIENCE</p>
+      <p class="menu-desc">Explore Melaka through Augmented Reality</p>
     </div>
 
-    <script>
-        let arSystem = null;
-        let currentInfo = 'general';
-        let currentSpeech = '';
-        let currentQuestion = 0;
-        let score = 0;
-        let answered = false;
-        let targetFound = false;
-        let modelRotationY = 0;
-        let autoRotateTimer = null;
+    <div class="menu-footer">
+      <button id="start" class="btn-primary-heritage" type="button">
+        <span>⛶</span>
+        <span>Start AR</span>
+        <span class="arrow-right">›</span>
+      </button>
 
-        const historyData = {
-            general: {
-                title: 'About A Famosa',
-                description: 'A Famosa was a Portuguese fortress constructed in Melaka in 1511. Today, Porta de Santiago remains as one of the most recognisable remains of the fortress.'
-            },
-            front: {
-                title: 'Front View',
-                description: 'The front entrance provides a view of Porta de Santiago, the surviving gate of the Portuguese fortress. Its stone structure reflects the historical military architecture of the period.'
-            },
-            left: {
-                title: 'Left View',
-                description: 'The left side provides another perspective of the remaining fortress structure. Observe the stonework and architectural features that represent the historical construction.'
-            },
-            right: {
-                title: 'Right View',
-                description: 'The right side allows visitors to explore the remaining architectural details of the historic gate and understand the layout of the fortress.'
-            },
-            back: {
-                title: 'Back View',
-                description: 'The rear view provides another perspective of the surviving structure. Compare the architectural appearance with the front entrance to understand the historical remains.'
-            }
-        };
+      <button id="help-open-btn" class="btn-secondary-heritage" type="button">
+        <span>?</span>
+        <span>HELP &amp; INSTRUCTIONS</span>
+      </button>
 
-        // PAGE NAVIGATION
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(page => {
-                page.classList.remove('active');
-            });
+      <div class="menu-bottom-quote">A gateway to the past</div>
+    </div>
+  </section>
 
-            document.getElementById(pageId).classList.add('active');
-            stopReading();
-            window.scrollTo(0, 0);
+  <!-- ================= SCREEN 2 & 3: CAMERA + AR STAGE ================= -->
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="photo"></canvas>
+  <canvas id="gl"></canvas>
+  <input id="photo-upload" type="file" accept="image/*" hidden>
 
-            if (pageId === 'model') {
-                startModelAutoRotate();
-            } else {
-                stopModelAutoRotate();
-            }
+  <div id="status-toast"></div>
+
+  <!-- Top HUD -->
+  <header id="hud-top">
+    <button id="hud-left-btn" class="hud-circle-btn" type="button" aria-label="Back">‹</button>
+    <div class="hud-title-wrap">
+      <div id="hud-title">Frame A Famosa</div>
+      <div id="hud-subtitle">LIVE CAMERA</div>
+    </div>
+    <button id="hud-right-btn" class="hud-circle-btn" type="button" aria-label="Info or Help">?</button>
+  </header>
+
+  <!-- Viewfinder Corner Guides -->
+  <div id="viewfinder" aria-hidden="true">
+    <div class="vf-corner vf-tl"></div>
+    <div class="vf-corner vf-tr"></div>
+    <div class="vf-corner vf-bl"></div>
+    <div class="vf-corner vf-br"></div>
+  </div>
+
+  <!-- Live Camera Bottom Bar -->
+  <div id="camera-controls">
+    <div class="capture-banner">
+      <span class="banner-dot"></span>
+      <div>
+        <div class="banner-title">Ready to capture</div>
+        <div class="banner-sub">Align A Famosa within the corner guides</div>
+      </div>
+    </div>
+    <div class="shutter-row">
+      <span class="photo-label">PHOTO</span>
+      <button id="capture" type="button" aria-label="Capture photo"></button>
+      <button id="gallery-btn" type="button" aria-label="Choose background photo">🖼</button>
+    </div>
+  </div>
+
+  <!-- AR Rotate & Zoom Controls -->
+  <div id="ar-controls">
+    <div class="rotate-hint">↔ DRAG TO ROTATE</div>
+    <div class="zoom-pill">
+      <span>−</span>
+      <input id="zoom-slider" type="range" min="0.6" max="2.4" step="0.05" value="1.5" aria-label="Zoom model">
+      <span>+</span>
+    </div>
+  </div>
+
+  <!-- Pulsing Angle Hint Dots -->
+  <div id="dot-90" class="hint-dot" data-sector="1" title="Porta de Santiago (90°)"></div>
+  <div id="dot-180" class="hint-dot" data-sector="2" title="Courtyard (180°)"></div>
+  <div id="dot-270" class="hint-dot" data-sector="3" title="Bastion (270°)"></div>
+
+  <!-- Bottom Heritage Sheet -->
+  <section id="heritage-sheet" aria-label="Landmark Details">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <div id="sheet-kicker" class="sheet-kicker">HISTORIC LANDMARK</div>
+        <h2 id="sheet-title">Porta de Santiago</h2>
+      </div>
+      <button id="sheet-toggle-btn" type="button" aria-label="Toggle info sheet">⌃</button>
+    </div>
+
+    <p id="sheet-desc">
+      Built by the Portuguese in 1511, A Famosa once formed part of a vast fortress protecting the port of Melaka. Porta de Santiago is among its last surviving gateways.
+    </p>
+
+    <div class="sheet-stats">
+      <div class="stat-col">
+        <div id="stat-built" class="stat-val">1511</div>
+        <div class="stat-lbl">BUILT</div>
+      </div>
+      <div class="stat-col">
+        <div id="stat-origin" class="stat-val">Portuguese</div>
+        <div class="stat-lbl">ORIGIN</div>
+      </div>
+      <div class="stat-col">
+        <div id="stat-event" class="stat-val">1807</div>
+        <div id="stat-event-lbl" class="stat-lbl">PARTLY DEMOLISHED</div>
+      </div>
+    </div>
+
+    <div class="archive-box">
+      <div class="archive-thumb">
+        <svg width="34" height="24" viewBox="0 0 260 155" fill="none">
+          <path d="M36 146V84L54 66L68 74L84 44L104 54L130 24L156 54L176 44L192 74L206 66L224 84V146" stroke="#8f724d" stroke-width="5"/>
+          <path d="M114 146V116C114 107 121 100 130 100C139 100 146 107 146 116V146" stroke="#8f724d" stroke-width="5"/>
+        </svg>
+      </div>
+      <div>
+        <div id="sheet-angle-tag" class="archive-kicker">ARCHIVE DETAIL · 90° VIEW</div>
+        <div id="sheet-note">The gate survived after Sir Stamford Raffles intervened in 1808.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HELP MODAL ================= -->
+  <div id="help-modal" class="modal-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-icon">?</div>
+      <div class="dialog-kicker">Guide</div>
+      <h3 class="dialog-title">How to Experience</h3>
+      <ul class="help-list">
+        <li>Tap <strong>Start AR</strong> and frame your surroundings inside the corner guides, then tap the shutter button.</li>
+        <li>Drag horizontally across the screen to rotate the 3D A Famosa model and use the slider to zoom.</li>
+        <li>Tap the glowing markers near <strong>90°</strong>, <strong>180°</strong>, and <strong>270°</strong> to inspect each section of the fortress.</li>
+      </ul>
+      <button id="help-close-btn" class="btn-dialog-solid" style="width:100%" type="button">GOT IT</button>
+    </div>
+  </div>
+
+  <!-- ================= EXIT QUIZ PROMPT MODAL ================= -->
+  <div id="exit-modal" class="modal-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-icon">?</div>
+      <div class="dialog-kicker">Before you go</div>
+      <h3 class="dialog-title">Test your knowledge?</h3>
+      <p class="dialog-text">Would you like to answer a short quiz about A Famosa before leaving?</p>
+      <div class="dialog-actions">
+        <button id="exit-no-btn" class="btn-dialog-outline" type="button">NO, EXIT</button>
+        <button id="exit-yes-btn" class="btn-dialog-solid" type="button">YES, START QUIZ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 4: HERITAGE QUIZ ================= -->
+  <section id="quiz-screen" aria-label="Heritage Quiz">
+    <div class="quiz-topbar">
+      <button id="quiz-close-btn" class="quiz-close-btn" type="button" aria-label="Close quiz">✕</button>
+      <span class="quiz-header-title">Heritage quiz</span>
+      <span id="quiz-counter">1 / 3</span>
+    </div>
+
+    <div class="quiz-progress-track">
+      <div id="quiz-progress-fill"></div>
+    </div>
+
+    <div id="quiz-q-label">Question 1</div>
+    <h2 id="quiz-question">In which year was A Famosa built?</h2>
+
+    <div id="quiz-options" class="quiz-options"></div>
+
+    <button id="quiz-next-btn" type="button" disabled>
+      <span id="quiz-next-label">Next question</span>
+      <span class="arrow-right">›</span>
+    </button>
+  </section>
+
+  <!-- ================= SCREEN 5: QUIZ SCORE SCREEN ================= -->
+  <section id="result-screen" aria-label="Quiz Results">
+    <div class="result-body">
+      <div class="score-ring">
+        <span id="score-num">0</span>
+        <span class="score-denom">/3</span>
+      </div>
+      <div class="result-kicker">Journey complete</div>
+      <h2 class="result-title">History Explorer</h2>
+      <p id="result-desc">You scored 0 out of 3. Every visit keeps A Famosa’s story alive.</p>
+
+      <div class="result-actions">
+        <button id="result-menu-btn" class="btn-primary-heritage" type="button">
+          <span>Return to main menu</span>
+        </button>
+        <button id="result-retry-btn" class="btn-secondary-heritage" type="button">
+          <span>TRY THE QUIZ AGAIN</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // DOM References
+    const mainMenu = document.getElementById('main-menu');
+    const camEl = document.getElementById('cam');
+    const photoCanvas = document.getElementById('photo');
+    const glCanvas = document.getElementById('gl');
+    const photoUpload = document.getElementById('photo-upload');
+    const statusToast = document.getElementById('status-toast');
+
+    const hudTop = document.getElementById('hud-top');
+    const hudLeftBtn = document.getElementById('hud-left-btn');
+    const hudTitle = document.getElementById('hud-title');
+    const hudSubtitle = document.getElementById('hud-subtitle');
+    const hudRightBtn = document.getElementById('hud-right-btn');
+
+    const viewfinder = document.getElementById('viewfinder');
+    const cameraControls = document.getElementById('camera-controls');
+    const arControls = document.getElementById('ar-controls');
+    const zoomSlider = document.getElementById('zoom-slider');
+
+    const heritageSheet = document.getElementById('heritage-sheet');
+    const sheetToggleBtn = document.getElementById('sheet-toggle-btn');
+    const sheetKicker = document.getElementById('sheet-kicker');
+    const sheetTitle = document.getElementById('sheet-title');
+    const sheetDesc = document.getElementById('sheet-desc');
+    const statBuilt = document.getElementById('stat-built');
+    const statOrigin = document.getElementById('stat-origin');
+    const statEvent = document.getElementById('stat-event');
+    const statEventLbl = document.getElementById('stat-event-lbl');
+    const sheetAngleTag = document.getElementById('sheet-angle-tag');
+    const sheetNote = document.getElementById('sheet-note');
+
+    const helpModal = document.getElementById('help-modal');
+    const exitModal = document.getElementById('exit-modal');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+
+    const dots = {
+      1: document.getElementById('dot-90'),
+      2: document.getElementById('dot-180'),
+      3: document.getElementById('dot-270'),
+    };
+
+    // Heritage Sector Data (Matches Figma Sheet + 90°/180°/270° Sectors)
+    const SECTORS = {
+      1: {
+        center: 90,
+        kicker: 'HISTORIC LANDMARK',
+        title: 'Porta de Santiago',
+        desc: 'Built by the Portuguese in 1511, A Famosa once formed part of a vast fortress protecting the port of Melaka. Porta de Santiago is among its last surviving gateways.',
+        built: '1511',
+        origin: 'Portuguese',
+        event: '1807',
+        eventLbl: 'PARTLY DEMOLISHED',
+        angleTag: 'ARCHIVE DETAIL · 90° SOUTHWEST FACE',
+        note: 'The gate survived after Sir Stamford Raffles intervened in 1808.',
+      },
+      2: {
+        center: 180,
+        kicker: 'FORTRESS INTERIOR',
+        title: 'A Famosa — Courtyard',
+        desc: 'Expanded in 1512 as the administrative heart of the Portuguese stronghold, linking the inner keep, chapel, and storage halls.',
+        built: '1512',
+        origin: 'Portuguese',
+        event: 'Melaka',
+        eventLbl: 'FORT CORE',
+        angleTag: 'ARCHIVE DETAIL · 180° SOUTHEAST FACE',
+        note: 'Housed barracks, storerooms, and the governor’s residence before the Dutch siege.',
+      },
+      3: {
+        center: 270,
+        kicker: 'COASTAL DEFENSE',
+        title: 'A Famosa — Bastion',
+        desc: 'Reinforced corner bastion upgraded during the Dutch occupation after 1641 to guard the shoreline approach.',
+        built: '1641',
+        origin: 'Dutch Era',
+        event: 'Straits',
+        eventLbl: 'SEA DEFENSE',
+        angleTag: 'ARCHIVE DETAIL · 270° NORTHEAST FACE',
+        note: 'Cannons once faced the Straits of Malacca to defend against sea attack.',
+      },
+    };
+
+    // Quiz Questions
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'In which year was A Famosa built?',
+        options: ['1405', '1511', '1641', '1807'],
+        correct: 1,
+      },
+      {
+        q: 'Who intervened in 1808 to save Porta de Santiago from total demolition?',
+        options: ['Afonso de Albuquerque', 'Sir Stamford Raffles', 'Hang Tuah', 'Francis Xavier'],
+        correct: 1,
+      },
+      {
+        q: 'Which sea strait did the fortress bastions overlook to defend Melaka?',
+        options: ['Straits of Malacca', 'South China Sea', 'Sunda Strait', 'Johor Strait'],
+        correct: 0,
+      },
+    ];
+
+    // App State
+    let stage = 'menu'; // 'menu' | 'camera' | 'ar'
+    let mediaStream = null;
+    let yaw = 0;
+    let modelBaseScale = 1;
+    let zoomFactor = 1.5;
+    let activeSector = 0;
+    let isDragging = false;
+    let lastPointerX = 0;
+
+    // Three.js State
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let activeObject = null;
+    let animFrameId = null;
+
+    // Quiz State
+    let quizIndex = 0;
+    let selectedOption = null;
+    let quizScore = 0;
+
+    function normalizeAngle(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function angularDistance(a, b) {
+      const diff = Math.abs(normalizeAngle(a) - normalizeAngle(b));
+      return diff > 180 ? 360 - diff : diff;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      statusToast.textContent = msg;
+      statusToast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        statusToast.style.display = 'none';
+      }, 3600);
+    }
+
+    // ================= CAMERA & STAGE FLOW =================
+    async function enterCameraStage() {
+      stage = 'camera';
+      mainMenu.style.display = 'none';
+      exitModal.style.display = 'none';
+      quizScreen.style.display = 'none';
+      resultScreen.style.display = 'none';
+
+      photoCanvas.style.display = 'none';
+      glCanvas.style.display = 'none';
+      arControls.style.display = 'none';
+      heritageSheet.style.display = 'none';
+      hideAllDots();
+
+      hudTop.style.display = 'flex';
+      hudLeftBtn.textContent = '‹';
+      hudTitle.textContent = 'Frame A Famosa';
+      hudSubtitle.textContent = 'LIVE CAMERA';
+      hudRightBtn.textContent = '?';
+
+      viewfinder.style.display = 'block';
+      cameraControls.style.display = 'flex';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Live camera requires HTTPS. Tap the gallery icon at bottom-right to load a photo.');
+        return;
+      }
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' },
+          audio: false,
+        });
+      } catch (err) {
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
+        } catch (fallbackErr) {
+          showToast('Camera unavailable or denied. Use the gallery icon to pick a background photo.');
+          return;
         }
+      }
 
-        // MAIN MENU
-        function startExperience() {
-            showPage('scan');
+      camEl.srcObject = mediaStream;
+      camEl.style.display = 'block';
+      await camEl.play();
+    }
+
+    function stopCameraStream() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+        mediaStream = null;
+      }
+      camEl.srcObject = null;
+    }
+
+    function captureFromVideo() {
+      const w = camEl.videoWidth || window.innerWidth;
+      const h = camEl.videoHeight || window.innerHeight;
+
+      photoCanvas.width = w;
+      photoCanvas.height = h;
+      const ctx = photoCanvas.getContext('2d');
+
+      if (camEl.videoWidth > 0) {
+        ctx.drawImage(camEl, 0, 0, w, h);
+      } else {
+        // Warm fallback backdrop if camera stream wasn't active
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#3a3027');
+        grad.addColorStop(1, '#1e1813');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      stopCameraStream();
+      enterARStage();
+    }
+
+    function enterARStage() {
+      stage = 'ar';
+      camEl.style.display = 'none';
+      viewfinder.style.display = 'none';
+      cameraControls.style.display = 'none';
+
+      photoCanvas.style.display = 'block';
+      glCanvas.style.display = 'block';
+
+      hudTop.style.display = 'flex';
+      hudLeftBtn.textContent = '✕';
+      hudTitle.textContent = 'A Famosa';
+      hudSubtitle.textContent = 'AR RECONSTRUCTION · 1511';
+      hudRightBtn.textContent = 'ⓘ';
+
+      arControls.style.display = 'flex';
+      heritageSheet.style.display = 'flex';
+      document.body.classList.remove('sheet-collapsed');
+
+      yaw = 0;
+      activeSector = 0;
+      applySectorToSheet(1);
+      initThree();
+      updateDots();
+    }
+
+    function returnToMainMenu() {
+      stopCameraStream();
+      disposeThree();
+      stage = 'menu';
+
+      camEl.style.display = 'none';
+      photoCanvas.style.display = 'none';
+      glCanvas.style.display = 'none';
+      hudTop.style.display = 'none';
+      viewfinder.style.display = 'none';
+      cameraControls.style.display = 'none';
+      arControls.style.display = 'none';
+      heritageSheet.style.display = 'none';
+      exitModal.style.display = 'none';
+      quizScreen.style.display = 'none';
+      resultScreen.style.display = 'none';
+      hideAllDots();
+
+      yaw = 0;
+      activeSector = 0;
+      mainMenu.style.display = 'flex';
+    }
+
+    // ================= HINT DOTS & HERITAGE SHEET =================
+    function hideAllDots() {
+      Object.values(dots).forEach((dot) => {
+        dot.style.display = 'none';
+      });
+    }
+
+    function updateDots() {
+      if (stage !== 'ar' || activeSector !== 0) {
+        hideAllDots();
+        return;
+      }
+
+      let matchedSector = 0;
+      for (const [id, data] of Object.entries(SECTORS)) {
+        if (angularDistance(yaw, data.center) <= 15) {
+          matchedSector = Number(id);
+          break;
         }
+      }
 
-        // AR SCANNER - AUTOMATIC TARGET DETECTION
-        async function startAR() {
-            const scene = document.getElementById('ar-scene');
-            const status = document.getElementById('scan-status');
-            const overlay = document.getElementById('camera-overlay');
-            const overlayText = document.getElementById('overlay-text');
-            const allowBtn = document.getElementById('allow-camera');
+      for (const [id, dot] of Object.entries(dots)) {
+        dot.style.display = Number(id) === matchedSector ? 'block' : 'none';
+      }
+    }
 
-            try {
-                if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-                    status.innerText = 'Camera requires HTTPS (such as GitHub Pages) or localhost.';
-                    return;
-                }
+    function applySectorToSheet(sectorId) {
+      const data = SECTORS[sectorId] || SECTORS[1];
+      sheetKicker.textContent = data.kicker;
+      sheetTitle.textContent = data.title;
+      sheetDesc.textContent = data.desc;
+      statBuilt.textContent = data.built;
+      statOrigin.textContent = data.origin;
+      statEvent.textContent = data.event;
+      statEventLbl.textContent = data.eventLbl;
+      sheetAngleTag.textContent = data.angleTag;
+      sheetNote.textContent = data.note;
+    }
 
-                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                    status.innerText = 'Your browser does not support camera access. Please use Safari or Chrome.';
-                    return;
-                }
+    function openSectorCard(sectorId) {
+      activeSector = sectorId;
+      hideAllDots();
+      applySectorToSheet(sectorId);
+      document.body.classList.remove('sheet-collapsed');
+    }
 
-                status.innerText = 'Requesting camera permission...';
+    // ================= THREE.JS SCENE =================
+    function initThree() {
+      disposeThree();
 
-                // 先主动触发手机后置摄像头权限弹窗，避免部分机型直接卡住
-                const testStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: { ideal: 'environment' } },
-                    audio: false
-                });
-                testStream.getTracks().forEach(track => track.stop());
+      scene = new THREE.Scene();
+      const aspect = window.innerWidth / window.innerHeight;
+      camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 100);
+      camera.position.set(0, 0.12, 3.1);
 
-                if (!arSystem) {
-                    arSystem = scene.systems['mindar-image-system'];
-                    const target = document.getElementById('building-target');
+      renderer = new THREE.WebGLRenderer({
+        canvas: glCanvas,
+        alpha: true,
+        antialias: true,
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-                    target.addEventListener('targetFound', function () {
-                        if (targetFound) return;
-                        targetFound = true;
-                        status.innerText = 'A Famosa target detected! Loading 3D experience...';
+      const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x4a3b2c, 1.15);
+      scene.add(hemiLight);
 
-                        setTimeout(function () {
-                            stopAR();
-                            showPage('model');
-                        }, 1000);
-                    });
+      const dirLight = new THREE.DirectionalLight(0xfff3e0, 0.95);
+      dirLight.position.set(2.5, 4, 3);
+      scene.add(dirLight);
 
-                    target.addEventListener('targetLost', function () {
-                        if (!targetFound) {
-                            status.innerText = 'Target lost. Point your camera at A Famosa again.';
-                        }
-                    });
-                }
+      loadModel();
+      animate();
+    }
 
-                targetFound = false;
-                await arSystem.start();
+    function addLoadedModel(gltf) {
+      const model = gltf.scene;
+      const box = new THREE.Box3().setFromObject(model);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      modelBaseScale = 1 / maxDim;
 
-                // 保留扫描框提示，去掉深色遮罩让相机画面清晰显示
-                overlay.style.background = 'transparent';
-                overlayText.innerText = 'Point your camera at the A Famosa target.';
-                allowBtn.style.display = 'none';
+      model.position.sub(center);
 
-                status.innerText = 'Camera active. Point your camera at the A Famosa target.';
-            } catch (error) {
-                overlay.style.background = 'rgba(0, 0, 0, 0.25)';
-                allowBtn.style.display = 'block';
-                status.innerText = 'Unable to start camera. Please allow camera permission in browser settings.';
-                console.error(error);
-            }
+      const pivot = new THREE.Group();
+      pivot.position.y = 0.22;
+      pivot.scale.setScalar(modelBaseScale * zoomFactor);
+      pivot.add(model);
+      pivot.rotation.y = THREE.MathUtils.degToRad(yaw);
+
+      scene.add(pivot);
+      activeObject = pivot;
+    }
+
+    function addFallbackModel() {
+      // Architectural gateway fallback if .glb isn't found
+      const group = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xc59b6d,
+        roughness: 0.65,
+        metalness: 0.15,
+      });
+
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.85, 0.35), mat);
+      const pediment = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.45, 4), mat);
+      pediment.rotation.y = Math.PI / 4;
+      pediment.position.y = 0.65;
+
+      group.add(base, pediment);
+      modelBaseScale = 1;
+      group.position.y = 0.22;
+      group.scale.setScalar(zoomFactor);
+      group.rotation.y = THREE.MathUtils.degToRad(yaw);
+
+      scene.add(group);
+      activeObject = group;
+    }
+
+    function loadModel() {
+      const loader = new GLTFLoader();
+      const paths = [
+        'a_famosa_v4/a_famosa_v4.glb',
+        'A-Famosa-XR/a_famosa_v4/a_famosa_v4.glb',
+      ];
+
+      function tryLoad(idx) {
+        if (idx >= paths.length) {
+          addFallbackModel();
+          return;
         }
+        loader.load(
+          paths[idx],
+          (gltf) => addLoadedModel(gltf),
+          undefined,
+          () => tryLoad(idx + 1)
+        );
+      }
 
-        function stopAR() {
-            try {
-                if (arSystem) {
-                    arSystem.stop();
-                }
-            } catch (e) {
-                console.warn(e);
-            }
+      tryLoad(0);
+    }
 
-            const overlay = document.getElementById('camera-overlay');
-            const overlayText = document.getElementById('overlay-text');
-            overlay.style.background = 'rgba(0, 0, 0, 0.25)';
-            overlayText.innerText = 'Tap the button below to allow camera access and scan A Famosa.';
-            document.getElementById('allow-camera').style.display = 'block';
-        }
+    function animate() {
+      animFrameId = requestAnimationFrame(animate);
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+    }
 
-        function leaveScanner() {
-            targetFound = false;
-            stopAR();
-            showPage('home');
-        }
+    function disposeThree() {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+      if (renderer) {
+        renderer.dispose();
+        renderer = null;
+      }
+      scene = null;
+      camera = null;
+      activeObject = null;
+    }
 
-        // 3D MODEL INTERACTION (TOUCH ROTATE + VIEWPOINTS)
-        function startModelAutoRotate() {
-            stopModelAutoRotate();
-            const holder = document.getElementById('afamosa-holder');
-            autoRotateTimer = setInterval(() => {
-                modelRotationY = (modelRotationY + 0.6) % 360;
-                if (holder) {
-                    holder.setAttribute('rotation', `0 ${modelRotationY} 0`);
-                }
-            }, 30);
-        }
+    // ================= SWIPE ROTATION & ZOOM =================
+    glCanvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastPointerX = e.clientX;
+      glCanvas.setPointerCapture(e.pointerId);
+    });
 
-        function stopModelAutoRotate() {
-            if (autoRotateTimer) {
-                clearInterval(autoRotateTimer);
-                autoRotateTimer = null;
-            }
-        }
+    glCanvas.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - lastPointerX;
+      lastPointerX = e.clientX;
 
-        (function initTouchRotate() {
-            const stage = document.getElementById('model-stage');
-            const holder = document.getElementById('afamosa-holder');
-            let isDragging = false;
-            let startX = 0;
+      yaw = normalizeAngle(yaw + deltaX * 0.4);
+      if (activeObject) {
+        activeObject.rotation.y = THREE.MathUtils.degToRad(yaw);
+      }
 
-            stage.addEventListener('pointerdown', (e) => {
-                isDragging = true;
-                startX = e.clientX;
-                stopModelAutoRotate();
-            });
+      // Re-enable dot scanning when user rotates again
+      if (activeSector !== 0) {
+        activeSector = 0;
+      }
+      updateDots();
+    });
 
-            window.addEventListener('pointermove', (e) => {
-                if (!isDragging) return;
-                const deltaX = e.clientX - startX;
-                startX = e.clientX;
-                modelRotationY += deltaX * 0.8;
-                holder.setAttribute('rotation', `0 ${modelRotationY} 0`);
-            });
+    glCanvas.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      if (glCanvas.hasPointerCapture(e.pointerId)) {
+        glCanvas.releasePointerCapture(e.pointerId);
+      }
+    });
 
-            window.addEventListener('pointerup', () => {
-                isDragging = false;
-            });
-        })();
+    glCanvas.addEventListener('pointercancel', () => {
+      isDragging = false;
+    });
 
-        function selectView(view, angleY) {
-            currentInfo = view;
-            stopModelAutoRotate();
+    glCanvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 
-            modelRotationY = angleY;
-            const holder = document.getElementById('afamosa-holder');
-            holder.setAttribute('rotation', `0 ${modelRotationY} 0`);
+    zoomSlider.addEventListener('input', (e) => {
+      zoomFactor = Number(e.target.value);
+      if (activeObject) {
+        activeObject.scale.setScalar(modelBaseScale * zoomFactor);
+      }
+    });
 
-            document.querySelectorAll('.hotspot-chip').forEach(btn => btn.classList.remove('active'));
-            const activeBtn = document.getElementById('btn-' + view);
-            if (activeBtn) activeBtn.classList.add('active');
+    // ================= HERITAGE QUIZ LOGIC =================
+    function startQuiz() {
+      exitModal.style.display = 'none';
+      resultScreen.style.display = 'none';
+      quizIndex = 0;
+      quizScore = 0;
+      selectedOption = null;
+      renderQuizQuestion();
+      quizScreen.style.display = 'flex';
+    }
 
-            const data = historyData[view];
-            document.getElementById('model-info-title').innerText = data.title;
-            document.getElementById('model-info-description').innerText = data.description;
-            currentSpeech = data.description;
-        }
+    function renderQuizQuestion() {
+      const item = QUIZ_QUESTIONS[quizIndex];
+      const total = QUIZ_QUESTIONS.length;
+      selectedOption = null;
 
-        function openFullInformation() {
-            const data = historyData[currentInfo];
-            showPage('information');
-            document.getElementById('history-title').innerText = data.title;
-            document.getElementById('history-description').innerText = data.description;
-            currentSpeech = data.description;
-        }
+      document.getElementById('quiz-counter').textContent = `${quizIndex + 1} / ${total}`;
+      document.getElementById('quiz-progress-fill').style.width = `${((quizIndex + 1) / total) * 100}%`;
+      document.getElementById('quiz-q-label').textContent = `Question ${quizIndex + 1}`;
+      document.getElementById('quiz-question').textContent = item.q;
 
-        function readCurrentInfo() {
-            currentSpeech = historyData[currentInfo].description;
-            speak(currentSpeech);
-        }
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.disabled = true;
+      nextBtn.classList.remove('ready');
+      document.getElementById('quiz-next-label').textContent =
+        quizIndex === total - 1 ? 'Finish quiz' : 'Next question';
 
-        function readHistory() {
-            speak(document.getElementById('history-description').innerText);
-        }
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
 
-        function speak(text) {
-            stopReading();
-            if (!('speechSynthesis' in window)) {
-                alert('Speech is not supported in this browser.');
-                return;
-            }
-            const speech = new SpeechSynthesisUtterance(text);
-            speech.lang = 'en-US';
-            speech.rate = 0.9;
-            window.speechSynthesis.speak(speech);
-        }
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => {
+          selectedOption = idx;
+          Array.from(optionsContainer.children).forEach((el) => el.classList.remove('selected'));
+          btn.classList.add('selected');
+          nextBtn.disabled = false;
+          nextBtn.classList.add('ready');
+        });
+        optionsContainer.appendChild(btn);
+      });
+    }
 
-        function stopReading() {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-        }
+    function advanceQuiz() {
+      if (selectedOption === null) return;
+      if (selectedOption === QUIZ_QUESTIONS[quizIndex].correct) {
+        quizScore += 1;
+      }
 
-        function finishExperience() {
-            showPage('finish');
-        }
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        quizScreen.style.display = 'none';
+        document.getElementById('score-num').textContent = String(quizScore);
+        document.getElementById('result-desc').textContent =
+          `You scored ${quizScore} out of ${QUIZ_QUESTIONS.length}. Every visit keeps A Famosa’s story alive.`;
+        resultScreen.style.display = 'flex';
+      }
+    }
 
-        // QUIZ QUESTIONS
-        const questions = [
-            {
-                question: 'Which country built A Famosa in 1511?',
-                answers: ['British', 'Portuguese', 'Dutch', 'Japanese'],
-                correct: 1
-            },
-            {
-                question: 'In which Malaysian state is A Famosa located?',
-                answers: ['Johor', 'Negeri Sembilan', 'Melaka', 'Selangor'],
-                correct: 2
-            },
-            {
-                question: 'What is the surviving gate of A Famosa called?',
-                answers: ['Porta de Santiago', 'Porta de Lisboa', 'Fort Cornwallis', 'St. Paul Gate'],
-                correct: 0
-            },
-            {
-                question: 'In which year was A Famosa constructed by the Portuguese?',
-                answers: ['1400', '1511', '1641', '1824'],
-                correct: 1
-            },
-            {
-                question: 'What was the original purpose of A Famosa?',
-                answers: ['A school', 'A shopping centre', 'A fortress', 'A palace'],
-                correct: 2
-            },
-            {
-                question: 'Which historical period is A Famosa associated with?',
-                answers: ['Portuguese colonial period', 'Japanese occupation', 'Modern Malaysia', 'British independence'],
-                correct: 0
-            },
-            {
-                question: 'What material was mainly used in the fortress construction?',
-                answers: ['Plastic', 'Stone', 'Glass', 'Steel'],
-                correct: 1
-            },
-            {
-                question: 'Which city is associated with A Famosa?',
-                answers: ['Kuala Lumpur', 'Penang', 'Johor Bahru', 'Melaka'],
-                correct: 3
-            },
-            {
-                question: 'What can visitors see today at Porta de Santiago?',
-                answers: ['A complete fortress', 'A surviving historical gate', 'A modern tower', 'A new palace'],
-                correct: 1
-            },
-            {
-                question: 'Why is A Famosa important to Malaysian heritage?',
-                answers: ['It represents historical and cultural heritage', 'It is a modern shopping centre', 'It is a new government building', 'It is a sports stadium'],
-                correct: 0
-            }
-        ];
+    // ================= EVENT BINDINGS =================
+    document.getElementById('start').addEventListener('click', enterCameraStage);
+    document.getElementById('help-open-btn').addEventListener('click', () => {
+      helpModal.style.display = 'flex';
+    });
+    document.getElementById('help-close-btn').addEventListener('click', () => {
+      helpModal.style.display = 'none';
+    });
 
-        function startQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            answered = false;
-            document.getElementById('quiz-content').classList.remove('hidden');
-            document.getElementById('quiz-result-screen').classList.add('hidden');
-            showPage('quiz');
-            displayQuestion();
-        }
+    hudLeftBtn.addEventListener('click', () => {
+      if (stage === 'camera') {
+        returnToMainMenu();
+      } else if (stage === 'ar') {
+        exitModal.style.display = 'flex';
+      }
+    });
 
-        function displayQuestion() {
-            answered = false;
-            const question = questions[currentQuestion];
+    hudRightBtn.addEventListener('click', () => {
+      if (stage === 'camera') {
+        helpModal.style.display = 'flex';
+      } else if (stage === 'ar') {
+        document.body.classList.toggle('sheet-collapsed');
+      }
+    });
 
-            document.getElementById('question-count').innerText =
-                'Question ' + (currentQuestion + 1) + ' of ' + questions.length;
-            document.getElementById('progress-bar').style.width =
-                ((currentQuestion + 1) / questions.length * 100) + '%';
-            document.getElementById('question-text').innerText = question.question;
-            document.getElementById('quiz-feedback').innerText = '';
-            document.getElementById('next-question').classList.add('hidden');
+    sheetToggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('sheet-collapsed');
+    });
 
-            const options = document.getElementById('answer-options');
-            options.innerHTML = '';
+    document.getElementById('capture').addEventListener('click', captureFromVideo);
 
-            question.answers.forEach(function (answer, index) {
-                const button = document.createElement('button');
-                button.className = 'answer-btn';
-                button.innerText = String.fromCharCode(65 + index) + '. ' + answer;
-                button.onclick = function () {
-                    selectAnswer(index, button);
-                };
-                options.appendChild(button);
-            });
-        }
+    document.getElementById('gallery-btn').addEventListener('click', () => {
+      photoUpload.click();
+    });
 
-        function selectAnswer(index, selectedButton) {
-            if (answered) return;
-            answered = true;
+    photoUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        photoCanvas.width = img.width;
+        photoCanvas.height = img.height;
+        photoCanvas.getContext('2d').drawImage(img, 0, 0);
+        stopCameraStream();
+        enterARStage();
+      };
+      img.src = URL.createObjectURL(file);
+    });
 
-            const question = questions[currentQuestion];
-            const buttons = document.querySelectorAll('.answer-btn');
-            buttons.forEach(button => button.disabled = true);
+    Object.entries(dots).forEach(([sectorId, dotEl]) => {
+      dotEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSectorCard(Number(sectorId));
+      });
+    });
 
-            if (index === question.correct) {
-                score++;
-                selectedButton.classList.add('correct');
-                document.getElementById('quiz-feedback').innerText = 'Correct! Well done.';
-                document.getElementById('quiz-feedback').style.color = '#36834B';
-            } else {
-                selectedButton.classList.add('wrong');
-                buttons[question.correct].classList.add('correct');
-                document.getElementById('quiz-feedback').innerText =
-                    'Incorrect. The correct answer is ' + question.answers[question.correct] + '.';
-                document.getElementById('quiz-feedback').style.color = '#B64A42';
-            }
+    // Exit Prompt & Quiz Bindings
+    document.getElementById('exit-no-btn').addEventListener('click', returnToMainMenu);
+    document.getElementById('exit-yes-btn').addEventListener('click', startQuiz);
+    document.getElementById('quiz-close-btn').addEventListener('click', returnToMainMenu);
+    document.getElementById('quiz-next-btn').addEventListener('click', advanceQuiz);
+    document.getElementById('result-menu-btn').addEventListener('click', returnToMainMenu);
+    document.getElementById('result-retry-btn').addEventListener('click', startQuiz);
 
-            document.getElementById('next-question').classList.remove('hidden');
-        }
-
-        function nextQuestion() {
-            currentQuestion++;
-            if (currentQuestion < questions.length) {
-                displayQuestion();
-            } else {
-                displayResult();
-            }
-        }
-
-        function displayResult() {
-            document.getElementById('quiz-content').classList.add('hidden');
-            document.getElementById('quiz-result-screen').classList.remove('hidden');
-            document.getElementById('final-score').innerText = score + ' / ' + questions.length;
-
-            let message = '';
-            if (score >= 8) {
-                message = 'Excellent! You have a great understanding of A Famosa heritage.';
-            } else if (score >= 5) {
-                message = 'Good job! You have learned some interesting facts about A Famosa.';
-            } else {
-                message = 'Keep learning and explore A Famosa again to improve your knowledge.';
-            }
-
-            document.getElementById('result-message').innerText = message;
-        }
-    </script>
-
+    window.addEventListener('resize', () => {
+      if (!renderer || !camera) return;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+  </script>
 </body>
 </html>
