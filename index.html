@@ -1,353 +1,181 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>A Famosa AR 体验</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#702D32">
 
-  <!-- A-Frame & MindAR Image Tracking -->
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <title>A Famosa XR Heritage Experience</title>
 
-  <style>
-    :root {
-      --bg: #0f1115;
-      --card: #181c24;
-      --text: #f5f7fa;
-      --muted: #a0a8b8;
-      --accent: #e0a958;
-      --accent-text: #121212;
-      --border: rgba(255, 255, 255, 0.1);
-    }
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", sans-serif;
-      overflow-x: hidden;
-    }
-
-    #home-screen {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px 18px 28px;
-      max-width: 480px;
-      margin: 0 auto;
-      gap: 18px;
-    }
-
-    .header {
-      text-align: center;
-      padding-top: 6px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background: rgba(224, 169, 88, 0.12);
-      border: 1px solid rgba(224, 169, 88, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .header h1 {
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .header p {
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-img-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #101318;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-caption {
-      padding: 14px 16px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .hero-caption strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 18px;
-      font-size: 16px;
-      font-weight: 700;
-      background: var(--accent);
-      color: var(--accent-text);
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.985);
-      opacity: 0.92;
-    }
-
-    .status-box {
-      font-size: 13px;
-      line-height: 1.5;
-      color: #ffb4a2;
-      background: rgba(255, 100, 100, 0.1);
-      border: 1px solid rgba(255, 100, 100, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: none;
-    }
-
-    #ar-wrapper {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      background: #000;
-      display: none;
-      z-index: 20;
-    }
-
-    #ar-wrapper.active {
-      display: block;
-    }
-
-    .ar-topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);
-    }
-
-    .ar-hint {
-      font-size: 13px;
-      color: #fff;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(6px);
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .btn-close {
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(20, 24, 32, 0.85);
-      color: #fff;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    a-scene {
-      width: 100%;
-      height: 100%;
-    }
-  </style>
-</head>
-<body>
-
-  <main id="home-screen">
-    <header class="header">
-      <div class="badge">MALACCA HERITAGE · WEBAR</div>
-      <h1>A Famosa AR 导览</h1>
-      <p>手机打开网页即可预览 A Famosa，点击下方按钮开启相机扫描目标图像查看 3D 模型。</p>
-    </header>
-
-    <section class="hero-card">
-      <div class="hero-img-wrap">
-        <img
-          id="afamosa-hero-img"
-          src="./assets/afamosa-main.jpg.jpg"
-          alt="A Famosa 马六甲古城门"
-        />
-      </div>
-      <div class="hero-caption">
-        <strong>扫描提示：</strong>进入相机后，请允许浏览器访问摄像头，并将镜头对准 A Famosa 目标图。
-      </div>
-    </section>
-
-    <div class="actions">
-      <div id="error-msg" class="status-box"></div>
-      <button id="start-ar-btn" class="btn-primary" type="button">
-        开启 AR 相机
-      </button>
-    </div>
-  </main>
-
-  <div id="ar-wrapper">
-    <div class="ar-topbar">
-      <span id="tracking-status" class="ar-hint">正在初始化相机与识别目标...</span>
-      <button id="stop-ar-btn" class="btn-close" type="button">返回首页</button>
-    </div>
-
-    <a-scene
-      id="ar-scene"
-      mindar-image="imageTargetSrc: ./assets/afamosa-target.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;"
-      color-space="sRGB"
-      renderer="colorManagement: true, physicallyCorrectLights: true, antialias: true"
-      vr-mode-ui="enabled: false"
-      device-orientation-permission-ui="enabled: false"
-    >
-      <a-assets>
-        <a-asset-item id="afamosa-obj" src="./assets/a_famosa_v4.obj"></a-asset-item>
-      </a-assets>
-
-      <a-light type="ambient" intensity="1.1"></a-light>
-      <a-light type="directional" position="1 2 2" intensity="1.2"></a-light>
-
-      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-
-      <a-entity id="target-entity" mindar-image-target="targetIndex: 0">
-        <a-obj-model
-          src="#afamosa-obj"
-          position="0 0 0"
-          rotation="-90 0 0"
-          scale="0.05 0.05 0.05"
-        ></a-obj-model>
-      </a-entity>
-    </a-scene>
-  </div>
-
-  <script>
-    const homeScreen = document.getElementById("home-screen");
-    const arWrapper = document.getElementById("ar-wrapper");
-    const startBtn = document.getElementById("start-ar-btn");
-    const stopBtn = document.getElementById("stop-ar-btn");
-    const errorMsg = document.getElementById("error-msg");
-    const trackingStatus = document.getElementById("tracking-status");
-    const heroImg = document.getElementById("afamosa-hero-img");
-    const sceneEl = document.getElementById("ar-scene");
-    const targetEntity = document.getElementById("target-entity");
-
-    function showError(msg) {
-      errorMsg.textContent = msg;
-      errorMsg.style.display = "block";
-    }
-
-    function clearError() {
-      errorMsg.textContent = "";
-      errorMsg.style.display = "none";
-    }
-
-    heroImg.addEventListener("error", () => {
-      showError("首页图片加载失败，请检查 assets/afamosa-main.jpg.jpg 是否存在或路径是否正确。");
-    });
-
-    targetEntity.addEventListener("targetFound", () => {
-      trackingStatus.textContent = "已识别 A Famosa，正在显示模型";
-    });
-
-    targetEntity.addEventListener("targetLost", () => {
-      trackingStatus.textContent = "目标丢失，请重新对准 A Famosa 图片";
-    });
-
-    startBtn.addEventListener("click", async () => {
-      clearError();
-
-      if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        showError("当前不是 HTTPS 安全连接，手机浏览器可能会拦截相机。请部署到 HTTPS（如 GitHub Pages）后再用手机打开。");
-        return;
-      }
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showError("当前浏览器不支持相机调用，请尝试使用 Chrome 或 Safari 打开。");
-        return;
-      }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
-        stream.getTracks().forEach((track) => track.stop());
-
-        homeScreen.style.display = "none";
-        arWrapper.classList.add("active");
-        trackingStatus.textContent = "正在启动 AR 追踪...";
-
-        const arSystem = sceneEl.systems["mindar-image-system"];
-        if (arSystem) {
-          await arSystem.start();
-          trackingStatus.textContent = "请将镜头对准 A Famosa 目标图";
-        } else {
-          showError("AR 引擎未加载完成，请检查网络或 CDN 是否可访问。");
-          arWrapper.classList.remove("active");
-          homeScreen.style.display = "flex";
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
-      } catch (err) {
-        homeScreen.style.display = "flex";
-        arWrapper.classList.remove("active");
-        showError("无法开启相机，请在手机浏览器设置中允许摄像头权限。（详情：" + (err.message || err.name) + "）");
-      }
-    });
 
-    stopBtn.addEventListener("click", () => {
-      const arSystem = sceneEl.systems["mindar-image-system"];
-      if (arSystem) {
-        arSystem.stop();
-      }
-      arWrapper.classList.remove("active");
-      homeScreen.style.display = "flex";
-    });
-  </script>
-</body>
-</html>
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            font-family: Arial, sans-serif;
+            background: #F5EEE5;
+            color: #382B27;
+            overflow-x: hidden;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100dvh;
+            margin: auto;
+            background: #F5EEE5;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            min-height: 100dvh;
+            padding-bottom: 30px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .header {
+            padding: 22px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #702D32;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .close-btn {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: #EADBD0;
+            color: #702D32;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .main-content {
+            padding: 8px 20px 30px;
+        }
+
+        .eyebrow {
+            color: #9B7A62;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 27px;
+            line-height: 1.3;
+            color: #492B29;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #492B29;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 22px;
+            display: block;
+            background: #D7C5B4;
+        }
+
+        .main-description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #81736B;
+            margin: 18px 0 22px;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: #702D32;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .primary-btn:active {
+            opacity: 0.9;
+        }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #702D32;
+            border-radius: 14px;
+            background: transparent;
+            color: #702D32;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .page-title {
+            padding: 6px 20px 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: #492B29;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #81736B;
+        }
+
+        .instruction-number {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 22px;
+            align-items: flex-start;
+        }
+
+        .instruction-number:last-child {
+            margin-bottom: 0;
+        }
+
+        .number {
+            width: 34px;
+            height: 34px;
