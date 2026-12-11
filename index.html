@@ -179,3 +179,1016 @@
         .number {
             width: 34px;
             height: 34px;
+            min-width: 34px;
+            border-radius: 50%;
+            background: #702D32;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .instruction-text h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .instruction-text p {
+            color: #81736B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .bottom-action {
+            padding: 10px 20px 25px;
+        }
+
+        /* AR SCANNER */
+        .scan-container {
+            padding: 0 18px;
+        }
+
+        .camera-frame {
+            position: relative;
+            width: 100%;
+            height: 62dvh;
+            min-height: 380px;
+            max-height: 500px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #1E1A18;
+        }
+
+        #ar-scene {
+            width: 100% !important;
+            height: 100% !important;
+            position: absolute !important;
+            inset: 0 !important;
+            z-index: 1;
+        }
+
+        /* 确保 MindAR 注入的 video 在手机屏幕上正常铺满且可见 */
+        .camera-frame video {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            z-index: 0 !important;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .scan-frame {
+            width: 210px;
+            height: 210px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.18);
+        }
+
+        .camera-overlay p {
+            font-size: 13px;
+            line-height: 1.6;
+            text-shadow: 0 1px 5px black;
+        }
+
+        .camera-controls {
+            padding: 16px 0;
+        }
+
+        #scan-status {
+            color: #702D32;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.5;
+        }
+
+        /* 3D MODEL VIEWER (A-Frame OBJ) */
+        .model-container {
+            padding: 0 18px;
+        }
+
+        .model-stage {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            background: #E9DED1;
+            border-radius: 22px;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        #model-scene {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hotspot-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .hotspot-chip {
+            background: white;
+            color: #702D32;
+            border: 1px solid #D7C5B4;
+            border-radius: 12px;
+            padding: 10px 6px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .hotspot-chip.active {
+            background: #702D32;
+            color: white;
+            border-color: #702D32;
+        }
+
+        .model-instructions {
+            text-align: center;
+            color: #81736B;
+            font-size: 12px;
+            padding: 12px 10px;
+        }
+
+        .information-container {
+            padding: 0 18px;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .history-card h3 {
+            color: #492B29;
+            margin-bottom: 10px;
+        }
+
+        .history-card p {
+            color: #81736B;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .speaker-btn {
+            border: none;
+            background: #F1E2CE;
+            color: #702D32;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .finish-container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .finish-container h2 {
+            margin-bottom: 12px;
+        }
+
+        .finish-container p {
+            color: #81736B;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 7px;
+            border-radius: 10px;
+            background: #E6D9CD;
+            margin: 15px 0 25px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            width: 10%;
+            height: 100%;
+            background: #702D32;
+            transition: width 0.3s;
+        }
+
+        .question-count {
+            color: #9B7A62;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .question {
+            font-size: 20px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            background: white;
+            border: 1px solid #E6D9CD;
+            border-radius: 13px;
+            padding: 16px;
+            margin-bottom: 12px;
+            text-align: left;
+            color: #493B35;
+            font-size: 14px;
+        }
+
+        .answer-btn.correct {
+            background: #DDEBDD;
+            border-color: #56845A;
+        }
+
+        .answer-btn.wrong {
+            background: #F5DEDA;
+            border-color: #B64A42;
+        }
+
+        .answer-btn:disabled {
+            cursor: default;
+        }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0;
+            min-height: 20px;
+        }
+
+        .quiz-result {
+            font-size: 48px;
+            color: #702D32;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px 0;
+            }
+
+            .app {
+                max-width: 480px;
+                min-height: 850px;
+                border-radius: 25px;
+                box-shadow: 0 5px 30px rgba(0,0,0,0.12);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- MAIN MENU -->
+        <section id="home" class="page active">
+            <header class="header">
+                <div class="logo">A FAMOSA XR</div>
+            </header>
+
+            <div class="main-content">
+                <p class="eyebrow">MELAKA HISTORICAL HERITAGE</p>
+                <h1>Discover the Heritage of A Famosa</h1>
+
+                <!-- 匹配你 assets 文件夹里的实际文件名 afamosa-main.jpg.jpg -->
+                <img class="main-image"
+                     src="./assets/afamosa-main.jpg.jpg"
+                     onerror="this.onerror=null; this.src='./assets/afamosa-main.jpg';"
+                     alt="A Famosa Historical Building">
+
+                <p class="main-description">
+                    Step into history and explore the architecture,
+                    stories and heritage of A Famosa through
+                    an interactive XR experience.
+                </p>
+
+                <button class="primary-btn" onclick="startExperience()">
+                    Explore A Famosa
+                </button>
+
+                <button class="secondary-btn" onclick="showPage('help')">
+                    Help & Instructions
+                </button>
+            </div>
+        </section>
+
+        <!-- HELP AND INSTRUCTIONS -->
+        <section id="help" class="page">
+            <header class="header">
+                <div class="logo">HELP & INSTRUCTIONS</div>
+                <button class="close-btn" onclick="showPage('home')">X</button>
+            </header>
+
+            <div class="main-content">
+                <p class="eyebrow">HOW TO USE THE APPLICATION</p>
+                <h1>Explore A Famosa Step by Step</h1>
+
+                <div class="card">
+                    <div class="instruction-number">
+                        <div class="number">1</div>
+                        <div class="instruction-text">
+                            <h3>Scan the Building</h3>
+                            <p>Allow camera access and point your camera towards the A Famosa building or its designated image target.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-number">
+                        <div class="number">2</div>
+                        <div class="instruction-text">
+                            <h3>Explore the 3D Model</h3>
+                            <p>Rotate the A Famosa model horizontally and zoom in or out to explore its architecture.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-number">
+                        <div class="number">3</div>
+                        <div class="instruction-text">
+                            <h3>Discover Historical Information</h3>
+                            <p>Tap the interactive viewpoints to discover historical information from different angles.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-number">
+                        <div class="number">4</div>
+                        <div class="instruction-text">
+                            <h3>Listen to Information</h3>
+                            <p>Tap the speaker button to listen to the historical information.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-number">
+                        <div class="number">5</div>
+                        <div class="instruction-text">
+                            <h3>Complete the Quiz</h3>
+                            <p>After exploring, you can choose to answer the heritage quiz or return to the main menu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-action">
+                <button class="primary-btn" onclick="startExperience()">
+                    Let's Explore
+                </button>
+            </div>
+        </section>
+
+        <!-- AR SCANNER -->
+        <section id="scan" class="page">
+            <header class="header">
+                <div class="logo">AR SCANNER</div>
+                <button class="close-btn" onclick="leaveScanner()">X</button>
+            </header>
+
+            <div class="page-title">
+                <p class="eyebrow">A FAMOSA RECOGNITION</p>
+                <h1>Scan the Building</h1>
+            </div>
+
+            <div class="scan-container">
+                <div class="camera-frame" id="camera-frame">
+                    <a-scene id="ar-scene"
+                             mindar-image="imageTargetSrc: ./assets/afamosa-target.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;"
+                             embedded
+                             color-space="sRGB"
+                             renderer="colorManagement: true, physicallyCorrectLights: true"
+                             vr-mode-ui="enabled: false"
+                             device-orientation-permission-ui="enabled: false">
+
+                        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+                        <a-entity id="building-target"
+                                  mindar-image-target="targetIndex: 0">
+                        </a-entity>
+                    </a-scene>
+
+                    <div class="camera-overlay" id="camera-overlay">
+                        <div class="scan-frame"></div>
+                        <p id="overlay-text">
+                            Tap the button below to allow camera access and scan A Famosa.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="camera-controls">
+                    <button class="primary-btn" id="allow-camera" onclick="startAR()">
+                        Allow Camera & Start Scanning
+                    </button>
+
+                    <p id="scan-status">
+                        Allow camera access to automatically scan the A Famosa target.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D EXPERIENCE (适配你的 a_famosa_v4.obj) -->
+        <section id="model" class="page">
+            <header class="header">
+                <div class="logo">3D EXPERIENCE</div>
+                <button class="close-btn" onclick="finishExperience()">X</button>
+            </header>
+
+            <div class="page-title">
+                <p class="eyebrow">INTERACTIVE HERITAGE</p>
+                <h1>Explore A Famosa</h1>
+            </div>
+
+            <div class="model-container">
+                <div class="model-stage" id="model-stage">
+                    <a-scene id="model-scene"
+                             embedded
+                             renderer="colorManagement: true, antialias: true"
+                             vr-mode-ui="enabled: false"
+                             device-orientation-permission-ui="enabled: false">
+                        <a-assets>
+                            <a-asset-item id="afamosa-obj-asset" src="./assets/a_famosa_v4.obj"></a-asset-item>
+                        </a-assets>
+
+                        <a-light type="ambient" intensity="1.2"></a-light>
+                        <a-light type="directional" position="2 4 3" intensity="1.3"></a-light>
+
+                        <a-camera id="preview-camera" position="0 1.2 4" look-controls="enabled: false"></a-camera>
+
+                        <a-entity id="afamosa-holder" position="0 0.2 0" rotation="0 0 0">
+                            <a-obj-model src="#afamosa-obj-asset"
+                                         position="0 0 0"
+                                         scale="0.15 0.15 0.15"
+                                         material="color: #B68F72; roughness: 0.85">
+                            </a-obj-model>
+                        </a-entity>
+                    </a-scene>
+                </div>
+
+                <!-- 4 个视角热点按钮（替代原本 model-viewer 热点） -->
+                <div class="hotspot-bar">
+                    <button class="hotspot-chip" id="btn-front" onclick="selectView('front', 0)">1. Front</button>
+                    <button class="hotspot-chip" id="btn-left" onclick="selectView('left', 90)">2. Left</button>
+                    <button class="hotspot-chip" id="btn-right" onclick="selectView('right', -90)">3. Right</button>
+                    <button class="hotspot-chip" id="btn-back" onclick="selectView('back', 180)">4. Back</button>
+                </div>
+
+                <p class="model-instructions">
+                    Swipe left/right on the model to rotate, or tap a viewpoint button above.
+                </p>
+            </div>
+
+            <div class="information-container">
+                <div class="history-card">
+                    <h3 id="model-info-title">About A Famosa</h3>
+                    <p id="model-info-description">
+                        A Famosa was a Portuguese fortress constructed in Melaka in 1511. Today, Porta de Santiago remains as one of the most recognisable remains of the fortress.
+                    </p>
+
+                    <div class="audio-controls">
+                        <button class="speaker-btn" onclick="readCurrentInfo()">
+                            Speaker: Listen
+                        </button>
+                        <button class="speaker-btn" onclick="stopReading()">
+                            Stop Audio
+                        </button>
+                        <button class="speaker-btn" onclick="openFullInformation()">
+                            Read Details
+                        </button>
+                    </div>
+                </div>
+
+                <button class="primary-btn" onclick="finishExperience()">
+                    Finish Exploring
+                </button>
+            </div>
+        </section>
+
+        <!-- HISTORICAL INFORMATION -->
+        <section id="information" class="page">
+            <header class="header">
+                <div class="logo">HISTORICAL INFORMATION</div>
+                <button class="close-btn" onclick="showPage('model')">X</button>
+            </header>
+
+            <div class="main-content">
+                <p class="eyebrow">DISCOVER THE DETAILS</p>
+                <h1 id="history-title">A Famosa Heritage</h1>
+
+                <div class="history-card">
+                    <p id="history-description"></p>
+
+                    <div class="audio-controls">
+                        <button class="speaker-btn" onclick="readHistory()">
+                            Speaker: Listen to Information
+                        </button>
+                        <button class="speaker-btn" onclick="stopReading()">
+                            Stop Audio
+                        </button>
+                    </div>
+                </div>
+
+                <button class="primary-btn" onclick="showPage('model')">
+                    Back to 3D Model
+                </button>
+            </div>
+        </section>
+
+        <!-- FINISH EXPERIENCE -->
+        <section id="finish" class="page">
+            <header class="header">
+                <div class="logo">A FAMOSA XR</div>
+            </header>
+
+            <div class="finish-container">
+                <p class="eyebrow">EXPLORATION COMPLETED</p>
+                <h1>Thank You for Exploring</h1>
+
+                <p>
+                    You have completed the A Famosa heritage exploration.
+                    Would you like to test your knowledge before leaving?
+                </p>
+
+                <button class="primary-btn" onclick="startQuiz()">
+                    Yes, Take the Quiz
+                </button>
+
+                <button class="secondary-btn" onclick="showPage('home')">
+                    No, Back to Main Menu
+                </button>
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="page">
+            <header class="header">
+                <div class="logo">HERITAGE QUIZ</div>
+                <button class="close-btn" onclick="showPage('home')">X</button>
+            </header>
+
+            <div class="main-content" id="quiz-content">
+                <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+                <h1>A Famosa Quiz</h1>
+
+                <p class="question-count" id="question-count">
+                    Question 1 of 10
+                </p>
+
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="progress-bar"></div>
+                </div>
+
+                <h2 class="question" id="question-text"></h2>
+                <div id="answer-options"></div>
+                <p class="quiz-feedback" id="quiz-feedback"></p>
+
+                <button class="primary-btn hidden"
+                        id="next-question"
+                        onclick="nextQuestion()">
+                    Next Question
+                </button>
+            </div>
+
+            <div class="main-content hidden" id="quiz-result-screen">
+                <p class="eyebrow">QUIZ COMPLETED</p>
+                <h1>Well Done!</h1>
+                <p>Your final score is:</p>
+                <div class="quiz-result" id="final-score"></div>
+                <p id="result-message"></p>
+
+                <button class="primary-btn" onclick="startQuiz()">
+                    Try Again
+                </button>
+
+                <button class="secondary-btn" onclick="showPage('home')">
+                    Back to Main Menu
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        let arSystem = null;
+        let currentInfo = 'general';
+        let currentSpeech = '';
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        let targetFound = false;
+        let modelRotationY = 0;
+        let autoRotateTimer = null;
+
+        const historyData = {
+            general: {
+                title: 'About A Famosa',
+                description: 'A Famosa was a Portuguese fortress constructed in Melaka in 1511. Today, Porta de Santiago remains as one of the most recognisable remains of the fortress.'
+            },
+            front: {
+                title: 'Front View',
+                description: 'The front entrance provides a view of Porta de Santiago, the surviving gate of the Portuguese fortress. Its stone structure reflects the historical military architecture of the period.'
+            },
+            left: {
+                title: 'Left View',
+                description: 'The left side provides another perspective of the remaining fortress structure. Observe the stonework and architectural features that represent the historical construction.'
+            },
+            right: {
+                title: 'Right View',
+                description: 'The right side allows visitors to explore the remaining architectural details of the historic gate and understand the layout of the fortress.'
+            },
+            back: {
+                title: 'Back View',
+                description: 'The rear view provides another perspective of the surviving structure. Compare the architectural appearance with the front entrance to understand the historical remains.'
+            }
+        };
+
+        // PAGE NAVIGATION
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            document.getElementById(pageId).classList.add('active');
+            stopReading();
+            window.scrollTo(0, 0);
+
+            if (pageId === 'model') {
+                startModelAutoRotate();
+            } else {
+                stopModelAutoRotate();
+            }
+        }
+
+        // MAIN MENU
+        function startExperience() {
+            showPage('scan');
+        }
+
+        // AR SCANNER - AUTOMATIC TARGET DETECTION
+        async function startAR() {
+            const scene = document.getElementById('ar-scene');
+            const status = document.getElementById('scan-status');
+            const overlay = document.getElementById('camera-overlay');
+            const overlayText = document.getElementById('overlay-text');
+            const allowBtn = document.getElementById('allow-camera');
+
+            try {
+                if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+                    status.innerText = 'Camera requires HTTPS (such as GitHub Pages) or localhost.';
+                    return;
+                }
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    status.innerText = 'Your browser does not support camera access. Please use Safari or Chrome.';
+                    return;
+                }
+
+                status.innerText = 'Requesting camera permission...';
+
+                // 先主动触发手机后置摄像头权限弹窗，避免部分机型直接卡住
+                const testStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                testStream.getTracks().forEach(track => track.stop());
+
+                if (!arSystem) {
+                    arSystem = scene.systems['mindar-image-system'];
+                    const target = document.getElementById('building-target');
+
+                    target.addEventListener('targetFound', function () {
+                        if (targetFound) return;
+                        targetFound = true;
+                        status.innerText = 'A Famosa target detected! Loading 3D experience...';
+
+                        setTimeout(function () {
+                            stopAR();
+                            showPage('model');
+                        }, 1000);
+                    });
+
+                    target.addEventListener('targetLost', function () {
+                        if (!targetFound) {
+                            status.innerText = 'Target lost. Point your camera at A Famosa again.';
+                        }
+                    });
+                }
+
+                targetFound = false;
+                await arSystem.start();
+
+                // 保留扫描框提示，去掉深色遮罩让相机画面清晰显示
+                overlay.style.background = 'transparent';
+                overlayText.innerText = 'Point your camera at the A Famosa target.';
+                allowBtn.style.display = 'none';
+
+                status.innerText = 'Camera active. Point your camera at the A Famosa target.';
+            } catch (error) {
+                overlay.style.background = 'rgba(0, 0, 0, 0.25)';
+                allowBtn.style.display = 'block';
+                status.innerText = 'Unable to start camera. Please allow camera permission in browser settings.';
+                console.error(error);
+            }
+        }
+
+        function stopAR() {
+            try {
+                if (arSystem) {
+                    arSystem.stop();
+                }
+            } catch (e) {
+                console.warn(e);
+            }
+
+            const overlay = document.getElementById('camera-overlay');
+            const overlayText = document.getElementById('overlay-text');
+            overlay.style.background = 'rgba(0, 0, 0, 0.25)';
+            overlayText.innerText = 'Tap the button below to allow camera access and scan A Famosa.';
+            document.getElementById('allow-camera').style.display = 'block';
+        }
+
+        function leaveScanner() {
+            targetFound = false;
+            stopAR();
+            showPage('home');
+        }
+
+        // 3D MODEL INTERACTION (TOUCH ROTATE + VIEWPOINTS)
+        function startModelAutoRotate() {
+            stopModelAutoRotate();
+            const holder = document.getElementById('afamosa-holder');
+            autoRotateTimer = setInterval(() => {
+                modelRotationY = (modelRotationY + 0.6) % 360;
+                if (holder) {
+                    holder.setAttribute('rotation', `0 ${modelRotationY} 0`);
+                }
+            }, 30);
+        }
+
+        function stopModelAutoRotate() {
+            if (autoRotateTimer) {
+                clearInterval(autoRotateTimer);
+                autoRotateTimer = null;
+            }
+        }
+
+        (function initTouchRotate() {
+            const stage = document.getElementById('model-stage');
+            const holder = document.getElementById('afamosa-holder');
+            let isDragging = false;
+            let startX = 0;
+
+            stage.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                startX = e.clientX;
+                stopModelAutoRotate();
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - startX;
+                startX = e.clientX;
+                modelRotationY += deltaX * 0.8;
+                holder.setAttribute('rotation', `0 ${modelRotationY} 0`);
+            });
+
+            window.addEventListener('pointerup', () => {
+                isDragging = false;
+            });
+        })();
+
+        function selectView(view, angleY) {
+            currentInfo = view;
+            stopModelAutoRotate();
+
+            modelRotationY = angleY;
+            const holder = document.getElementById('afamosa-holder');
+            holder.setAttribute('rotation', `0 ${modelRotationY} 0`);
+
+            document.querySelectorAll('.hotspot-chip').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-' + view);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const data = historyData[view];
+            document.getElementById('model-info-title').innerText = data.title;
+            document.getElementById('model-info-description').innerText = data.description;
+            currentSpeech = data.description;
+        }
+
+        function openFullInformation() {
+            const data = historyData[currentInfo];
+            showPage('information');
+            document.getElementById('history-title').innerText = data.title;
+            document.getElementById('history-description').innerText = data.description;
+            currentSpeech = data.description;
+        }
+
+        function readCurrentInfo() {
+            currentSpeech = historyData[currentInfo].description;
+            speak(currentSpeech);
+        }
+
+        function readHistory() {
+            speak(document.getElementById('history-description').innerText);
+        }
+
+        function speak(text) {
+            stopReading();
+            if (!('speechSynthesis' in window)) {
+                alert('Speech is not supported in this browser.');
+                return;
+            }
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.lang = 'en-US';
+            speech.rate = 0.9;
+            window.speechSynthesis.speak(speech);
+        }
+
+        function stopReading() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function finishExperience() {
+            showPage('finish');
+        }
+
+        // QUIZ QUESTIONS
+        const questions = [
+            {
+                question: 'Which country built A Famosa in 1511?',
+                answers: ['British', 'Portuguese', 'Dutch', 'Japanese'],
+                correct: 1
+            },
+            {
+                question: 'In which Malaysian state is A Famosa located?',
+                answers: ['Johor', 'Negeri Sembilan', 'Melaka', 'Selangor'],
+                correct: 2
+            },
+            {
+                question: 'What is the surviving gate of A Famosa called?',
+                answers: ['Porta de Santiago', 'Porta de Lisboa', 'Fort Cornwallis', 'St. Paul Gate'],
+                correct: 0
+            },
+            {
+                question: 'In which year was A Famosa constructed by the Portuguese?',
+                answers: ['1400', '1511', '1641', '1824'],
+                correct: 1
+            },
+            {
+                question: 'What was the original purpose of A Famosa?',
+                answers: ['A school', 'A shopping centre', 'A fortress', 'A palace'],
+                correct: 2
+            },
+            {
+                question: 'Which historical period is A Famosa associated with?',
+                answers: ['Portuguese colonial period', 'Japanese occupation', 'Modern Malaysia', 'British independence'],
+                correct: 0
+            },
+            {
+                question: 'What material was mainly used in the fortress construction?',
+                answers: ['Plastic', 'Stone', 'Glass', 'Steel'],
+                correct: 1
+            },
+            {
+                question: 'Which city is associated with A Famosa?',
+                answers: ['Kuala Lumpur', 'Penang', 'Johor Bahru', 'Melaka'],
+                correct: 3
+            },
+            {
+                question: 'What can visitors see today at Porta de Santiago?',
+                answers: ['A complete fortress', 'A surviving historical gate', 'A modern tower', 'A new palace'],
+                correct: 1
+            },
+            {
+                question: 'Why is A Famosa important to Malaysian heritage?',
+                answers: ['It represents historical and cultural heritage', 'It is a modern shopping centre', 'It is a new government building', 'It is a sports stadium'],
+                correct: 0
+            }
+        ];
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quiz-content').classList.remove('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            showPage('quiz');
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            answered = false;
+            const question = questions[currentQuestion];
+
+            document.getElementById('question-count').innerText =
+                'Question ' + (currentQuestion + 1) + ' of ' + questions.length;
+            document.getElementById('progress-bar').style.width =
+                ((currentQuestion + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = question.question;
+            document.getElementById('quiz-feedback').innerText = '';
+            document.getElementById('next-question').classList.add('hidden');
+
+            const options = document.getElementById('answer-options');
+            options.innerHTML = '';
+
+            question.answers.forEach(function (answer, index) {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.innerText = String.fromCharCode(65 + index) + '. ' + answer;
+                button.onclick = function () {
+                    selectAnswer(index, button);
+                };
+                options.appendChild(button);
+            });
+        }
+
+        function selectAnswer(index, selectedButton) {
+            if (answered) return;
+            answered = true;
+
+            const question = questions[currentQuestion];
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach(button => button.disabled = true);
+
+            if (index === question.correct) {
+                score++;
+                selectedButton.classList.add('correct');
+                document.getElementById('quiz-feedback').innerText = 'Correct! Well done.';
+                document.getElementById('quiz-feedback').style.color = '#36834B';
+            } else {
+                selectedButton.classList.add('wrong');
+                buttons[question.correct].classList.add('correct');
+                document.getElementById('quiz-feedback').innerText =
+                    'Incorrect. The correct answer is ' + question.answers[question.correct] + '.';
+                document.getElementById('quiz-feedback').style.color = '#B64A42';
+            }
+
+            document.getElementById('next-question').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                displayQuestion();
+            } else {
+                displayResult();
+            }
+        }
+
+        function displayResult() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score + ' / ' + questions.length;
+
+            let message = '';
+            if (score >= 8) {
+                message = 'Excellent! You have a great understanding of A Famosa heritage.';
+            } else if (score >= 5) {
+                message = 'Good job! You have learned some interesting facts about A Famosa.';
+            } else {
+                message = 'Keep learning and explore A Famosa again to improve your knowledge.';
+            }
+
+            document.getElementById('result-message').innerText = message;
+        }
+    </script>
+
+</body>
+</html>
