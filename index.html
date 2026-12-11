@@ -1,1550 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>A Famosa — XR Heritage Experience</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-parchment: #f3ece0;
-      --bg-card: #f8f3ea;
-      --bg-card-hover: #efe6d6;
-      --brown-dark: #4f311c;
-      --brown-deep: #3b2313;
-      --brown-mid: #6d472c;
-      --brown-muted: #7e6c5a;
-      --gold-line: #b99e77;
-      --border-tan: #d8cbb8;
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    body {
-      margin: 0;
-      height: 100vh;
-      overflow: hidden;
-      background: #1a1512;
-      color: var(--brown-deep);
-      touch-action: none;
-      font-family: var(--sans);
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    /* ================= SCREEN 1: MAIN MENU ================= */
-    #main-menu {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 28px 24px 26px;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(255, 252, 245, 0.7), transparent 65%),
-        var(--bg-parchment);
-      border: 10px solid #1f1916;
-      overflow-y: auto;
-      touch-action: pan-y;
-    }
-
-    .menu-header-tag {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: var(--brown-muted);
-      text-transform: uppercase;
-    }
-
-    .menu-header-tag::before,
-    .menu-header-tag::after {
-      content: "";
-      height: 1px;
-      width: 34px;
-      background: var(--gold-line);
-      opacity: 0.7;
-    }
-
-    .menu-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      width: 100%;
-      max-width: 360px;
-      margin: auto 0;
-    }
-
-    .arch-illustration {
-      width: 240px;
-      max-width: 72vw;
-      height: auto;
-      margin-bottom: 10px;
-    }
-
-    .menu-kicker {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 21px;
-      font-weight: 500;
-      color: var(--brown-mid);
-      margin: 0 0 2px;
-    }
-
-    .menu-title {
-      font-family: var(--serif);
-      font-size: 46px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      line-height: 1.05;
-      color: var(--brown-deep);
-      margin: 0 0 14px;
-      text-transform: uppercase;
-    }
-
-    .menu-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      color: var(--brown-mid);
-      font-size: 12px;
-    }
-
-    .menu-divider::before,
-    .menu-divider::after {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--gold-line);
-    }
-
-    .menu-subtag {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: var(--brown-mid);
-      text-transform: uppercase;
-      margin: 0 0 14px;
-    }
-
-    .menu-desc {
-      font-family: var(--serif);
-      font-size: 21px;
-      line-height: 1.35;
-      color: var(--brown-muted);
-      margin: 0;
-      max-width: 290px;
-    }
-
-    .menu-footer {
-      width: 100%;
-      max-width: 360px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .btn-primary-heritage {
-      position: relative;
-      width: 100%;
-      padding: 17px 20px;
-      background: var(--brown-dark);
-      color: #fdf9f2;
-      border-radius: 6px;
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 6px 18px rgba(59, 35, 19, 0.25);
-    }
-
-    .btn-primary-heritage::after {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(253, 249, 242, 0.24);
-      border-radius: 3px;
-      pointer-events: none;
-    }
-
-    .btn-primary-heritage .arrow-right {
-      position: absolute;
-      right: 18px;
-      font-family: var(--sans);
-      font-size: 15px;
-      opacity: 0.85;
-    }
-
-    .btn-secondary-heritage {
-      width: 100%;
-      padding: 15px 18px;
-      background: var(--bg-card);
-      color: var(--brown-dark);
-      border: 1px solid var(--border-tan);
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .menu-bottom-quote {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14px;
-      color: var(--brown-muted);
-    }
-
-    .menu-bottom-quote::before,
-    .menu-bottom-quote::after {
-      content: "";
-      width: 24px;
-      height: 1px;
-      background: var(--border-tan);
-    }
-
-    /* ================= SCREEN 2 & 3: CAMERA + AR STAGE ================= */
-    #cam, #photo, #gl {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-    }
-
-    #cam, #photo {
-      object-fit: cover;
-    }
-
-    #cam { z-index: 1; display: none; }
-    #photo { z-index: 2; display: none; }
-    #gl { z-index: 3; display: none; }
-
-    /* Top HUD (Shared by Live Camera & AR Reconstruction) */
-    #hud-top {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 14;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 18px 24px;
-      background: linear-gradient(180deg, rgba(22, 18, 14, 0.72) 0%, rgba(22, 18, 14, 0) 100%);
-      pointer-events: none;
-    }
-
-    .hud-circle-btn {
-      pointer-events: auto;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(34, 28, 23, 0.55);
-      border: 1px solid rgba(255, 248, 238, 0.35);
-      color: #fdf9f2;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(8px);
-    }
-
-    .hud-title-wrap {
-      text-align: center;
-      color: #fdf9f2;
-    }
-
-    #hud-title {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.1;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    }
-
-    #hud-subtitle {
-      margin-top: 3px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(253, 249, 242, 0.85);
-    }
-
-    /* Corner Framing Guides (Live Camera) */
-    #viewfinder {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -56%);
-      width: min(74vw, 310px);
-      height: min(44vh, 300px);
-      z-index: 8;
-      display: none;
-      pointer-events: none;
-    }
-
-    .vf-corner {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-color: rgba(255, 250, 242, 0.88);
-      border-style: solid;
-    }
-
-    .vf-tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
-    .vf-tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
-    .vf-bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
-    .vf-br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
-
-    /* Live Camera Bottom Controls */
-    #camera-controls {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 12;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      padding: 20px 20px 28px;
-      background: linear-gradient(0deg, rgba(20, 16, 13, 0.82) 0%, rgba(20, 16, 13, 0) 100%);
-      pointer-events: none;
-    }
-
-    .capture-banner {
-      width: 100%;
-      max-width: 360px;
-      padding: 13px 16px;
-      border-radius: 6px;
-      background: rgba(54, 43, 33, 0.85);
-      border: 1px solid rgba(216, 203, 184, 0.28);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #fdf9f2;
-    }
-
-    .banner-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #c59b6d;
-      flex: none;
-    }
-
-    .banner-title {
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.15;
-    }
-
-    .banner-sub {
-      font-size: 11px;
-      color: rgba(243, 236, 224, 0.78);
-      margin-top: 2px;
-    }
-
-    .shutter-row {
-      width: 100%;
-      max-width: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      pointer-events: auto;
-    }
-
-    .photo-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: rgba(253, 249, 242, 0.85);
-      text-transform: uppercase;
-      width: 44px;
-    }
-
-    #capture {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #fdf9f2;
-      border: 4px solid rgba(253, 249, 242, 0.42);
-      background-clip: padding-box;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    #gallery-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(45, 36, 28, 0.75);
-      border: 1px solid rgba(253, 249, 242, 0.3);
-      color: #fdf9f2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-
-    /* AR Rotation + Zoom Controls */
-    #ar-controls {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 248px;
-      z-index: 12;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-      transition: bottom 0.25s ease;
-    }
-
-    body.sheet-collapsed #ar-controls {
-      bottom: 92px;
-    }
-
-    .rotate-hint {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #fdf9f2;
-      text-transform: uppercase;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-    }
-
-    .zoom-pill {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(54, 43, 33, 0.82);
-      border: 1px solid rgba(216, 203, 184, 0.3);
-      backdrop-filter: blur(8px);
-      color: #fdf9f2;
-      font-size: 12px;
-    }
-
-    #zoom-slider {
-      width: 125px;
-      accent-color: #c59b6d;
-      cursor: pointer;
-    }
-
-    /* Hint Dots (Angle Sectors) */
-    .hint-dot {
-      position: fixed;
-      z-index: 15;
-      width: 28px;
-      height: 28px;
-      margin: -14px 0 0 -14px;
-      border-radius: 50%;
-      background: var(--brown-dark);
-      border: 2.5px solid #fdf9f2;
-      display: none;
-      cursor: pointer;
-      box-shadow: 0 0 14px rgba(197, 155, 109, 0.95);
-    }
-
-    .hint-dot::after {
-      content: "";
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      border: 2px solid #e6c69c;
-      animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-    }
-
-    @keyframes pulse-ring {
-      0% { transform: scale(0.7); opacity: 0.95; }
-      100% { transform: scale(1.85); opacity: 0; }
-    }
-
-    #dot-90  { top: 42%; left: 74%; }
-    #dot-180 { top: 52%; left: 50%; }
-    #dot-270 { top: 42%; left: 26%; }
-
-    /* Bottom Heritage Sheet (AR Screen) */
-    #heritage-sheet {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 16;
-      display: none;
-      flex-direction: column;
-      background: var(--bg-parchment);
-      color: var(--brown-deep);
-      border-top: 1px solid var(--border-tan);
-      border-radius: 18px 18px 0 0;
-      padding: 10px 22px 22px;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.38);
-      max-height: 52vh;
-      overflow-y: auto;
-      touch-action: pan-y;
-      transition: transform 0.25s ease;
-    }
-
-    body.sheet-collapsed #heritage-sheet {
-      transform: translateY(calc(100% - 76px));
-      overflow: hidden;
-    }
-
-    .sheet-handle {
-      width: 36px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--border-tan);
-      margin: 0 auto 10px;
-    }
-
-    .sheet-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .sheet-kicker {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--brown-muted);
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-
-    #sheet-title {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--brown-deep);
-    }
-
-    #sheet-toggle-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--brown-mid);
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease;
-    }
-
-    body.sheet-collapsed #sheet-toggle-btn {
-      transform: rotate(180deg);
-    }
-
-    #sheet-desc {
-      margin: 10px 0 14px;
-      font-family: var(--serif);
-      font-size: 16.5px;
-      line-height: 1.42;
-      color: var(--brown-muted);
-    }
-
-    .sheet-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--border-tan);
-      border-bottom: 1px solid var(--border-tan);
-      padding: 10px 0;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .stat-col:not(:last-child) {
-      border-right: 1px solid var(--border-tan);
-    }
-
-    .stat-val {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--brown-deep);
-    }
-
-    .stat-lbl {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--brown-muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .archive-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-tan);
-    }
-
-    .archive-thumb {
-      width: 48px;
-      height: 38px;
-      border-radius: 4px;
-      background: #e9decb;
-      border: 1px solid var(--border-tan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: none;
-    }
-
-    .archive-kicker {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--brown-mid);
-      text-transform: uppercase;
-    }
-
-    #sheet-note {
-      font-size: 12px;
-      line-height: 1.38;
-      color: var(--brown-muted);
-      margin-top: 2px;
-    }
-
-    /* ================= MODALS (HELP & EXIT PROMPT) ================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      background: rgba(24, 19, 15, 0.72);
-      backdrop-filter: blur(6px);
-    }
-
-    .dialog-card {
-      position: relative;
-      width: 100%;
-      max-width: 350px;
-      background: var(--bg-parchment);
-      color: var(--brown-deep);
-      border-radius: 8px;
-      padding: 28px 22px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .dialog-card::after {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid var(--border-tan);
-      border-radius: 5px;
-      pointer-events: none;
-    }
-
-    .dialog-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-line);
-      box-shadow: inset 0 0 0 3px var(--bg-parchment), inset 0 0 0 4px rgba(185, 158, 119, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--serif);
-      font-size: 22px;
-      color: var(--brown-dark);
-    }
-
-    .dialog-kicker {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 17px;
-      color: var(--brown-mid);
-      margin-bottom: 4px;
-    }
-
-    .dialog-title {
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--brown-deep);
-      margin: 0 0 10px;
-      line-height: 1.15;
-    }
-
-    .dialog-text {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--brown-muted);
-      margin: 0 0 20px;
-    }
-
-    .dialog-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 10px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .btn-dialog-outline {
-      padding: 13px 12px;
-      background: var(--bg-card);
-      color: var(--brown-dark);
-      border: 1px solid var(--border-tan);
-      border-radius: 5px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .btn-dialog-solid {
-      padding: 13px 12px;
-      background: var(--brown-dark);
-      color: #fdf9f2;
-      border-radius: 5px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .help-list {
-      text-align: left;
-      margin: 0 0 18px;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--brown-muted);
-    }
-
-    /* ================= SCREEN 4 & 5: HERITAGE QUIZ & SCORE ================= */
-    #quiz-screen, #result-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 45;
-      display: none;
-      flex-direction: column;
-      background: var(--bg-parchment);
-      border: 10px solid #1f1916;
-      padding: 20px 22px 26px;
-      overflow-y: auto;
-      touch-action: pan-y;
-    }
-
-    .quiz-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .quiz-close-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-tan);
-      color: var(--brown-deep);
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .quiz-header-title {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--brown-deep);
-    }
-
-    #quiz-counter {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--brown-muted);
-      letter-spacing: 0.08em;
-    }
-
-    .quiz-progress-track {
-      width: 100%;
-      height: 3px;
-      background: var(--border-tan);
-      margin-bottom: 28px;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    #quiz-progress-fill {
-      height: 100%;
-      width: 33.33%;
-      background: var(--brown-dark);
-      transition: width 0.25s ease;
-    }
-
-    #quiz-q-label {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 17px;
-      color: var(--brown-mid);
-      margin-bottom: 6px;
-    }
-
-    #quiz-question {
-      font-family: var(--serif);
-      font-size: 31px;
-      font-weight: 600;
-      line-height: 1.18;
-      color: var(--brown-deep);
-      margin: 0 0 24px;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 12px;
-      margin-bottom: auto;
-    }
-
-    .quiz-opt {
-      width: 100%;
-      padding: 15px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-tan);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-      color: var(--brown-deep);
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .quiz-opt.selected {
-      background: #eadcc6;
-      border-color: var(--brown-dark);
-      box-shadow: 0 4px 12px rgba(79, 49, 28, 0.12);
-    }
-
-    .opt-letter {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--border-tan);
-      background: var(--bg-parchment);
-      font-family: var(--serif);
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: none;
-    }
-
-    .quiz-opt.selected .opt-letter {
-      background: var(--brown-dark);
-      color: #fdf9f2;
-      border-color: var(--brown-dark);
-    }
-
-    #quiz-next-btn {
-      margin-top: 22px;
-      width: 100%;
-      padding: 17px 20px;
-      border-radius: 6px;
-      background: #9f968b;
-      color: #fdf9f2;
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 600;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #quiz-next-btn.ready {
-      background: var(--brown-dark);
-    }
-
-    #quiz-next-btn .arrow-right {
-      position: absolute;
-      right: 18px;
-      font-family: var(--sans);
-      font-size: 15px;
-    }
-
-    /* Result Screen */
-    .result-body {
-      margin: auto 0;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .score-ring {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-line);
-      box-shadow: inset 0 0 0 4px var(--bg-parchment), inset 0 0 0 5px rgba(185, 158, 119, 0.45);
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      padding-top: 26px;
-      margin-bottom: 22px;
-      font-family: var(--serif);
-      color: var(--brown-deep);
-    }
-
-    #score-num {
-      font-size: 38px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .score-denom {
-      font-size: 16px;
-      color: var(--brown-muted);
-      margin-left: 2px;
-    }
-
-    .result-kicker {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 19px;
-      color: var(--brown-mid);
-      margin-bottom: 6px;
-    }
-
-    .result-title {
-      font-family: var(--serif);
-      font-size: 38px;
-      font-weight: 600;
-      color: var(--brown-deep);
-      margin: 0 0 12px;
-    }
-
-    #result-desc {
-      font-family: var(--serif);
-      font-size: 18px;
-      line-height: 1.45;
-      color: var(--brown-muted);
-      max-width: 280px;
-      margin: 0 0 28px;
-    }
-
-    .result-actions {
-      width: 100%;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Toast Message */
-    #status-toast {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      background: rgba(34, 26, 20, 0.92);
-      color: #fdf9f2;
-      border: 1px solid rgba(216, 203, 184, 0.35);
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      text-align: center;
-      max-width: 84vw;
-      display: none;
-    }
-  </style>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
-      "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/"
-    }
-  }
-  </script>
-</head>
-<body>
-  <!-- ================= SCREEN 1: MAIN MENU ================= -->
-  <section id="main-menu" aria-label="Main Menu">
-    <div class="menu-header-tag">MELAKA · EST. 1511</div>
-
-    <div class="menu-hero">
-      <!-- Architectural Porta de Santiago Line Art -->
-      <svg class="arch-illustration" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M36 146V84L54 66L68 74L84 44L104 54L130 24L156 54L176 44L192 74L206 66L224 84V146" stroke="#b99e77" stroke-width="1.3"/>
-        <path d="M52 146V94L70 82L84 62L106 72L130 46L154 72L176 62L190 82L208 94V146" stroke="#b99e77" stroke-width="1.1"/>
-        <rect x="98" y="84" width="64" height="62" stroke="#b99e77" stroke-width="1.2"/>
-        <path d="M104 84V68L130 56L156 68V84" stroke="#b99e77" stroke-width="1.2"/>
-        <path d="M130 64V76M124 70H136" stroke="#9e8058" stroke-width="1.2"/>
-        <path d="M114 146V116C114 107.163 121.163 100 130 100C138.837 100 146 107.163 146 116V146" stroke="#b99e77" stroke-width="1.3"/>
-        <line x1="66" y1="108" x2="82" y2="108" stroke="#b99e77" stroke-width="1"/>
-        <line x1="66" y1="126" x2="82" y2="126" stroke="#b99e77" stroke-width="1"/>
-        <line x1="178" y1="108" x2="194" y2="108" stroke="#b99e77" stroke-width="1"/>
-        <line x1="178" y1="126" x2="194" y2="126" stroke="#b99e77" stroke-width="1"/>
-        <line x1="16" y1="146" x2="244" y2="146" stroke="#9e8058" stroke-width="1.3"/>
-        <line x1="40" y1="150" x2="220" y2="150" stroke="#b99e77" stroke-width="0.9"/>
-      </svg>
-
-      <p class="menu-kicker">Discover</p>
-      <h1 class="menu-title">A FAMOSA</h1>
-      <div class="menu-divider">✦</div>
-      <p class="menu-subtag">XR HERITAGE EXPERIENCE</p>
-      <p class="menu-desc">Explore Melaka through Augmented Reality</p>
-    </div>
-
-    <div class="menu-footer">
-      <button id="start" class="btn-primary-heritage" type="button">
-        <span>⛶</span>
-        <span>Start AR</span>
-        <span class="arrow-right">›</span>
-      </button>
-
-      <button id="help-open-btn" class="btn-secondary-heritage" type="button">
-        <span>?</span>
-        <span>HELP &amp; INSTRUCTIONS</span>
-      </button>
-
-      <div class="menu-bottom-quote">A gateway to the past</div>
-    </div>
-  </section>
-
-  <!-- ================= SCREEN 2 & 3: CAMERA + AR STAGE ================= -->
-  <video id="cam" autoplay playsinline muted></video>
-  <canvas id="photo"></canvas>
-  <canvas id="gl"></canvas>
-  <input id="photo-upload" type="file" accept="image/*" hidden>
-
-  <div id="status-toast"></div>
-
-  <!-- Top HUD -->
-  <header id="hud-top">
-    <button id="hud-left-btn" class="hud-circle-btn" type="button" aria-label="Back">‹</button>
-    <div class="hud-title-wrap">
-      <div id="hud-title">Frame A Famosa</div>
-      <div id="hud-subtitle">LIVE CAMERA</div>
-    </div>
-    <button id="hud-right-btn" class="hud-circle-btn" type="button" aria-label="Info or Help">?</button>
-  </header>
-
-  <!-- Viewfinder Corner Guides -->
-  <div id="viewfinder" aria-hidden="true">
-    <div class="vf-corner vf-tl"></div>
-    <div class="vf-corner vf-tr"></div>
-    <div class="vf-corner vf-bl"></div>
-    <div class="vf-corner vf-br"></div>
-  </div>
-
-  <!-- Live Camera Bottom Bar -->
-  <div id="camera-controls">
-    <div class="capture-banner">
-      <span class="banner-dot"></span>
-      <div>
-        <div class="banner-title">Ready to capture</div>
-        <div class="banner-sub">Align A Famosa within the corner guides</div>
-      </div>
-    </div>
-    <div class="shutter-row">
-      <span class="photo-label">PHOTO</span>
-      <button id="capture" type="button" aria-label="Capture photo"></button>
-      <button id="gallery-btn" type="button" aria-label="Choose background photo">🖼</button>
-    </div>
-  </div>
-
-  <!-- AR Rotate & Zoom Controls -->
-  <div id="ar-controls">
-    <div class="rotate-hint">↔ DRAG TO ROTATE</div>
-    <div class="zoom-pill">
-      <span>−</span>
-      <input id="zoom-slider" type="range" min="0.6" max="2.4" step="0.05" value="1.5" aria-label="Zoom model">
-      <span>+</span>
-    </div>
-  </div>
-
-  <!-- Pulsing Angle Hint Dots -->
-  <div id="dot-90" class="hint-dot" data-sector="1" title="Porta de Santiago (90°)"></div>
-  <div id="dot-180" class="hint-dot" data-sector="2" title="Courtyard (180°)"></div>
-  <div id="dot-270" class="hint-dot" data-sector="3" title="Bastion (270°)"></div>
-
-  <!-- Bottom Heritage Sheet -->
-  <section id="heritage-sheet" aria-label="Landmark Details">
-    <div class="sheet-handle"></div>
-    <div class="sheet-header">
-      <div>
-        <div id="sheet-kicker" class="sheet-kicker">HISTORIC LANDMARK</div>
-        <h2 id="sheet-title">Porta de Santiago</h2>
-      </div>
-      <button id="sheet-toggle-btn" type="button" aria-label="Toggle info sheet">⌃</button>
-    </div>
-
-    <p id="sheet-desc">
-      Built by the Portuguese in 1511, A Famosa once formed part of a vast fortress protecting the port of Melaka. Porta de Santiago is among its last surviving gateways.
-    </p>
-
-    <div class="sheet-stats">
-      <div class="stat-col">
-        <div id="stat-built" class="stat-val">1511</div>
-        <div class="stat-lbl">BUILT</div>
-      </div>
-      <div class="stat-col">
-        <div id="stat-origin" class="stat-val">Portuguese</div>
-        <div class="stat-lbl">ORIGIN</div>
-      </div>
-      <div class="stat-col">
-        <div id="stat-event" class="stat-val">1807</div>
-        <div id="stat-event-lbl" class="stat-lbl">PARTLY DEMOLISHED</div>
-      </div>
-    </div>
-
-    <div class="archive-box">
-      <div class="archive-thumb">
-        <svg width="34" height="24" viewBox="0 0 260 155" fill="none">
-          <path d="M36 146V84L54 66L68 74L84 44L104 54L130 24L156 54L176 44L192 74L206 66L224 84V146" stroke="#8f724d" stroke-width="5"/>
-          <path d="M114 146V116C114 107 121 100 130 100C139 100 146 107 146 116V146" stroke="#8f724d" stroke-width="5"/>
-        </svg>
-      </div>
-      <div>
-        <div id="sheet-angle-tag" class="archive-kicker">ARCHIVE DETAIL · 90° VIEW</div>
-        <div id="sheet-note">The gate survived after Sir Stamford Raffles intervened in 1808.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= HELP MODAL ================= -->
-  <div id="help-modal" class="modal-backdrop">
-    <div class="dialog-card">
-      <div class="dialog-icon">?</div>
-      <div class="dialog-kicker">Guide</div>
-      <h3 class="dialog-title">How to Experience</h3>
-      <ul class="help-list">
-        <li>Tap <strong>Start AR</strong> and frame your surroundings inside the corner guides, then tap the shutter button.</li>
-        <li>Drag horizontally across the screen to rotate the 3D A Famosa model and use the slider to zoom.</li>
-        <li>Tap the glowing markers near <strong>90°</strong>, <strong>180°</strong>, and <strong>270°</strong> to inspect each section of the fortress.</li>
-      </ul>
-      <button id="help-close-btn" class="btn-dialog-solid" style="width:100%" type="button">GOT IT</button>
-    </div>
-  </div>
-
-  <!-- ================= EXIT QUIZ PROMPT MODAL ================= -->
-  <div id="exit-modal" class="modal-backdrop">
-    <div class="dialog-card">
-      <div class="dialog-icon">?</div>
-      <div class="dialog-kicker">Before you go</div>
-      <h3 class="dialog-title">Test your knowledge?</h3>
-      <p class="dialog-text">Would you like to answer a short quiz about A Famosa before leaving?</p>
-      <div class="dialog-actions">
-        <button id="exit-no-btn" class="btn-dialog-outline" type="button">NO, EXIT</button>
-        <button id="exit-yes-btn" class="btn-dialog-solid" type="button">YES, START QUIZ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= SCREEN 4: HERITAGE QUIZ ================= -->
-  <section id="quiz-screen" aria-label="Heritage Quiz">
-    <div class="quiz-topbar">
-      <button id="quiz-close-btn" class="quiz-close-btn" type="button" aria-label="Close quiz">✕</button>
-      <span class="quiz-header-title">Heritage quiz</span>
-      <span id="quiz-counter">1 / 3</span>
-    </div>
-
-    <div class="quiz-progress-track">
-      <div id="quiz-progress-fill"></div>
-    </div>
-
-    <div id="quiz-q-label">Question 1</div>
-    <h2 id="quiz-question">In which year was A Famosa built?</h2>
-
-    <div id="quiz-options" class="quiz-options"></div>
-
-    <button id="quiz-next-btn" type="button" disabled>
-      <span id="quiz-next-label">Next question</span>
-      <span class="arrow-right">›</span>
-    </button>
-  </section>
-
-  <!-- ================= SCREEN 5: QUIZ SCORE SCREEN ================= -->
-  <section id="result-screen" aria-label="Quiz Results">
-    <div class="result-body">
-      <div class="score-ring">
-        <span id="score-num">0</span>
-        <span class="score-denom">/3</span>
-      </div>
-      <div class="result-kicker">Journey complete</div>
-      <h2 class="result-title">History Explorer</h2>
-      <p id="result-desc">You scored 0 out of 3. Every visit keeps A Famosa’s story alive.</p>
-
-      <div class="result-actions">
-        <button id="result-menu-btn" class="btn-primary-heritage" type="button">
-          <span>Return to main menu</span>
-        </button>
-        <button id="result-retry-btn" class="btn-secondary-heritage" type="button">
-          <span>TRY THE QUIZ AGAIN</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <script type="module">
-    import * as THREE from 'three';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
-    // DOM References
-    const mainMenu = document.getElementById('main-menu');
-    const camEl = document.getElementById('cam');
-    const photoCanvas = document.getElementById('photo');
-    const glCanvas = document.getElementById('gl');
-    const photoUpload = document.getElementById('photo-upload');
-    const statusToast = document.getElementById('status-toast');
-
-    const hudTop = document.getElementById('hud-top');
-    const hudLeftBtn = document.getElementById('hud-left-btn');
-    const hudTitle = document.getElementById('hud-title');
-    const hudSubtitle = document.getElementById('hud-subtitle');
-    const hudRightBtn = document.getElementById('hud-right-btn');
-
-    const viewfinder = document.getElementById('viewfinder');
-    const cameraControls = document.getElementById('camera-controls');
-    const arControls = document.getElementById('ar-controls');
-    const zoomSlider = document.getElementById('zoom-slider');
-
-    const heritageSheet = document.getElementById('heritage-sheet');
-    const sheetToggleBtn = document.getElementById('sheet-toggle-btn');
-    const sheetKicker = document.getElementById('sheet-kicker');
-    const sheetTitle = document.getElementById('sheet-title');
-    const sheetDesc = document.getElementById('sheet-desc');
-    const statBuilt = document.getElementById('stat-built');
-    const statOrigin = document.getElementById('stat-origin');
-    const statEvent = document.getElementById('stat-event');
-    const statEventLbl = document.getElementById('stat-event-lbl');
-    const sheetAngleTag = document.getElementById('sheet-angle-tag');
-    const sheetNote = document.getElementById('sheet-note');
-
-    const helpModal = document.getElementById('help-modal');
-    const exitModal = document.getElementById('exit-modal');
-    const quizScreen = document.getElementById('quiz-screen');
-    const resultScreen = document.getElementById('result-screen');
-
-    const dots = {
-      1: document.getElementById('dot-90'),
-      2: document.getElementById('dot-180'),
-      3: document.getElementById('dot-270'),
-    };
-
-    // Heritage Sector Data (Matches Figma Sheet + 90°/180°/270° Sectors)
-    const SECTORS = {
-      1: {
-        center: 90,
-        kicker: 'HISTORIC LANDMARK',
-        title: 'Porta de Santiago',
-        desc: 'Built by the Portuguese in 1511, A Famosa once formed part of a vast fortress protecting the port of Melaka. Porta de Santiago is among its last surviving gateways.',
-        built: '1511',
-        origin: 'Portuguese',
-        event: '1807',
-        eventLbl: 'PARTLY DEMOLISHED',
-        angleTag: 'ARCHIVE DETAIL · 90° SOUTHWEST FACE',
-        note: 'The gate survived after Sir Stamford Raffles intervened in 1808.',
-      },
-      2: {
-        center: 180,
-        kicker: 'FORTRESS INTERIOR',
-        title: 'A Famosa — Courtyard',
-        desc: 'Expanded in 1512 as the administrative heart of the Portuguese stronghold, linking the inner keep, chapel, and storage halls.',
-        built: '1512',
-        origin: 'Portuguese',
-        event: 'Melaka',
-        eventLbl: 'FORT CORE',
-        angleTag: 'ARCHIVE DETAIL · 180° SOUTHEAST FACE',
-        note: 'Housed barracks, storerooms, and the governor’s residence before the Dutch siege.',
-      },
-      3: {
-        center: 270,
-        kicker: 'COASTAL DEFENSE',
-        title: 'A Famosa — Bastion',
-        desc: 'Reinforced corner bastion upgraded during the Dutch occupation after 1641 to guard the shoreline approach.',
-        built: '1641',
-        origin: 'Dutch Era',
-        event: 'Straits',
-        eventLbl: 'SEA DEFENSE',
-        angleTag: 'ARCHIVE DETAIL · 270° NORTHEAST FACE',
-        note: 'Cannons once faced the Straits of Malacca to defend against sea attack.',
-      },
-    };
-
-    // Quiz Questions
-    const QUIZ_QUESTIONS = [
-      {
-        q: 'In which year was A Famosa built?',
-        options: ['1405', '1511', '1641', '1807'],
-        correct: 1,
-      },
-      {
-        q: 'Who intervened in 1808 to save Porta de Santiago from total demolition?',
-        options: ['Afonso de Albuquerque', 'Sir Stamford Raffles', 'Hang Tuah', 'Francis Xavier'],
-        correct: 1,
-      },
-      {
-        q: 'Which sea strait did the fortress bastions overlook to defend Melaka?',
-        options: ['Straits of Malacca', 'South China Sea', 'Sunda Strait', 'Johor Strait'],
-        correct: 0,
-      },
-    ];
-
-    // App State
-    let stage = 'menu'; // 'menu' | 'camera' | 'ar'
-    let mediaStream = null;
-    let yaw = 0;
-    let modelBaseScale = 1;
-    let zoomFactor = 1.5;
-    let activeSector = 0;
-    let isDragging = false;
-    let lastPointerX = 0;
-
-    // Three.js State
-    let renderer = null;
-    let scene = null;
-    let camera = null;
-    let activeObject = null;
-    let animFrameId = null;
-
-    // Quiz State
-    let quizIndex = 0;
-    let selectedOption = null;
-    let quizScore = 0;
-
-    function normalizeAngle(deg) {
-      return ((deg % 360) + 360) % 360;
-    }
-
-    function angularDistance(a, b) {
-      const diff = Math.abs(normalizeAngle(a) - normalizeAngle(b));
-      return diff > 180 ? 360 - diff : diff;
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      statusToast.textContent = msg;
-      statusToast.style.display = 'block';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        statusToast.style.display = 'none';
-      }, 3600);
-    }
-
-    // ================= CAMERA & STAGE FLOW =================
-    async function enterCameraStage() {
-      stage = 'camera';
-      mainMenu.style.display = 'none';
-      exitModal.style.display = 'none';
-      quizScreen.style.display = 'none';
-      resultScreen.style.display = 'none';
-
-      photoCanvas.style.display = 'none';
-      glCanvas.style.display = 'none';
-      arControls.style.display = 'none';
-      heritageSheet.style.display = 'none';
-      hideAllDots();
-
-      hudTop.style.display = 'flex';
-      hudLeftBtn.textContent = '‹';
-      hudTitle.textContent = 'Frame A Famosa';
-      hudSubtitle.textContent = 'LIVE CAMERA';
-      hudRightBtn.textContent = '?';
-
-      viewfinder.style.display = 'block';
-      cameraControls.style.display = 'flex';
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('Live camera requires HTTPS. Tap the gallery icon at bottom-right to load a photo.');
-        return;
-      }
-
-      try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-          audio: false,
-        });
-      } catch (err) {
-        try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: true,
-            audio: false,
-          });
-        } catch (fallbackErr) {
-          showToast('Camera unavailable or denied. Use the gallery icon to pick a background photo.');
-          return;
-        }
-      }
-
-      camEl.srcObject = mediaStream;
-      camEl.style.display = 'block';
-      await camEl.play();
-    }
-
-    function stopCameraStream() {
-      if (mediaStream) {
-        mediaStream.getTracks().forEach((track) => track.stop());
-        mediaStream = null;
-      }
-      camEl.srcObject = null;
-    }
-
-    function captureFromVideo() {
-      const w = camEl.videoWidth || window.innerWidth;
-      const h = camEl.videoHeight || window.innerHeight;
-
-      photoCanvas.width = w;
-      photoCanvas.height = h;
-      const ctx = photoCanvas.getContext('2d');
-
-      if (camEl.videoWidth > 0) {
-        ctx.drawImage(camEl, 0, 0, w, h);
-      } else {
-        // Warm fallback backdrop if camera stream wasn't active
-        const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, '#3a3027');
-        grad.addColorStop(1, '#1e1813');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-      }
-
-      stopCameraStream();
-      enterARStage();
-    }
-
-    function enterARStage() {
-      stage = 'ar';
-      camEl.style.display = 'none';
-      viewfinder.style.display = 'none';
-      cameraControls.style.display = 'none';
-
-      photoCanvas.style.display = 'block';
-      glCanvas.style.display = 'block';
-
-      hudTop.style.display = 'flex';
-      hudLeftBtn.textContent = '✕';
-      hudTitle.textContent = 'A Famosa';
-      hudSubtitle.textContent = 'AR RECONSTRUCTION · 1511';
-      hudRightBtn.textContent = 'ⓘ';
-
-      arControls.style.display = 'flex';
-      heritageSheet.style.display = 'flex';
-      document.body.classList.remove('sheet-collapsed');
-
-      yaw = 0;
-      activeSector = 0;
-      applySectorToSheet(1);
-      initThree();
-      updateDots();
-    }
-
-    function returnToMainMenu() {
-      stopCameraStream();
-      disposeThree();
-      stage = 'menu';
-
-      camEl.style.display = 'none';
-      photoCanvas.style.display = 'none';
-      glCanvas.style.display = 'none';
-      hudTop.style.display = 'none';
-      viewfinder.style.display = 'none';
-      cameraControls.style.display = 'none';
-      arControls.style.display = 'none';
-      heritageSheet.style.display = 'none';
-      exitModal.style.display = 'none';
-      quizScreen.style.display = 'none';
-      resultScreen.style.display = 'none';
-      hideAllDots();
-
-      yaw = 0;
-      activeSector = 0;
-      mainMenu.style.display = 'flex';
-    }
-
-    // ================= HINT DOTS & HERITAGE SHEET =================
-    function hideAllDots() {
+s() {
       Object.values(dots).forEach((dot) => {
         dot.style.display = 'none';
       });
     }
 
-    function updateDots() {
-      if (stage !== 'ar' || activeSector !== 0) {
+    function updateHotspotPositions() {
+      if (stage !== 'ar' || !activeObject || !camera) {
         hideAllDots();
         return;
       }
 
-      let matchedSector = 0;
-      for (const [id, data] of Object.entries(SECTORS)) {
-        if (angularDistance(yaw, data.center) <= 15) {
-          matchedSector = Number(id);
-          break;
-        }
-      }
+      activeObject.updateMatrixWorld(true);
+      const halfW = window.innerWidth * 0.5;
+      const halfH = window.innerHeight * 0.5;
 
       for (const [id, dot] of Object.entries(dots)) {
-        dot.style.display = Number(id) === matchedSector ? 'block' : 'none';
+        const anchor = hotspotAnchors[id];
+        if (!anchor) continue;
+
+        const worldPos = new THREE.Vector3();
+        anchor.getWorldPosition(worldPos);
+        worldPos.project(camera);
+
+        // Hide only if clipped behind camera near/far plane
+        if (worldPos.z < -1 || worldPos.z > 1) {
+          dot.style.display = 'none';
+          continue;
+        }
+
+        const screenX = (worldPos.x * halfW) + halfW;
+        const screenY = -(worldPos.y * halfH) + halfH;
+
+        dot.style.display = 'flex';
+        dot.style.transform = `translate3d(${screenX.toFixed(1)}px, ${screenY.toFixed(1)}px, 0)`;
+        dot.classList.toggle('active', Number(id) === activeSector);
       }
     }
 
@@ -1563,12 +52,20 @@
 
     function openSectorCard(sectorId) {
       activeSector = sectorId;
-      hideAllDots();
       applySectorToSheet(sectorId);
-      document.body.classList.remove('sheet-collapsed');
+      heritageSheet.style.display = 'flex';
+      document.body.classList.add('sheet-visible');
+      updateHotspotPositions();
     }
 
-    // ================= THREE.JS SCENE =================
+    function closeInfoSheet() {
+      activeSector = 0;
+      heritageSheet.style.display = 'none';
+      document.body.classList.remove('sheet-visible');
+      updateHotspotPositions();
+    }
+
+    // ================= THREE.JS SCENE (360° ROTATION + 3 HOTSPOTS) =================
     function initThree() {
       disposeThree();
 
@@ -1585,39 +82,63 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-      const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x4a3b2c, 1.15);
+      const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x4a3b2c, 1.25);
       scene.add(hemiLight);
 
-      const dirLight = new THREE.DirectionalLight(0xfff3e0, 0.95);
+      const dirLight = new THREE.DirectionalLight(0xfff3e0, 1.05);
       dirLight.position.set(2.5, 4, 3);
       scene.add(dirLight);
+
+      const backLight = new THREE.DirectionalLight(0xe6c69c, 0.55);
+      backLight.position.set(-2.5, 2, -3);
+      scene.add(backLight);
 
       loadModel();
       animate();
     }
 
-    function addLoadedModel(gltf) {
-      const model = gltf.scene;
-      const box = new THREE.Box3().setFromObject(model);
+    function attachModelWithHotspots(rawObject) {
+      const box = new THREE.Box3().setFromObject(rawObject);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      modelBaseScale = 1 / maxDim;
+      modelBaseScale = 1.25 / maxDim;
 
-      model.position.sub(center);
+      rawObject.position.sub(center);
+
+      // Normalize to unit size inside pivot so 3 hotspot anchors match any model scale
+      const modelGroup = new THREE.Group();
+      modelGroup.scale.setScalar(modelBaseScale);
+      modelGroup.add(rawObject);
 
       const pivot = new THREE.Group();
-      pivot.position.y = 0.22;
-      pivot.scale.setScalar(modelBaseScale * zoomFactor);
-      pivot.add(model);
+      pivot.position.y = 0.14;
+      pivot.scale.setScalar(zoomFactor);
+      pivot.add(modelGroup);
       pivot.rotation.y = THREE.MathUtils.degToRad(yaw);
+      pivot.rotation.x = pitch;
+
+      // 3 3D Hotspot Anchors attached around the 360° model
+      hotspotAnchors = {};
+      const anchorCoords = {
+        1: new THREE.Vector3(0, 0.05, 0.42),    // Front Gate (Porta de Santiago)
+        2: new THREE.Vector3(0.42, 0.12, -0.15), // Inner Courtyard / Side
+        3: new THREE.Vector3(-0.38, -0.05, -0.35) // Rear / Coastal Bastion
+      };
+
+      for (const [id, vec] of Object.entries(anchorCoords)) {
+        const anchor = new THREE.Object3D();
+        anchor.position.copy(vec);
+        pivot.add(anchor);
+        hotspotAnchors[id] = anchor;
+      }
 
       scene.add(pivot);
       activeObject = pivot;
+      updateHotspotPositions();
     }
 
     function addFallbackModel() {
-      // Architectural gateway fallback if .glb isn't found
       const group = new THREE.Group();
       const mat = new THREE.MeshStandardMaterial({
         color: 0xc59b6d,
@@ -1625,48 +146,64 @@
         metalness: 0.15,
       });
 
-      const base = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.85, 0.35), mat);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.85, 0.45), mat);
       const pediment = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.45, 4), mat);
       pediment.rotation.y = Math.PI / 4;
       pediment.position.y = 0.65;
 
       group.add(base, pediment);
-      modelBaseScale = 1;
-      group.position.y = 0.22;
-      group.scale.setScalar(zoomFactor);
-      group.rotation.y = THREE.MathUtils.degToRad(yaw);
-
-      scene.add(group);
-      activeObject = group;
+      attachModelWithHotspots(group);
     }
 
     function loadModel() {
-      const loader = new GLTFLoader();
-      const paths = [
+      const gltfLoader = new GLTFLoader();
+      const objLoader = new OBJLoader();
+
+      const glbPaths = [
         'a_famosa_v4/a_famosa_v4.glb',
         'A-Famosa-XR/a_famosa_v4/a_famosa_v4.glb',
+        'assets/afamosa.glb'
       ];
 
-      function tryLoad(idx) {
-        if (idx >= paths.length) {
-          addFallbackModel();
+      function tryGlb(idx) {
+        if (idx >= glbPaths.length) {
+          // Fallback to assets/a_famosa_v4.obj if GLB is absent
+          objLoader.load(
+            'assets/a_famosa_v4.obj',
+            (obj) => {
+              obj.traverse((child) => {
+                if (child.isMesh) {
+                  child.material = new THREE.MeshStandardMaterial({
+                    color: 0xc59b6d,
+                    roughness: 0.72,
+                    metalness: 0.12,
+                  });
+                }
+              });
+              attachModelWithHotspots(obj);
+            },
+            undefined,
+            () => addFallbackModel()
+          );
           return;
         }
-        loader.load(
-          paths[idx],
-          (gltf) => addLoadedModel(gltf),
+
+        gltfLoader.load(
+          glbPaths[idx],
+          (gltf) => attachModelWithHotspots(gltf.scene),
           undefined,
-          () => tryLoad(idx + 1)
+          () => tryGlb(idx + 1)
         );
       }
 
-      tryLoad(0);
+      tryGlb(0);
     }
 
     function animate() {
       animFrameId = requestAnimationFrame(animate);
       if (renderer && scene && camera) {
         renderer.render(scene, camera);
+        updateHotspotPositions();
       }
     }
 
@@ -1682,36 +219,51 @@
       scene = null;
       camera = null;
       activeObject = null;
+      hotspotAnchors = {};
     }
 
-    // ================= SWIPE ROTATION & ZOOM =================
+    // ================= 360° ROTATION & TAP-OUTSIDE-TO-CLOSE =================
     glCanvas.addEventListener('pointerdown', (e) => {
       isDragging = true;
+      hasMoved = false;
+      downX = e.clientX;
+      downY = e.clientY;
       lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
       glCanvas.setPointerCapture(e.pointerId);
     });
 
     glCanvas.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const deltaX = e.clientX - lastPointerX;
+      const deltaY = e.clientY - lastPointerY;
       lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
 
-      yaw = normalizeAngle(yaw + deltaX * 0.4);
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+        hasMoved = true;
+      }
+
+      // Full 360° horizontal spin + gentle vertical tilt
+      yaw = normalizeAngle(yaw + deltaX * 0.55);
+      pitch = Math.max(-0.65, Math.min(0.85, pitch + deltaY * 0.005));
+
       if (activeObject) {
         activeObject.rotation.y = THREE.MathUtils.degToRad(yaw);
+        activeObject.rotation.x = pitch;
       }
-
-      // Re-enable dot scanning when user rotates again
-      if (activeSector !== 0) {
-        activeSector = 0;
-      }
-      updateDots();
+      updateHotspotPositions();
     });
 
     glCanvas.addEventListener('pointerup', (e) => {
       isDragging = false;
       if (glCanvas.hasPointerCapture(e.pointerId)) {
         glCanvas.releasePointerCapture(e.pointerId);
+      }
+
+      // If user tapped anywhere outside a hotspot while info card is open, close info card
+      if (!hasMoved && activeSector !== 0) {
+        closeInfoSheet();
       }
     });
 
@@ -1724,8 +276,9 @@
     zoomSlider.addEventListener('input', (e) => {
       zoomFactor = Number(e.target.value);
       if (activeObject) {
-        activeObject.scale.setScalar(modelBaseScale * zoomFactor);
+        activeObject.scale.setScalar(zoomFactor);
       }
+      updateHotspotPositions();
     });
 
     // ================= HERITAGE QUIZ LOGIC =================
@@ -1794,7 +347,7 @@
     }
 
     // ================= EVENT BINDINGS =================
-    document.getElementById('start').addEventListener('click', enterCameraStage);
+    document.getElementById('start').addEventListener('click', enter3DStage);
     document.getElementById('help-open-btn').addEventListener('click', () => {
       helpModal.style.display = 'flex';
     });
@@ -1804,7 +357,7 @@
 
     hudLeftBtn.addEventListener('click', () => {
       if (stage === 'camera') {
-        returnToMainMenu();
+        enter3DStage();
       } else if (stage === 'ar') {
         exitModal.style.display = 'flex';
       }
@@ -1814,13 +367,18 @@
       if (stage === 'camera') {
         helpModal.style.display = 'flex';
       } else if (stage === 'ar') {
-        document.body.classList.toggle('sheet-collapsed');
+        enterCameraStage();
       }
     });
 
-    sheetToggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('sheet-collapsed');
+    sheetCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeInfoSheet();
     });
+
+    // Prevent clicks inside the bottom info sheet from bubbling out and closing it
+    heritageSheet.addEventListener('pointerdown', (e) => e.stopPropagation());
+    heritageSheet.addEventListener('click', (e) => e.stopPropagation());
 
     document.getElementById('capture').addEventListener('click', captureFromVideo);
 
@@ -1836,13 +394,15 @@
         photoCanvas.width = img.width;
         photoCanvas.height = img.height;
         photoCanvas.getContext('2d').drawImage(img, 0, 0);
+        hasCustomBackdrop = true;
         stopCameraStream();
-        enterARStage();
+        enter3DStage();
       };
       img.src = URL.createObjectURL(file);
     });
 
     Object.entries(dots).forEach(([sectorId, dotEl]) => {
+      dotEl.addEventListener('pointerdown', (e) => e.stopPropagation());
       dotEl.addEventListener('click', (e) => {
         e.stopPropagation();
         openSectorCard(Number(sectorId));
@@ -1858,12 +418,19 @@
     document.getElementById('result-retry-btn').addEventListener('click', startQuiz);
 
     window.addEventListener('resize', () => {
+      if (!hasCustomBackdrop && stage === 'ar') {
+        drawWarmBackdrop();
+      }
       if (!renderer || !camera) return;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      updateHotspotPositions();
     });
+
+    // Start immediately with the 3D model view on load
+    enter3DStage();
   </script>
 </body>
 </html>
