@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>A Famosa — XR Heritage Experience</title>
+  <title>A Famosa — AR Heritage Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -341,7 +341,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -54%);
-      width: min(74vw, 310px);
+      width: min(76vw, 320px);
       height: min(44vh, 290px);
       z-index: 12;
       pointer-events: none;
@@ -353,6 +353,11 @@
       height: 34px;
       border-color: rgba(255, 250, 242, 0.9);
       border-style: solid;
+      transition: border-color 0.2s ease;
+    }
+
+    #viewfinder.matched .vf-corner {
+      border-color: #7ee081;
     }
 
     .vf-tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
@@ -391,7 +396,7 @@
 
     .scan-status-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       padding: 12px 15px;
       border-radius: 6px;
       background: rgba(54, 43, 33, 0.88);
@@ -404,11 +409,20 @@
     }
 
     .banner-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: #c59b6d;
       flex: none;
+    }
+
+    .banner-dot.detected {
+      background: #7ee081;
+      box-shadow: 0 0 8px #7ee081;
+    }
+
+    .banner-dot.error {
+      background: #ff7676;
     }
 
     #scan-status-title {
@@ -420,13 +434,13 @@
 
     #scan-status-sub {
       font-size: 11.5px;
-      color: rgba(243, 236, 224, 0.82);
+      color: rgba(243, 236, 224, 0.84);
       margin-top: 2px;
     }
 
     .scan-actions-row {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
@@ -477,6 +491,7 @@
 
     #model-gl-canvas {
       z-index: 2;
+      touch-action: none;
     }
 
     #model-hud-top {
@@ -588,7 +603,7 @@
       100% { transform: scale(1.85); opacity: 0; }
     }
 
-    /* Information Card (Hidden until a Hotspot is tapped; closes when tapping outside) */
+    /* Information Card */
     #info-card {
       position: fixed;
       left: 0;
@@ -1072,14 +1087,14 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 50;
-      background: rgba(34, 26, 20, 0.92);
+      background: rgba(34, 26, 20, 0.94);
       color: #fdf9f2;
       border: 1px solid rgba(216, 203, 184, 0.35);
       padding: 10px 16px;
       border-radius: 6px;
       font-size: 12.5px;
       text-align: center;
-      max-width: 84vw;
+      max-width: 86vw;
       display: none;
     }
   </style>
@@ -1101,7 +1116,7 @@
       <div class="menu-photo-frame">
         <img
           id="home-afamosa-photo"
-          src="./assets/afamosa-main.jpg.jpg"
+          src="./assets/afamosa-ref-1.jpg"
           alt="A Famosa Historical Gate in Melaka"
         />
       </div>
@@ -1109,7 +1124,7 @@
       <p class="menu-kicker">Discover</p>
       <h1 class="menu-title">A FAMOSA</h1>
       <div class="menu-divider">✦</div>
-      <p class="menu-subtag">XR HERITAGE EXPERIENCE</p>
+      <p class="menu-subtag">AR HERITAGE EXPERIENCE</p>
       <p class="menu-desc">Explore Melaka through Augmented Reality</p>
     </div>
 
@@ -1139,7 +1154,7 @@
       <button id="scan-back-btn" class="hud-circle-btn" type="button" aria-label="Back to Menu">‹</button>
       <div class="hud-title-wrap">
         <div class="hud-title-text">Scan A Famosa</div>
-        <div class="hud-sub-text">AR PHOTO RECOGNITION</div>
+        <div class="hud-sub-text">TARGET IMAGE RECOGNITION</div>
       </div>
       <button id="scan-help-btn" class="hud-circle-btn" type="button" aria-label="Help">?</button>
     </header>
@@ -1154,19 +1169,19 @@
 
     <div id="scan-bottom-bar">
       <div class="scan-status-card">
-        <span class="banner-dot"></span>
+        <span id="scan-dot" class="banner-dot"></span>
         <div>
           <div id="scan-status-title">Point camera at A Famosa photo</div>
-          <div id="scan-status-sub">Align the A Famosa photo inside the frame to reveal the 3D model</div>
+          <div id="scan-status-sub">Matching against the 5 reference A Famosa photos</div>
         </div>
       </div>
 
       <div class="scan-actions-row">
         <button id="scan-capture-btn" class="btn-scan-trigger" type="button">
-          Scan &amp; Display 3D Model
+          Scan A Famosa Photo
         </button>
         <button id="scan-upload-btn" class="btn-scan-alt" type="button">
-          Photo
+          Upload Photo
         </button>
       </div>
     </div>
@@ -1188,19 +1203,19 @@
 
     <!-- 3 Hotspots Around the 3D Model -->
     <button id="hotspot-1" class="hotspot-btn" type="button" data-sector="1" title="Porta de Santiago">1</button>
-    <button id="hotspot-2" class="hotspot-btn" type="button" data-sector="2" title="Fortress Courtyard">2</button>
-    <button id="hotspot-3" class="hotspot-btn" type="button" data-sector="3" title="Coastal Bastion">3</button>
+    <button id="hotspot-2" class="hotspot-btn" type="button" data-sector="2" title="Fortress Hill & Baluarte">2</button>
+    <button id="hotspot-3" class="hotspot-btn" type="button" data-sector="3" title="Straits & Colonial Legacy">3</button>
 
     <div id="model-controls">
-      <div class="rotate-hint">↔ DRAG 360° TO ROTATE · TAP 1–3 HOTSPOTS</div>
+      <div class="rotate-hint">↔ DRAG 360° · PINCH / SCROLL TO ZOOM · TAP 1–3</div>
       <div class="zoom-pill">
         <span>−</span>
-        <input id="zoom-slider" type="range" min="0.6" max="2.4" step="0.05" value="1.45" aria-label="Zoom model">
+        <input id="zoom-slider" type="range" min="0.55" max="2.8" step="0.02" value="1.45" aria-label="Zoom model">
         <span>+</span>
       </div>
     </div>
 
-    <!-- History Information Card (Hidden until a Hotspot is tapped; closes when tapping outside) -->
+    <!-- History Information Card -->
     <aside id="info-card" aria-label="A Famosa History Information">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
@@ -1225,8 +1240,8 @@
           <div class="stat-lbl">ORIGIN</div>
         </div>
         <div class="stat-col">
-          <div id="stat-event" class="stat-val">1807</div>
-          <div id="stat-event-lbl" class="stat-lbl">PARTLY DEMOLISHED</div>
+          <div id="stat-event" class="stat-val">1808</div>
+          <div id="stat-event-lbl" class="stat-lbl">SAVED BY RAFFLES</div>
         </div>
       </div>
 
@@ -1254,8 +1269,8 @@
       <div class="dialog-kicker">Guide</div>
       <h3 class="dialog-title">How to Experience</h3>
       <ul class="help-list">
-        <li>Tap <strong>Scan A Famosa</strong>, point your camera at the A Famosa photo (or choose a photo), and tap <strong>Scan &amp; Display 3D Model</strong>.</li>
-        <li>Drag across the screen to rotate the 3D model <strong>360°</strong> and use the slider to zoom in or out.</li>
+        <li>Tap <strong>Scan A Famosa</strong> and point your camera at one of the <strong>5 reference A Famosa photos</strong> (or upload one of those photos).</li>
+        <li>Drag across the screen to rotate the 3D model <strong>360°</strong>. Use two-finger <strong>pinch-to-zoom</strong> on mobile, mouse wheel on desktop, or the bottom zoom slider.</li>
         <li>Tap any of the <strong>3 hotspots</strong> around the model to read A Famosa history, and tap anywhere outside to close the card.</li>
       </ul>
       <button id="help-close-btn" class="btn-dialog-solid" style="width:100%" type="button">GOT IT</button>
@@ -1326,6 +1341,16 @@
     import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+    // ================= 5 REFERENCE A FAMOSA IMAGES =================
+    // Put your 5 specific A Famosa photos in ./assets/ with these exact filenames:
+    const REFERENCE_IMAGE_URLS = [
+      './assets/afamosa-ref-1.jpg',
+      './assets/afamosa-ref-2.jpg',
+      './assets/afamosa-ref-3.jpg',
+      './assets/afamosa-ref-4.jpg',
+      './assets/afamosa-ref-5.jpg',
+    ];
+
     // DOM Elements
     const mainMenu = document.getElementById('main-menu');
     const homePhoto = document.getElementById('home-afamosa-photo');
@@ -1334,13 +1359,14 @@
     const scanVideo = document.getElementById('scan-video');
     const scanCanvas = document.getElementById('scan-canvas');
     const photoUpload = document.getElementById('photo-upload');
+    const viewfinder = document.getElementById('viewfinder');
+    const scanDot = document.getElementById('scan-dot');
     const scanStatusTitle = document.getElementById('scan-status-title');
     const scanStatusSub = document.getElementById('scan-status-sub');
 
     const modelStage = document.getElementById('model-stage');
     const modelBgCanvas = document.getElementById('model-bg-canvas');
     const modelGlCanvas = document.getElementById('model-gl-canvas');
-    const modelControls = document.getElementById('model-controls');
     const zoomSlider = document.getElementById('zoom-slider');
 
     const infoCard = document.getElementById('info-card');
@@ -1367,7 +1393,6 @@
       3: document.getElementById('hotspot-3'),
     };
 
-    // 3 Hotspots: A Famosa History Information
     const HOTSPOT_INFO = {
       1: {
         kicker: 'A FAMOSA HISTORY · HOTSPOT 1',
@@ -1404,7 +1429,6 @@
       },
     };
 
-    // Exact Quiz Questions from Previous Version
     const QUIZ_QUESTIONS = [
       {
         q: 'In which year was A Famosa built?',
@@ -1424,22 +1448,31 @@
     ];
 
     // App State
-    let currentScreen = 'menu'; // 'menu' | 'scan' | 'model'
+    let currentScreen = 'menu';
     let mediaStream = null;
-    let hasScannedPhoto = false;
+    let scanLoopTimer = null;
+    let referenceSignatures = [];
+    let consecutiveMatches = 0;
 
     // 3D State
     let yaw = 0;
     let pitch = 0.08;
     let modelBaseScale = 1;
     let zoomFactor = 1.45;
-    let activeHotspot = 0; // 0 = hidden
+    const MIN_ZOOM = 0.55;
+    const MAX_ZOOM = 2.8;
+    let activeHotspot = 0;
+
+    // Multi-touch / Pointer Interaction State
+    const activePointers = new Map();
     let isDragging = false;
     let hasMoved = false;
     let downX = 0;
     let downY = 0;
     let lastPointerX = 0;
     let lastPointerY = 0;
+    let initialPinchDist = null;
+    let initialPinchZoom = 1.45;
 
     // Three.js State
     let renderer = null;
@@ -1458,6 +1491,19 @@
       return ((deg % 360) + 360) % 360;
     }
 
+    function clampZoom(val) {
+      return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, val));
+    }
+
+    function applyZoom(newZoom) {
+      zoomFactor = clampZoom(newZoom);
+      zoomSlider.value = zoomFactor.toFixed(2);
+      if (activeObject) {
+        activeObject.scale.setScalar(zoomFactor);
+      }
+      updateHotspotPositions();
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       statusToast.textContent = msg;
@@ -1465,47 +1511,204 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         statusToast.style.display = 'none';
-      }, 3400);
+      }, 3600);
     }
 
-    // Home photo fallback chain in case filename varies on host
-    homePhoto.addEventListener('error', function handleImgError() {
-      const fallbacks = [
-        './assets/afamosa-main.jpg',
-        'assets/afamosa-main.jpg.jpg',
-        'assets/afamosa-main.jpg',
-      ];
-      const idx = Number(homePhoto.dataset.fbIdx || '0');
-      if (idx < fallbacks.length) {
-        homePhoto.dataset.fbIdx = String(idx + 1);
-        homePhoto.src = fallbacks[idx];
+    // ================= MULTI-FEATURE SIGNATURE & 5-PHOTO GALLERY MATCHING =================
+    function extractMultiFeatureSignature(sourceEl, cropCenter = false) {
+      const size = 16;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+
+      const sw = sourceEl.videoWidth || sourceEl.naturalWidth || sourceEl.width || 320;
+      const sh = sourceEl.videoHeight || sourceEl.naturalHeight || sourceEl.height || 200;
+
+      if (cropCenter) {
+        const cw = sw * 0.74;
+        const ch = sh * 0.58;
+        const sx = (sw - cw) * 0.5;
+        const sy = (sh - ch) * 0.48;
+        ctx.drawImage(sourceEl, sx, sy, cw, ch, 0, 0, size, size);
       } else {
-        // Draw clean heritage SVG fallback if no image file exists
-        const svg = encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
-            <rect width="640" height="400" fill="#e6dac8"/>
-            <path d="M120 350V210L170 165L210 185L255 110L320 65L385 110L430 185L470 165L520 210V350Z" fill="#cbb79b" stroke="#6d472c" stroke-width="5"/>
-            <path d="M275 350V265C275 240 295 220 320 220C345 220 365 240 365 265V350Z" fill="#4f311c"/>
-            <text x="320" y="382" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#4f311c">A FAMOSA · MELAKA</text>
-          </svg>`
-        );
-        homePhoto.onerror = null;
-        homePhoto.src = `data:image/svg+xml,${svg}`;
+        ctx.drawImage(sourceEl, 0, 0, size, size);
+      }
+
+      const data = ctx.getImageData(0, 0, size, size).data;
+      const luma = new Float32Array(size * size);
+      let sumLuma = 0;
+      let warmStoneCount = 0;
+      let archDarkCount = 0;
+
+      for (let i = 0; i < size * size; i++) {
+        const r = data[i * 4];
+        const g = data[i * 4 + 1];
+        const b = data[i * 4 + 2];
+        const y = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        luma[i] = y;
+        sumLuma += y;
+
+        if (r > g && g >= b * 0.9 && r > 62 && (r - b) > 12) {
+          warmStoneCount++;
+        }
+
+        const row = Math.floor(i / size);
+        const col = i % size;
+        if (row >= 7 && row <= 14 && col >= 5 && col <= 10 && y < 0.38) {
+          archDarkCount++;
+        }
+      }
+
+      const meanLuma = sumLuma / (size * size);
+      let variance = 0;
+      const normGrid = new Float32Array(size * size);
+      for (let i = 0; i < size * size; i++) {
+        const d = luma[i] - meanLuma;
+        variance += d * d;
+        normGrid[i] = d;
+      }
+      const stdDev = Math.sqrt(variance / (size * size)) || 1;
+      for (let i = 0; i < size * size; i++) {
+        normGrid[i] /= stdDev;
+      }
+
+      const cellMeans = new Float32Array(16);
+      for (let br = 0; br < 4; br++) {
+        for (let bc = 0; bc < 4; bc++) {
+          let s = 0;
+          for (let r = 0; r < 4; r++) {
+            for (let col = 0; col < 4; col++) {
+              s += luma[(br * 4 + r) * size + (bc * 4 + col)];
+            }
+          }
+          cellMeans[br * 4 + bc] = s / 16;
+        }
+      }
+
+      let gradSum = 0;
+      let edgeCount = 0;
+      for (let r = 0; r < size - 1; r++) {
+        for (let col = 0; col < size - 1; col++) {
+          const idx = r * size + col;
+          const gx = Math.abs(luma[idx + 1] - luma[idx]);
+          const gy = Math.abs(luma[idx + size] - luma[idx]);
+          const mag = Math.hypot(gx, gy);
+          gradSum += mag;
+          if (mag > 0.14) edgeCount++;
+        }
+      }
+      const totalPairs = (size - 1) * (size - 1);
+
+      return {
+        normGrid,
+        cellMeans,
+        warmRatio: warmStoneCount / (size * size),
+        archRatio: archDarkCount / 48,
+        meanGrad: gradSum / totalPairs,
+        edgeDensity: edgeCount / totalPairs,
+        stdDev,
+      };
+    }
+
+    function cosineSimilarity(vecA, vecB) {
+      let dot = 0, magA = 0, magB = 0;
+      for (let i = 0; i < vecA.length; i++) {
+        dot += vecA[i] * vecB[i];
+        magA += vecA[i] * vecA[i];
+        magB += vecB[i] * vecB[i];
+      }
+      if (magA === 0 || magB === 0) return 0;
+      return dot / (Math.sqrt(magA) * Math.sqrt(magB));
+    }
+
+    function scoreAgainstSignature(cand, ref) {
+      let dot = 0;
+      for (let i = 0; i < cand.normGrid.length; i++) {
+        dot += cand.normGrid[i] * ref.normGrid[i];
+      }
+      const ncc = dot / cand.normGrid.length;
+      const cellSim = cosineSimilarity(cand.cellMeans, ref.cellMeans);
+      const edgeSim = 1 - Math.min(1, Math.abs(cand.edgeDensity - ref.edgeDensity) * 2.2);
+      const warmSim = 1 - Math.min(1, Math.abs(cand.warmRatio - ref.warmRatio) * 2.0);
+      const archBonus = Math.min(0.18, cand.archRatio * 0.35);
+
+      return (
+        ncc * 0.42 +
+        cellSim * 0.24 +
+        edgeSim * 0.14 +
+        warmSim * 0.12 +
+        archBonus
+      );
+    }
+
+    function preloadReferenceGallery() {
+      referenceSignatures = [];
+      REFERENCE_IMAGE_URLS.forEach((url, index) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const sig = extractMultiFeatureSignature(img, false);
+            sig.name = `Ref #${index + 1}`;
+            referenceSignatures.push(sig);
+          } catch (err) {
+            console.warn('Could not read reference image:', url, err);
+          }
+        };
+        img.src = url;
+      });
+    }
+
+    homePhoto.addEventListener('error', function handleImgError() {
+      if (!homePhoto.dataset.fallbackUsed) {
+        homePhoto.dataset.fallbackUsed = '1';
+        homePhoto.src = './assets/afamosa-main.jpg';
       }
     });
 
-    function drawModelBackdrop() {
-      const w = window.innerWidth || 390;
-      const h = window.innerHeight || 844;
-      modelBgCanvas.width = w;
-      modelBgCanvas.height = h;
-      const ctx = modelBgCanvas.getContext('2d');
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.42, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
-      grad.addColorStop(0, '#46382b');
-      grad.addColorStop(0.55, '#2b221a');
-      grad.addColorStop(1, '#17120e');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+    preloadReferenceGallery();
+
+    function evaluateAFamosaMatch(sourceEl, isLiveCamera = false) {
+      const cand = extractMultiFeatureSignature(sourceEl, isLiveCamera);
+
+      if (cand.stdDev < 0.045 || cand.edgeDensity < 0.05) {
+        return {
+          matched: false,
+          confidence: 0,
+          reason: 'Image is too dark or lacks clear detail. Align an A Famosa photo inside the frame.',
+        };
+      }
+
+      if (referenceSignatures.length === 0) {
+        return {
+          matched: false,
+          confidence: 0,
+          reason: 'Reference A Famosa gallery is still loading or missing in ./assets/.',
+        };
+      }
+
+      let bestScore = -1;
+      let bestName = '';
+      for (const ref of referenceSignatures) {
+        const s = scoreAgainstSignature(cand, ref);
+        if (s > bestScore) {
+          bestScore = s;
+          bestName = ref.name || '';
+        }
+      }
+
+      // Strict matching against the 5 inserted reference photos
+      const threshold = isLiveCamera ? 0.60 : 0.65;
+      if (bestScore >= threshold) {
+        return { matched: true, confidence: bestScore, refName: bestName };
+      }
+
+      return {
+        matched: false,
+        confidence: bestScore,
+        reason: `Not matched to the 5 A Famosa photos (${(Math.max(0, bestScore) * 100).toFixed(0)}%). Use one of the target A Famosa photos.`,
+      };
     }
 
     // ================= SCREEN NAVIGATION =================
@@ -1524,12 +1727,12 @@
 
       yaw = 0;
       pitch = 0.08;
-      hasScannedPhoto = false;
       mainMenu.style.display = 'flex';
     }
 
     async function openScanStage() {
       currentScreen = 'scan';
+      consecutiveMatches = 0;
       mainMenu.style.display = 'none';
       modelStage.style.display = 'none';
       exitModal.style.display = 'none';
@@ -1538,13 +1741,15 @@
       closeInfoCard();
       hideHotspots();
 
+      viewfinder.classList.remove('matched');
+      scanDot.className = 'banner-dot';
       scanStage.style.display = 'flex';
-      scanStatusTitle.textContent = 'Starting camera for A Famosa...';
-      scanStatusSub.textContent = 'Point your camera at the A Famosa photo or tap Photo to select one';
+      scanStatusTitle.textContent = 'Point camera at A Famosa photo';
+      scanStatusSub.textContent = `Loaded ${referenceSignatures.length}/5 reference A Famosa photos`;
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        scanStatusTitle.textContent = 'Camera not available in this context';
-        scanStatusSub.textContent = 'Tap "Photo" to choose an A Famosa image or "Scan & Display 3D Model"';
+        scanStatusTitle.textContent = 'Camera unavailable in this browser';
+        scanStatusSub.textContent = 'Tap "Upload Photo" to select one of the 5 A Famosa photos';
         return;
       }
 
@@ -1560,8 +1765,8 @@
             audio: false,
           });
         } catch (fallbackErr) {
-          scanStatusTitle.textContent = 'Camera permission skipped or blocked';
-          scanStatusSub.textContent = 'You can still tap "Photo" or "Scan & Display 3D Model" to continue';
+          scanStatusTitle.textContent = 'Camera permission denied';
+          scanStatusSub.textContent = 'Tap "Upload Photo" to select one of the 5 A Famosa photos';
           return;
         }
       }
@@ -1570,15 +1775,47 @@
       scanVideo.style.display = 'block';
       try {
         await scanVideo.play();
-        scanStatusTitle.textContent = 'Point camera at A Famosa photo';
-        scanStatusSub.textContent = 'Frame the A Famosa photo, then tap "Scan & Display 3D Model"';
+        startLiveScanMonitor();
       } catch (playErr) {
         scanStatusTitle.textContent = 'Camera ready';
-        scanStatusSub.textContent = 'Tap "Scan & Display 3D Model" to view A Famosa in 3D';
+        scanStatusSub.textContent = 'Align A Famosa photo and tap "Scan A Famosa Photo"';
+      }
+    }
+
+    function startLiveScanMonitor() {
+      stopLiveScanMonitor();
+      scanLoopTimer = setInterval(() => {
+        if (currentScreen !== 'scan' || scanVideo.readyState < 2) return;
+        const res = evaluateAFamosaMatch(scanVideo, true);
+        if (res.matched) {
+          consecutiveMatches += 1;
+        } else {
+          consecutiveMatches = 0;
+        }
+
+        if (consecutiveMatches >= 2) {
+          viewfinder.classList.add('matched');
+          scanDot.className = 'banner-dot detected';
+          scanStatusTitle.textContent = `A Famosa matched (${res.refName} · ${(res.confidence * 100).toFixed(0)}%)`;
+          scanStatusSub.textContent = 'Tap "Scan A Famosa Photo" to launch the 3D model';
+        } else {
+          viewfinder.classList.remove('matched');
+          scanDot.className = 'banner-dot';
+          scanStatusTitle.textContent = 'Scanning for A Famosa photo...';
+          scanStatusSub.textContent = 'Align one of the 5 A Famosa photos inside the frame';
+        }
+      }, 450);
+    }
+
+    function stopLiveScanMonitor() {
+      if (scanLoopTimer) {
+        clearInterval(scanLoopTimer);
+        scanLoopTimer = null;
       }
     }
 
     function stopCamera() {
+      stopLiveScanMonitor();
       if (mediaStream) {
         mediaStream.getTracks().forEach((track) => track.stop());
         mediaStream = null;
@@ -1587,28 +1824,32 @@
       scanVideo.style.display = 'none';
     }
 
-    function captureScannedPhotoAndOpen3D() {
-      const w = scanVideo.videoWidth || window.innerWidth || 390;
-      const h = scanVideo.videoHeight || window.innerHeight || 844;
-
+    function handleScanButtonClick() {
       if (scanVideo.videoWidth > 0 && scanVideo.readyState >= 2) {
+        const check = evaluateAFamosaMatch(scanVideo, true);
+        if (!check.matched) {
+          scanDot.className = 'banner-dot error';
+          scanStatusTitle.textContent = 'Not a target A Famosa photo';
+          scanStatusSub.textContent = check.reason;
+          showToast(check.reason);
+          return;
+        }
+
+        const w = scanVideo.videoWidth;
+        const h = scanVideo.videoHeight;
         scanCanvas.width = w;
         scanCanvas.height = h;
-        const sctx = scanCanvas.getContext('2d');
-        sctx.drawImage(scanVideo, 0, 0, w, h);
+        scanCanvas.getContext('2d').drawImage(scanVideo, 0, 0, w, h);
 
         modelBgCanvas.width = window.innerWidth || w;
         modelBgCanvas.height = window.innerHeight || h;
-        const bctx = modelBgCanvas.getContext('2d');
-        bctx.drawImage(scanCanvas, 0, 0, modelBgCanvas.width, modelBgCanvas.height);
-        hasScannedPhoto = true;
-      } else {
-        drawModelBackdrop();
-        hasScannedPhoto = false;
-      }
+        modelBgCanvas.getContext('2d').drawImage(scanCanvas, 0, 0, modelBgCanvas.width, modelBgCanvas.height);
 
-      stopCamera();
-      openModelStage();
+        stopCamera();
+        openModelStage();
+      } else {
+        showToast('Camera is not active. Tap "Upload Photo" to select one of the 5 A Famosa photos.');
+      }
     }
 
     function openModelStage() {
@@ -1618,10 +1859,6 @@
       exitModal.style.display = 'none';
       quizScreen.style.display = 'none';
       resultScreen.style.display = 'none';
-
-      if (!hasScannedPhoto) {
-        drawModelBackdrop();
-      }
 
       modelStage.style.display = 'block';
       closeInfoCard();
@@ -1748,14 +1985,14 @@
         }
       }, false);
 
-      const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x4a3b2c, 1.25);
+      const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x4a3b2c, 1.3);
       scene.add(hemiLight);
 
-      const dirLight = new THREE.DirectionalLight(0xfff3e0, 1.05);
+      const dirLight = new THREE.DirectionalLight(0xfff3e0, 1.15);
       dirLight.position.set(2.5, 4, 3);
       scene.add(dirLight);
 
-      const fillLight = new THREE.DirectionalLight(0xe6c69c, 0.55);
+      const fillLight = new THREE.DirectionalLight(0xe6c69c, 0.6);
       fillLight.position.set(-2.5, 2, -3);
       scene.add(fillLight);
 
@@ -1768,7 +2005,7 @@
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      modelBaseScale = 1.25 / maxDim;
+      modelBaseScale = 1.32 / maxDim;
 
       rawObj.position.sub(center);
 
@@ -1783,12 +2020,11 @@
       pivot.rotation.y = THREE.MathUtils.degToRad(yaw);
       pivot.rotation.x = pitch;
 
-      // 3 Hotspots positioned around the 3D model
       hotspotAnchors = {};
       const coords = {
         1: new THREE.Vector3(0, 0.08, 0.44),
-        2: new THREE.Vector3(0.44, 0.14, -0.14),
-        3: new THREE.Vector3(-0.42, -0.02, -0.32),
+        2: new THREE.Vector3(0.46, 0.16, -0.12),
+        3: new THREE.Vector3(-0.44, -0.02, -0.30),
       };
 
       for (const [id, vec] of Object.entries(coords)) {
@@ -1806,17 +2042,22 @@
     function addFallbackGateway() {
       const group = new THREE.Group();
       const mat = new THREE.MeshStandardMaterial({
-        color: 0xc59b6d,
-        roughness: 0.65,
-        metalness: 0.15,
+        color: 0xb88456,
+        roughness: 0.68,
+        metalness: 0.12,
       });
 
-      const base = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.85, 0.45), mat);
-      const pediment = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.45, 4), mat);
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.9, 0.45), mat);
+      leftWall.position.x = -0.45;
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.9, 0.45), mat);
+      rightWall.position.x = 0.45;
+      const topLintel = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.25, 0.48), mat);
+      topLintel.position.y = 0.55;
+      const pediment = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.42, 4), mat);
       pediment.rotation.y = Math.PI / 4;
-      pediment.position.y = 0.65;
+      pediment.position.y = 0.85;
 
-      group.add(base, pediment);
+      group.add(leftWall, rightWall, topLintel, pediment);
       attachModelWith3Hotspots(group);
     }
 
@@ -1832,7 +2073,7 @@
           obj.traverse((child) => {
             if (child.isMesh) {
               child.material = new THREE.MeshStandardMaterial({
-                color: 0xc59b6d,
+                color: 0xb88456,
                 roughness: 0.72,
                 metalness: 0.12,
               });
@@ -1880,68 +2121,107 @@
       camera = null;
       activeObject = null;
       hotspotAnchors = {};
+      activePointers.clear();
     }
 
-    // 360° Pointer/Touch Rotation + Tap-Outside-to-Close Information Card
+    // ================= 360° ROTATION + PINCH-TO-ZOOM + WHEEL ZOOM =================
+    function getPinchDistance() {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return null;
+      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+
     modelGlCanvas.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      hasMoved = false;
-      downX = e.clientX;
-      downY = e.clientY;
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       modelGlCanvas.setPointerCapture(e.pointerId);
+
+      if (activePointers.size === 1) {
+        isDragging = true;
+        hasMoved = false;
+        downX = e.clientX;
+        downY = e.clientY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        initialPinchDist = null;
+      } else if (activePointers.size === 2) {
+        isDragging = false;
+        hasMoved = true;
+        initialPinchDist = getPinchDistance();
+        initialPinchZoom = zoomFactor;
+      }
     });
 
     modelGlCanvas.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - lastPointerX;
-      const dy = e.clientY - lastPointerY;
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
-        hasMoved = true;
+      if (activePointers.size === 2 && initialPinchDist) {
+        const currentDist = getPinchDistance();
+        if (currentDist && initialPinchDist > 10) {
+          applyZoom(initialPinchZoom * (currentDist / initialPinchDist));
+        }
+        return;
       }
 
-      // Full 360° horizontal spin + gentle vertical tilt
-      yaw = normalizeAngle(yaw + dx * 0.55);
-      pitch = Math.max(-0.65, Math.min(0.85, pitch + dy * 0.005));
+      if (isDragging && activePointers.size === 1) {
+        const dx = e.clientX - lastPointerX;
+        const dy = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
 
-      if (activeObject) {
-        activeObject.rotation.y = THREE.MathUtils.degToRad(yaw);
-        activeObject.rotation.x = pitch;
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+          hasMoved = true;
+        }
+
+        yaw = normalizeAngle(yaw + dx * 0.55);
+        pitch = Math.max(-0.65, Math.min(0.85, pitch + dy * 0.005));
+
+        if (activeObject) {
+          activeObject.rotation.y = THREE.MathUtils.degToRad(yaw);
+          activeObject.rotation.x = pitch;
+        }
+        updateHotspotPositions();
       }
-      updateHotspotPositions();
     });
 
-    modelGlCanvas.addEventListener('pointerup', (e) => {
-      isDragging = false;
+    function handlePointerRelease(e) {
+      activePointers.delete(e.pointerId);
       if (modelGlCanvas.hasPointerCapture(e.pointerId)) {
         modelGlCanvas.releasePointerCapture(e.pointerId);
       }
 
-      // Tapping anywhere outside a hotspot while the info card is open closes it
-      if (!hasMoved && activeHotspot !== 0) {
-        closeInfoCard();
+      if (activePointers.size < 2) {
+        initialPinchDist = null;
       }
-    });
 
-    modelGlCanvas.addEventListener('pointercancel', () => {
-      isDragging = false;
-    });
+      if (activePointers.size === 1) {
+        const remaining = Array.from(activePointers.values())[0];
+        isDragging = true;
+        lastPointerX = remaining.x;
+        lastPointerY = remaining.y;
+      } else if (activePointers.size === 0) {
+        if (isDragging && !hasMoved && activeHotspot !== 0) {
+          closeInfoCard();
+        }
+        isDragging = false;
+      }
+    }
+
+    modelGlCanvas.addEventListener('pointerup', handlePointerRelease);
+    modelGlCanvas.addEventListener('pointercancel', handlePointerRelease);
+
+    modelGlCanvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      applyZoom(zoomFactor + (-e.deltaY * 0.0015));
+    }, { passive: false });
 
     modelGlCanvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 
     zoomSlider.addEventListener('input', (e) => {
-      zoomFactor = Number(e.target.value);
-      if (activeObject) {
-        activeObject.scale.setScalar(zoomFactor);
-      }
-      updateHotspotPositions();
+      applyZoom(Number(e.target.value));
     });
 
-    // ================= QUIZ LOGIC (PREVIOUS VERSION) =================
+    // ================= QUIZ LOGIC =================
     function startQuiz() {
       exitModal.style.display = 'none';
       resultScreen.style.display = 'none';
@@ -2020,7 +2300,7 @@
     });
 
     document.getElementById('scan-back-btn').addEventListener('click', showMainMenu);
-    document.getElementById('scan-capture-btn').addEventListener('click', captureScannedPhotoAndOpen3D);
+    document.getElementById('scan-capture-btn').addEventListener('click', handleScanButtonClick);
 
     document.getElementById('scan-upload-btn').addEventListener('click', () => {
       photoUpload.click();
@@ -2031,10 +2311,20 @@
       if (!file) return;
       const img = new Image();
       img.onload = () => {
+        const check = evaluateAFamosaMatch(img, false);
+        if (!check.matched) {
+          scanDot.className = 'banner-dot error';
+          scanStatusTitle.textContent = 'Not a target A Famosa photo';
+          scanStatusSub.textContent = check.reason;
+          showToast(check.reason);
+          photoUpload.value = '';
+          return;
+        }
+
         modelBgCanvas.width = window.innerWidth || img.width;
         modelBgCanvas.height = window.innerHeight || img.height;
         modelBgCanvas.getContext('2d').drawImage(img, 0, 0, modelBgCanvas.width, modelBgCanvas.height);
-        hasScannedPhoto = true;
+        photoUpload.value = '';
         stopCamera();
         openModelStage();
       };
@@ -2074,9 +2364,6 @@
     document.getElementById('result-retry-btn').addEventListener('click', startQuiz);
 
     window.addEventListener('resize', () => {
-      if (!hasScannedPhoto && currentScreen === 'model') {
-        drawModelBackdrop();
-      }
       if (!renderer || !camera) return;
       const w = window.innerWidth || 390;
       const h = window.innerHeight || 844;
@@ -2089,3 +2376,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
