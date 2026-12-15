@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Famosa — AR Heritage Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #f3ece0;
+      --bg-card: #f8f3ea;
+      --bg-card-hover: #efe6d6;
+      --brown-dark: #4f311c;
+      --brown-deep: #3b2313;
+      --brown-mid: #6d472c;
+      --brown-muted: #7e6c5a;
+      --gold-line: #b99e77;
+      --border-tan: #d8cbb8;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #1a1512;
+      color: var(--brown-deep);
+      font-family: var(--sans);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= SCREEN 1: MAIN MENU ================= */
+    #main-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px 22px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 252, 245, 0.72), transparent 65%),
+        var(--bg-parchment);
+      border: 8px solid #1f1916;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 768px) {
+      #main-menu {
+        padding: 28px 36px 28px;
+      }
+    }
+
+    .menu-header-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+    }
+
+    .menu-header-tag::before,
+    .menu-header-tag::after {
+      content: "";
+      height: 1px;
+      width: 34px;
+      background: var(--gold-line);
+      opacity: 0.7;
+    }
+
+    .menu-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      margin: auto 0;
+    }
+
+    .menu-photo-frame {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-line);
+      box-shadow: 0 8px 22px rgba(59, 35, 19, 0.16);
+      background: #e6dac8;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    #home-afamosa-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      margin: 0 0 2px;
+    }
+
+    .menu-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 7vw, 46px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: var(--brown-deep);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .menu-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: var(--brown-mid);
+      font-size: 12px;
+    }
+
+    .menu-divider::before,
+    .menu-divider::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold-line);
+    }
+
+    .menu-subtag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--brown-mid);
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .menu-desc {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.32;
+      color: var(--brown-muted);
+      margin: 0;
+      max-width: 310px;
+    }
+
+    .menu-footer {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-primary-heritage {
+      position: relative;
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-radius: 6px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(59, 35, 19, 0.25);
+    }
+
+    .btn-primary-heritage::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(253, 249, 242, 0.24);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .btn-primary-heritage .arrow-right {
+      position: absolute;
+      right: 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .btn-secondary-heritage {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--bg-card);
+      color: var(--brown-dark);
+      border: 1px solid var(--border-tan);
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .menu-bottom-quote {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--brown-muted);
+    }
+
+    .menu-bottom-quote::before,
+    .menu-bottom-quote::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--border-tan);
+    }
+
+    /* ================= SCREEN 2: AR SCANNER STAGE ================= */
+    #scan-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      flex-direction: column;
+      background: #14100d;
+    }
+
+    #scan-video {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      object-fit: cover;
+      z-index: 1;
+      display: none;
+    }
+
+    #scan-canvas {
+      display: none;
+    }
+
+    #scan-hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 24px;
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.78) 0%, rgba(22, 18, 14, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hud-circle-btn {
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(34, 28, 23, 0.65);
+      border: 1px solid rgba(255, 248, 238, 0.35);
+      color: #fdf9f2;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-title-wrap {
+      text-align: center;
+      color: #fdf9f2;
+    }
+
+    .hud-title-text {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-sub-text {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 249, 242, 0.85);
+    }
+
+    #viewfinder {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -54%);
+      width: min(76vw, 320px);
+      height: min(44vh, 290px);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: rgba(255, 250, 242, 0.9);
+      border-style: solid;
+      transition: border-color 0.2s ease;
+    }
+
+    #viewfinder.matched .vf-corner {
+      border-color: #7ee081;
+    }
+
+    .vf-tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
+    .vf-tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
+    .vf-bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
+    .vf-br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
+
+    .scan-line {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e6c69c, transparent);
+      animation: scan-sweep 2.4s ease-in-out infinite;
+      box-shadow: 0 0 10px rgba(230, 198, 156, 0.85);
+    }
+
+    @keyframes scan-sweep {
+      0%, 100% { top: 14px; opacity: 0.45; }
+      50% { top: calc(100% - 14px); opacity: 1; }
+    }
+
+    #scan-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px 26px;
+      background: linear-gradient(0deg, rgba(20, 16, 13, 0.88) 0%, rgba(20, 16, 13, 0) 100%);
+    }
+
+    .scan-status-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 12px 15px;
+      border-radius: 6px;
+      background: rgba(54, 43, 33, 0.88);
+      border: 1px solid rgba(216, 203, 184, 0.3);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #fdf9f2;
+    }
+
+    .banner-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c59b6d;
+      flex: none;
+    }
+
+    .banner-dot.detected {
+      background: #7ee081;
+      box-shadow: 0 0 8px #7ee081;
+    }
+
+    .banner-dot.error {
+      background: #ff7676;
+    }
+
+    #scan-status-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    #scan-status-sub {
+      font-size: 11.5px;
+      color: rgba(243, 236, 224, 0.84);
+      margin-top: 2px;
+    }
+
+    .scan-actions-row {
+      width: 100%;
+      max-width: 390px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .btn-scan-trigger {
+      padding: 13px 16px;
+      border-radius: 6px;
+      background: #fdf9f2;
+      color: var(--brown-deep);
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .btn-scan-alt {
+      padding: 13px 14px;
+      border-radius: 6px;
+      background: rgba(54, 43, 33, 0.9);
+      color: #fdf9f2;
+      border: 1px solid rgba(216, 203, 184, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ================= MODALS (HELP & EXIT PROMPT) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(24, 19, 15, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .dialog-card {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      background: var(--bg-parchment);
+      color: var(--brown-deep);
+      border-radius: 8px;
+      padding: 28px 22px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .dialog-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-tan);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .dialog-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      box-shadow: inset 0 0 0 3px var(--bg-parchment), inset 0 0 0 4px rgba(185, 158, 119, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--brown-dark);
+    }
+
+    .dialog-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--brown-mid);
+      margin-bottom: 4px;
+    }
+
+    .dialog-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--brown-deep);
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .dialog-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--brown-muted);
+      margin: 0 0 20px;
+    }
+
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-dialog-outline {
+      padding: 13px 12px;
+      background: var(--bg-card);
+      color: var(--brown-dark);
+      border: 1px solid var(--border-tan);
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .btn-dialog-solid {
+      padding: 13px 12px;
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .help-list {
+      text-align: left;
+      margin: 0 0 18px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--brown-muted);
+    }
+
+    /* ================= SCREEN 4 & 5: HERITAGE QUIZ & SCORE ================= */
+    #quiz-screen, #result-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-parchment);
+      border: 8px solid #1f1916;
+      padding: 20px 22px 26px;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+      color: var(--brown-deep);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-header-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--brown-deep);
+    }
+
+    #quiz-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border-tan);
+      margin-bottom: 28px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    #quiz-progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: var(--brown-dark);
+      transition: width 0.25s ease;
+    }
+
+    #quiz-q-label {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--brown-mid);
+      margin-bottom: 6px;
+    }
+
+    #quiz-question {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--brown-deep);
+      margin: 0 0 24px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: auto;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      padding: 15px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-tan);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      color: var(--brown-deep);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .quiz-opt.selected {
+      background: #eadcc6;
+      border-color: var(--brown-dark);
+      box-shadow: 0 4px 12px rgba(79, 49, 28, 0.12);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-tan);
+      background: var(--bg-parchment);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .quiz-opt.selected .opt-letter {
+      background: var(--brown-dark);
+      color: #fdf9f2;
+      border-color: var(--brown-dark);
+    }
+
+    #quiz-next-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 17px 20px;
+      border-radius: 6px;
+      background: #9f968b;
+      color: #fdf9f2;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #quiz-next-btn.ready {
+      background: var(--brown-dark);
+    }
+
+    #quiz-next-btn .arrow-right {
+      position: absolute;
+      right: 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+
+    .result-body {
+      margin: auto 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-line);
+      box-shadow: inset 0 0 0 4px var(--bg-parchment), inset 0 0 0 5px rgba(185, 158, 119, 0.45);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      padding-top: 26px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      color: var(--brown-deep);
+    }
+
+    #score-num {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-denom {
+      font-size: 16px;
+      color: var(--brown-muted);
+      margin-left: 2px;
+    }
+
+    .result-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--brown-mid);
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--brown-deep);
+      margin: 0 0 12px;
+    }
+
+    #result-desc {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--brown-muted);
+      max-width: 280px;
+      margin: 0 0 28px;
+    }
+
+    .result-actions {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #status-toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(34, 26, 20, 0.94);
+      color: #fdf9f2;
+      border: 1px solid rgba(216, 203, 184, 0.35);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      text-align: center;
+      max-width: 86vw;
+      display: none;
+    }
+  
+    /* ================= HOME (matches mockup) ================= */
+    #main-menu { padding: 26px 24px 16px; background:
+        radial-gradient(circle at 50% 18%, rgba(214,180,122,.28), transparent 60%), var(--bg-parchment);
+        border: 1px solid #1f1916; }
+    #main-menu::after { content:""; position:fixed; inset:10px; border:1px solid rgba(185,158,119,.45); pointer-events:none; }
+    #main-menu > * { flex-shrink: 0; }
+    .menu-hero { margin: 34px 0 auto; max-width: 440px; }
+    .menu-photo-frame { max-width: 360px; aspect-ratio: 4 / 3; margin-bottom: 14px; }
+    .menu-title { font-size: clamp(40px, 13vw, 58px); }
+    .menu-subtag { font-size: 12px; letter-spacing: .2em; }
+    .menu-footer { max-width: 472px; position: relative; z-index: 1; }
+    .btn-primary-heritage svg, .btn-secondary-heritage svg { width: 22px; height: 22px; }
+    .btn-primary-heritage .scan-ring { width:36px; height:36px; border-radius:50%; border:1px solid rgba(253,249,242,.4); display:flex; align-items:center; justify-content:center; }
+    #achv-open-btn { position:absolute; top:44px; right:18px; z-index:2; padding:6px 11px; border-radius:99px; background:var(--bg-card);
+        border:1px solid var(--gold-line); color:var(--brown-dark); font-size:11px; font-weight:700; }
+    @media (max-height: 760px) { .menu-photo-frame { max-width: 270px; } .menu-desc { font-size:17px; } }
+
+    #viewfinder { width: min(84vw, 380px); height: min(40vh, 300px); }
+
+    /* ================= 3D VIEWER ================= */
+    #model-stage { position:fixed; inset:0; z-index:24; display:none; flex-direction:column; background:radial-gradient(circle at 50% 35%, #6b5843, #1c1612 75%); }
+    #model-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; filter:blur(5px); }
+    #model-hud-top { position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; padding:14px 16px 8px; }
+    #model-view { position:relative; flex:1; min-height:0; z-index:2; }
+    #model-gl-canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+    .rotate-hint { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); white-space:nowrap; font-size:9.5px; font-weight:700; letter-spacing:.12em; color:#fdf9f2; background:rgba(34,28,23,.62); padding:5px 12px; border-radius:99px; pointer-events:none; }
+    #load-msg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fdf9f2; font-size:13px; text-align:center; padding:30px; pointer-events:none; }
+    #model-panel { position:relative; z-index:3; background:var(--bg-parchment); border-radius:18px 18px 0 0; padding:10px 16px 16px; max-height:44%; overflow-y:auto; }
+    .view-row { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; max-width:520px; margin:0 auto 8px; }
+    .view-btn { padding:9px 2px; border-radius:6px; border:1px solid var(--border-tan); background:var(--bg-card); color:var(--brown-dark); font-size:11px; font-weight:700; }
+    .view-btn.active { background:var(--brown-dark); color:#fdf9f2; border-color:var(--brown-dark); }
+    .zoom-row { display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:8px; color:var(--brown-mid); }
+    #zoom-slider { width:60%; max-width:260px; accent-color:#8a6a48; }
+    .general-box { max-width:520px; margin:0 auto; background:var(--bg-card); border:1px solid var(--border-tan); border-radius:8px; padding:10px 12px; }
+    .general-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .general-head h2 { margin:0; font-family:var(--serif); font-size:21px; }
+    .general-box p { margin:6px 0 0; font-family:var(--serif); font-size:16px; line-height:1.38; color:var(--brown-muted); }
+    .audio-btn { display:inline-flex; align-items:center; gap:6px; flex:none; padding:8px 13px; border-radius:99px; background:var(--brown-dark); color:#fdf9f2; font-size:11px; font-weight:700; }
+    .audio-btn.playing { background:#a8743f; }
+
+    .hotspot-btn { position:absolute; top:0; left:0; z-index:4; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; background:var(--brown-dark); border:2.5px solid #fdf9f2; color:#fdf9f2; font-family:var(--serif); font-size:16px; font-weight:700; display:none; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(197,155,109,.95); transition:opacity .2s; }
+    .hotspot-btn.behind { opacity:.45; }
+    .hotspot-btn.active { background:#c59b6d; color:var(--brown-deep); }
+    .hotspot-btn::after { content:""; position:absolute; inset:-8px; border-radius:50%; border:2px solid #e6c69c; animation:pulse-ring 1.6s ease-out infinite; pointer-events:none; }
+    @keyframes pulse-ring { 0% { transform:scale(.7); opacity:.95; } 100% { transform:scale(1.85); opacity:0; } }
+
+    #info-card { position:fixed; left:0; right:0; bottom:0; z-index:32; display:none; flex-direction:column; max-height:66vh; max-width:640px; margin:0 auto; overflow-y:auto; background:var(--bg-parchment); border-radius:18px 18px 0 0; padding:10px 20px 20px; box-shadow:0 -10px 30px rgba(0,0,0,.45); }
+    #info-card > * { flex-shrink:0; }
+    .sheet-handle { width:36px; height:4px; border-radius:99px; background:var(--border-tan); margin:0 auto 10px; }
+    .sheet-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .sheet-kicker { font-size:10px; font-weight:700; letter-spacing:.16em; color:var(--brown-muted); margin-bottom:3px; }
+    #info-title { margin:0; font-family:var(--serif); font-size:25px; line-height:1.12; }
+    #info-close-btn { flex:none; width:32px; height:32px; border-radius:50%; background:var(--bg-card); border:1px solid var(--border-tan); color:var(--brown-mid); }
+    #info-audio { align-self:flex-start; margin:10px 0 2px; }
+    #info-body p { margin:9px 0 0; font-family:var(--serif); font-size:17px; line-height:1.42; color:var(--brown-deep); }
+    .timeline { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding:14px 0 8px; touch-action:pan-x; }
+    .tl-item { position:relative; flex:0 0 168px; scroll-snap-align:start; padding:22px 14px 0 0; }
+    .tl-item::before { content:""; position:absolute; top:6px; left:0; right:0; height:2px; background:var(--gold-line); }
+    .tl-item::after { content:""; position:absolute; top:1px; left:0; width:12px; height:12px; border-radius:50%; background:var(--brown-dark); }
+    .tl-year { font-family:var(--serif); font-size:20px; font-weight:700; }
+    .tl-name { font-size:11px; font-weight:700; color:var(--brown-mid); margin:2px 0 4px; }
+    .tl-text { font-size:12px; line-height:1.45; color:var(--brown-muted); }
+    .tl-hint { font-size:10.5px; color:var(--brown-muted); text-align:right; }
+
+    /* ================= ACHIEVEMENTS ================= */
+    #achv-screen { position:fixed; inset:0; z-index:46; display:none; flex-direction:column; overflow-y:auto; background:var(--bg-parchment); border:8px solid #1f1916; padding:20px 22px 26px; }
+    #achv-screen > * { flex-shrink:0; width:100%; max-width:460px; margin-left:auto; margin-right:auto; }
+    .achv-points { text-align:center; font-family:var(--serif); font-size:46px; font-weight:700; margin-top:4px; }
+    .achv-sub { text-align:center; font-size:12px; color:var(--brown-muted); margin-bottom:16px; }
+    .badge { display:flex; align-items:center; gap:12px; padding:11px 13px; border:1px solid var(--border-tan); border-radius:8px; background:var(--bg-card); margin-bottom:8px; }
+    .badge-icon { width:40px; height:40px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; background:var(--border-tan); filter:grayscale(1); opacity:.55; }
+    .badge.unlocked { border-color:var(--gold-line); background:#efe2c9; }
+    .badge.unlocked .badge-icon { filter:none; opacity:1; background:#fdf6e6; }
+    .badge-name { font-weight:700; font-size:13.5px; }
+    .badge-desc { font-size:11.5px; color:var(--brown-muted); }
+    .badge-pts { margin-left:auto; font-size:12px; font-weight:700; color:var(--brown-mid); white-space:nowrap; }
+    #result-badges { font-size:13px; color:var(--brown-mid); font-weight:700; margin:-14px 0 20px; }
+    #unlock-toast { position:fixed; left:50%; top:12px; transform:translateX(-50%); z-index:60; display:none; width:max-content; max-width:92vw; padding:11px 18px; border-radius:10px; background:#fdf6e6; border:2px solid var(--gold-line); box-shadow:0 8px 24px rgba(0,0,0,.35); font-size:13px; font-weight:700; }
+    #status-toast { pointer-events:none; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ================= SCREEN 1: MAIN MENU ================= -->
+  <section id="main-menu" aria-label="Main Menu">
+    <div class="menu-header-tag">MELAKA · EST. 1511</div>
+    <button id="achv-open-btn" type="button" aria-label="Achievements">🏆 <span id="menu-points">0</span></button>
+
+    <div class="menu-hero">
+      <div class="menu-photo-frame">
+        <img id="home-afamosa-photo" src="./assets/pic_ref1.jpg" alt="A Famosa gate in Melaka">
+      </div>
+      <p class="menu-kicker">Discover</p>
+      <h1 class="menu-title">A FAMOSA</h1>
+      <div class="menu-divider">✦</div>
+      <p class="menu-subtag">XR HERITAGE EXPERIENCE</p>
+      <p class="menu-desc">Explore Melaka through Augmented Reality</p>
+    </div>
+
+    <div class="menu-footer">
+      <button id="start" class="btn-primary-heritage" type="button">
+        <span class="scan-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span>Start AR</span>
+        <span class="arrow-right">›</span>
+      </button>
+      <button id="help-open-btn" class="btn-secondary-heritage" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5M12 16.6v.1"/></svg>
+        <span>HELP &amp; INSTRUCTIONS</span>
+      </button>
+      <div class="menu-bottom-quote">A gateway to the past</div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: SCAN ================= -->
+  <section id="scan-stage" aria-label="Scan A Famosa">
+    <video id="scan-video" autoplay playsinline muted></video>
+    <input id="photo-upload" type="file" accept="image/png,image/jpeg,image/*" hidden>
+    <header id="scan-hud-top">
+      <button id="scan-back-btn" class="hud-circle-btn" type="button" aria-label="Back to Menu">‹</button>
+      <div class="hud-title-wrap">
+        <div class="hud-title-text">Scan A Famosa</div>
+        <div class="hud-sub-text">TARGET IMAGE RECOGNITION</div>
+      </div>
+      <button id="scan-help-btn" class="hud-circle-btn" type="button" aria-label="Help">?</button>
+    </header>
+    <div id="viewfinder" aria-hidden="true">
+      <div class="vf-corner vf-tl"></div><div class="vf-corner vf-tr"></div>
+      <div class="vf-corner vf-bl"></div><div class="vf-corner vf-br"></div>
+      <div class="scan-line"></div>
+    </div>
+    <div id="scan-bottom-bar">
+      <div class="scan-status-card">
+        <span id="scan-dot" class="banner-dot"></span>
+        <div>
+          <div id="scan-status-title">Point camera at an A Famosa picture</div>
+          <div id="scan-status-sub">Fit the whole picture inside the frame</div>
+        </div>
+      </div>
+      <div class="scan-actions-row">
+        <button id="scan-capture-btn" class="btn-scan-trigger" type="button">Scan Now</button>
+        <button id="scan-upload-btn" class="btn-scan-alt" type="button">Upload Photo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: 3D MODEL ================= -->
+  <section id="model-stage" aria-label="A Famosa 3D Model">
+    <canvas id="model-bg"></canvas>
+    <header id="model-hud-top">
+      <button id="model-exit-btn" class="hud-circle-btn" type="button" aria-label="Exit">✕</button>
+      <div class="hud-title-wrap">
+        <div class="hud-title-text">A Famosa</div>
+        <div class="hud-sub-text">360° 3D HERITAGE MODEL</div>
+      </div>
+      <button id="model-rescan-btn" class="hud-circle-btn" type="button" aria-label="Scan again">📷</button>
+    </header>
+
+    <div id="model-view">
+      <canvas id="model-gl-canvas"></canvas>
+      <div id="load-msg">Loading 3D model…</div>
+      <button class="hotspot-btn" type="button" data-id="1" title="Architecture">1</button>
+      <button class="hotspot-btn" type="button" data-id="2" title="History">2</button>
+      <button class="hotspot-btn" type="button" data-id="3" title="Historical development">3</button>
+      <div class="rotate-hint">DRAG TO ROTATE · PINCH TO ZOOM · TAP 1–3</div>
+    </div>
+
+    <div id="model-panel">
+      <div class="view-row">
+        <button class="view-btn" type="button" data-view="front">Front View</button>
+        <button class="view-btn" type="button" data-view="left">Left View</button>
+        <button class="view-btn" type="button" data-view="right">Right View</button>
+        <button class="view-btn" type="button" data-view="top">Top View</button>
+      </div>
+      <div class="zoom-row">
+        <span>−</span><input id="zoom-slider" type="range" min="0.6" max="2.4" step="0.02" value="1" aria-label="Zoom model"><span>+</span>
+      </div>
+      <div class="general-box">
+        <div class="general-head">
+          <h2>General Information</h2>
+          <button id="general-audio" class="audio-btn" type="button">▶ Listen</button>
+        </div>
+        <p id="general-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <aside id="info-card" aria-label="Hotspot information">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <div id="info-kicker" class="sheet-kicker"></div>
+        <h2 id="info-title"></h2>
+      </div>
+      <button id="info-close-btn" type="button" aria-label="Close information">✕</button>
+    </div>
+    <button id="info-audio" class="audio-btn" type="button">▶ Listen</button>
+    <div id="info-body"></div>
+  </aside>
+
+  <div id="status-toast"></div>
+  <div id="unlock-toast" role="status"></div>
+
+  <div id="help-modal" class="modal-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-icon">?</div>
+      <div class="dialog-kicker">Guide</div>
+      <h3 class="dialog-title">How to Experience</h3>
+      <ul class="help-list">
+        <li>Tap <strong>Start AR</strong> and point your camera at one of the <strong>5 reference A Famosa pictures</strong>.</li>
+        <li>No camera? Tap <strong>Upload Photo</strong> and choose one of the reference pictures.</li>
+        <li>Drag the model to turn it 360°, or use the <strong>Front, Left, Right, Top</strong> buttons.</li>
+        <li>Tap hotspots <strong>1, 2 and 3</strong>. Press <strong>▶ Listen</strong> to hear the text. Tap anywhere outside to close.</li>
+        <li>Explore and finish the quiz to earn <strong>points and badges</strong>.</li>
+      </ul>
+      <button id="help-close-btn" class="btn-dialog-solid" style="width:100%" type="button">GOT IT</button>
+    </div>
+  </div>
+
+  <div id="fail-modal" class="modal-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-icon">✕</div>
+      <div class="dialog-kicker">Unsuccessful</div>
+      <h3 class="dialog-title">Picture not recognised</h3>
+      <p class="dialog-text" id="fail-text"></p>
+      <button id="fail-close-btn" class="btn-dialog-solid" style="width:100%; position:relative; z-index:1" type="button">TRY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="exit-modal" class="modal-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-icon">?</div>
+      <div class="dialog-kicker">Before you go</div>
+      <h3 class="dialog-title">Test your knowledge?</h3>
+      <p class="dialog-text">Answer a short quiz about A Famosa and earn achievement points.</p>
+      <div class="dialog-actions">
+        <button id="exit-no-btn" class="btn-dialog-outline" type="button">NO, EXIT</button>
+        <button id="exit-yes-btn" class="btn-dialog-solid" type="button">YES, START QUIZ</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="quiz-screen" aria-label="Heritage Quiz">
+    <div class="quiz-topbar">
+      <button id="quiz-close-btn" class="quiz-close-btn" type="button" aria-label="Close quiz">✕</button>
+      <span class="quiz-header-title">Heritage quiz</span>
+      <span id="quiz-counter"></span>
+    </div>
+    <div class="quiz-progress-track"><div id="quiz-progress-fill"></div></div>
+    <div id="quiz-q-label"></div>
+    <h2 id="quiz-question"></h2>
+    <div id="quiz-options" class="quiz-options"></div>
+    <button id="quiz-next-btn" type="button" disabled>
+      <span id="quiz-next-label">Next question</span><span class="arrow-right">›</span>
+    </button>
+  </section>
+
+  <section id="result-screen" aria-label="Quiz Results">
+    <div class="result-body">
+      <div class="score-ring"><span id="score-num">0</span><span class="score-denom" id="score-denom"></span></div>
+      <div class="result-kicker">Journey complete</div>
+      <h2 class="result-title">History Explorer</h2>
+      <p id="result-desc"></p>
+      <div id="result-badges"></div>
+      <div class="result-actions">
+        <button id="result-achv-btn" class="btn-primary-heritage" type="button"><span>🏆 View achievements</span></button>
+        <button id="result-retry-btn" class="btn-secondary-heritage" type="button"><span>TRY THE QUIZ AGAIN</span></button>
+        <button id="result-menu-btn" class="btn-secondary-heritage" type="button"><span>MAIN MENU</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="achv-screen" aria-label="Achievements">
+    <div class="quiz-topbar">
+      <button id="achv-close-btn" class="quiz-close-btn" type="button" aria-label="Close achievements">✕</button>
+      <span class="quiz-header-title">Achievements</span>
+      <span style="width:38px"></span>
+    </div>
+    <div class="achv-points" id="achv-points">0</div>
+    <div class="achv-sub" id="achv-sub"></div>
+    <div id="badge-list"></div>
+    <button id="achv-quiz-btn" class="btn-secondary-heritage" type="button" style="margin-top:8px"><span>TAKE THE QUIZ</span></button>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+
+    // ================= PICTURE RECOGNITION (feature matching) =================
+    // Finds corner points in a picture and checks that they sit in the same places
+    // as in one of the reference pictures. Other pictures do not pass.
+    const Matcher = (() => {
+      let seed = 1234567;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const gauss = () => Math.max(-13, Math.min(13, Math.round(Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand()) * 6)));
+      const PAIRS = Array.from({ length: 256 }, () => [gauss(), gauss(), gauss(), gauss()]);
+      const ROT = Array.from({ length: 30 }, (_, k) => {
+        const a = (k / 30) * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a);
+        return PAIRS.map(([x1, y1, x2, y2]) => [
+          Math.round(c * x1 - s * y1), Math.round(s * x1 + c * y1),
+          Math.round(c * x2 - s * y2), Math.round(s * x2 + c * y2)]);
+      });
+      const CIRCLE = [[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2],[-1,-3]];
+      const BORDER = 20;
+
+      function grayAt(source, w, h) {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(source, 0, 0, w, h);
+        const d = ctx.getImageData(0, 0, w, h).data;
+        const g = new Uint8ClampedArray(w * h);
+        for (let i = 0; i < w * h; i++) g[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+        return g;
+      }
+
+      function blur(g, w, h) {
+        const tmp = new Float32Array(w * h), out = new Uint8ClampedArray(w * h);
+        for (let y = 0; y < h; y++) for (let x = 2; x < w - 2; x++) {
+          const i = y * w + x;
+          tmp[i] = (g[i - 2] + g[i - 1] + g[i] + g[i + 1] + g[i + 2]) / 5;
+        }
+        for (let y = 2; y < h - 2; y++) for (let x = 0; x < w; x++) {
+          const i = y * w + x;
+          out[i] = (tmp[i - 2 * w] + tmp[i - w] + tmp[i] + tmp[i + w] + tmp[i + 2 * w]) / 5;
+        }
+        return out;
+      }
+
+      function corners(g, w, h, limit) {
+        const score = new Float32Array(w * h), t = 14, off = CIRCLE.map(([x, y]) => y * w + x);
+        for (let y = BORDER; y < h - BORDER; y++) for (let x = BORDER; x < w - BORDER; x++) {
+          const i = y * w + x, p = g[i];
+          let bright = 0, dark = 0, found = false, sum = 0;
+          for (let k = 0; k < 25; k++) {
+            const q = g[i + off[k % 16]];
+            bright = q > p + t ? bright + 1 : 0;
+            dark = q < p - t ? dark + 1 : 0;
+            if (bright >= 9 || dark >= 9) { found = true; break; }
+          }
+          if (!found) continue;
+          for (let k = 0; k < 16; k++) sum += Math.max(0, Math.abs(g[i + off[k]] - p) - t);
+          score[i] = sum;
+        }
+        const pts = [];
+        for (let y = BORDER; y < h - BORDER; y++) for (let x = BORDER; x < w - BORDER; x++) {
+          const i = y * w + x, s = score[i];
+          if (s && s >= score[i - 1] && s > score[i + 1] && s >= score[i - w] && s > score[i + w] &&
+              s >= score[i - w - 1] && s > score[i + w + 1] && s >= score[i - w + 1] && s > score[i + w - 1]) pts.push({ x, y, s });
+        }
+        // spread points over the whole picture
+        const cells = new Map();
+        pts.sort((a, b) => b.s - a.s);
+        for (const p of pts) {
+          const key = ((p.y / 40) | 0) * 1000 + ((p.x / 40) | 0);
+          p.rank = cells.get(key) || 0;
+          cells.set(key, p.rank + 1);
+        }
+        return pts.sort((a, b) => a.rank - b.rank || b.s - a.s).slice(0, limit);
+      }
+
+      function describe(g, w, x, y) {
+        let mx = 0, my = 0;
+        for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) {
+          if (dx * dx + dy * dy > 144) continue;
+          const v = g[(y + dy) * w + x + dx];
+          mx += dx * v; my += dy * v;
+        }
+        const k = ((Math.round((Math.atan2(my, mx) / (2 * Math.PI)) * 30) % 30) + 30) % 30;
+        const d = new Int32Array(8), p = ROT[k];
+        for (let i = 0; i < 256; i++) {
+          const [x1, y1, x2, y2] = p[i];
+          if (g[(y + y1) * w + x + x1] < g[(y + y2) * w + x + x2]) d[i >> 5] |= 1 << (i & 31);
+        }
+        return d;
+      }
+
+      // Features of a picture (or of the centre part of a video frame)
+      function features(source, { maxSide, levels, perLevel, crop }) {
+        let sw = source.videoWidth || source.naturalWidth || source.width;
+        let sh = source.videoHeight || source.naturalHeight || source.height;
+        if (crop) {
+          const c = document.createElement('canvas');
+          c.width = crop.w; c.height = crop.h;
+          c.getContext('2d').drawImage(source, crop.x, crop.y, crop.w, crop.h, 0, 0, crop.w, crop.h);
+          source = c; sw = crop.w; sh = crop.h;
+        }
+        const base = maxSide / Math.max(sw, sh);
+        const list = [];
+        let width = 0, height = 0;
+        for (let l = 0; l < levels; l++) {
+          const s = base / Math.pow(1.3, l);
+          const w = Math.round(sw * s), h = Math.round(sh * s);
+          if (l === 0) { width = w; height = h; }
+          if (Math.min(w, h) < 2 * BORDER + 20) break;
+          const g = grayAt(source, w, h), smooth = blur(g, w, h);
+          for (const p of corners(g, w, h, Math.round(perLevel / Math.pow(1.3, l)))) {
+            list.push({ x: (p.x * width) / w, y: (p.y * height) / h, d: describe(smooth, w, p.x, p.y) });
+          }
+        }
+        return { list, width, height };
+      }
+
+      const bits = (v) => {
+        v -= (v >>> 1) & 0x55555555;
+        v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
+        return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+      };
+      function pairUp(query, ref) {
+        const out = [];
+        for (const q of query.list) {
+          let d1 = 999, d2 = 999, best = null;
+          for (const r of ref.list) {
+            let d = 0;
+            for (let i = 0; i < 8; i++) d += bits(q.d[i] ^ r.d[i]);
+            if (d < d1) {
+              if (best && Math.hypot(best.x - r.x, best.y - r.y) > 8) d2 = d1;
+              d1 = d; best = r;
+            } else if (d < d2 && Math.hypot(best.x - r.x, best.y - r.y) > 8) d2 = d;
+          }
+          if (best && d1 < 72 && d1 < 0.84 * d2) out.push({ a: best, b: q, d: d1 });
+        }
+        return out;
+      }
+
+      function homography(four) {
+        const M = [];
+        for (const { a, b } of four) {
+          M.push([a.x, a.y, 1, 0, 0, 0, -b.x * a.x, -b.x * a.y, b.x]);
+          M.push([0, 0, 0, a.x, a.y, 1, -b.y * a.x, -b.y * a.y, b.y]);
+        }
+        for (let c = 0; c < 8; c++) {
+          let p = c;
+          for (let r = c + 1; r < 8; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+          if (Math.abs(M[p][c]) < 1e-9) return null;
+          [M[c], M[p]] = [M[p], M[c]];
+          for (let r = 0; r < 8; r++) {
+            if (r === c) continue;
+            const f = M[r][c] / M[c][c];
+            for (let k = c; k < 9; k++) M[r][k] -= f * M[c][k];
+          }
+        }
+        return M.map((row, i) => row[8] / row[i]);
+      }
+      const project = (H, x, y) => {
+        const z = H[6] * x + H[7] * y + 1;
+        return { x: (H[0] * x + H[1] * y + H[2]) / z, y: (H[3] * x + H[4] * y + H[5]) / z, z };
+      };
+
+      // the reference outline must land as a sensible (convex, not mirrored) shape
+      function plausible(H, ref, query) {
+        const c = [[0, 0], [ref.width, 0], [ref.width, ref.height], [0, ref.height]].map(([x, y]) => project(H, x, y));
+        let area = 0;
+        for (let i = 0; i < 4; i++) {
+          const p = c[i], q = c[(i + 1) % 4], r = c[(i + 2) % 4];
+          if (p.z <= 0 || (q.x - p.x) * (r.y - q.y) - (q.y - p.y) * (r.x - q.x) <= 0) return false;
+          area += p.x * q.y - q.x * p.y;
+        }
+        const ratio = Math.abs(area / 2) / (query.width * query.height);
+        return ratio > 0.08 && ratio < 8;
+      }
+
+      function inliers(query, ref) {
+        const m = pairUp(query, ref).sort((a, b) => a.d - b.d);
+        if (m.length < 12) return 0;
+        let best = 0;
+        for (let it = 0; it < 2500; it++) {
+          const pool = it % 2 ? m.length : Math.min(m.length, 60);
+          const pick = new Set();
+          while (pick.size < 4) pick.add(Math.floor(Math.random() * pool));
+          const H = homography([...pick].map((i) => m[i]));
+          if (!H || !plausible(H, ref, query)) continue;
+          const used = [];
+          for (const { a, b } of m) {
+            const p = project(H, a.x, a.y);
+            if (Math.hypot(p.x - b.x, p.y - b.y) < 4.5 &&
+                !used.some((u) => Math.hypot(u.x - b.x, u.y - b.y) < 6)) used.push(b);
+          }
+          if (used.length > best) best = used.length;
+        }
+        return best;
+      }
+
+      const MIN_INLIERS = 16;
+      function match(source, refs, crop) {
+        const query = features(source, { maxSide: 520, levels: 3, perLevel: 350, crop });
+        let score = 0, name = '';
+        for (const ref of refs) {
+          const n = inliers(query, ref);
+          if (n > score) { score = n; name = ref.name; }
+          if (score >= MIN_INLIERS * 2) break;
+        }
+        return { matched: score >= MIN_INLIERS, score, name };
+      }
+
+      return {
+        prepare: (img, name) => ({ ...features(img, { maxSide: 520, levels: 6, perLevel: 300 }), name }),
+        match,
+      };
+    })();
+
+    // ================= SETTINGS YOU CAN EDIT =================
+    const REF_COUNT = 5;                 // pic_ref1 ... pic_ref5 (.png .jpg .jpeg) in assets/
+    const MODEL_PATHS = ['./assets/3D.obj', './3D.obj'];
+    const MODEL_ROTATION = { x: 0, y: 0, z: 0 };   // degrees; if your own 3D.obj lies flat try x: -90
+
+    const GENERAL_INFO = 'A Famosa is a Portuguese fortress in Melaka, Malaysia, begun in 1511. Its surviving gateway, Porta de Santiago, stands at the foot of St. Paul’s Hill and is one of the best-known historical landmarks in the country.';
+
+    const HOTSPOTS = {
+      1: {
+        title: 'Architecture of A Famosa',
+        paragraphs: [
+          'A Famosa was built using stone and featured strong defensive walls, towers and bastions. The original fortress included four main towers, residential buildings and military facilities.',
+          'Its architecture reflected Portuguese military engineering, with thick walls and defensive structures designed to protect the settlement from enemy attacks.',
+          'Today, Porta de Santiago remains as an example of the fortress’s historical European architectural style.',
+        ],
+      },
+      2: {
+        title: 'History of A Famosa',
+        paragraphs: [
+          'A Famosa was constructed by the Portuguese after they conquered Melaka in 1511 under the leadership of Afonso de Albuquerque.',
+          'The fortress served as a military stronghold and administrative centre. In 1641, the Dutch defeated the Portuguese and took control of Melaka. They later renovated the fortress.',
+          'During British rule, most of the fortress was demolished. Only Porta de Santiago survived as a major visible remnant of the original structure.',
+        ],
+      },
+      3: {
+        title: 'Historical Development of A Famosa',
+        timeline: [
+          ['1511', 'Portuguese Conquest', 'The Portuguese conquered Melaka and began constructing A Famosa.'],
+          ['1641', 'Dutch Occupation', 'The Dutch defeated the Portuguese and took control of Melaka.'],
+          ['1670', 'Dutch Renovation', 'The Dutch renovated the fortress gateway, leaving the ANNO 1670 inscription.'],
+          ['1806–1807', 'British Demolition', 'Most of the original fortress was demolished during the British period.'],
+          ['2008', 'UNESCO Recognition', 'Melaka was recognised as a UNESCO World Heritage Site together with George Town.'],
+          ['Present Day', 'Historical Landmark', 'Porta de Santiago remains an important heritage attraction in Melaka.'],
+        ],
+      },
+    };
+
+    const QUIZ_QUESTIONS = [
+      { q: 'In which year did the Portuguese begin building A Famosa?', options: ['1405', '1511', '1641', '1807'], correct: 1 },
+      { q: 'Who took control of Melaka in 1641?', options: ['The British', 'The Dutch', 'The Japanese', 'The Spanish'], correct: 1 },
+      { q: 'Which part of the fortress still stands today?', options: ['Porta de Santiago', 'All four towers', 'The barracks', 'The whole outer wall'], correct: 0 },
+      { q: 'In which year was Melaka recognised by UNESCO?', options: ['1670', '1957', '1998', '2008'], correct: 3 },
+    ];
+
+    const BADGES = [
+      { id: 'scan', icon: '📸', name: 'First Discovery', desc: 'Scan or upload an A Famosa picture', pts: 20 },
+      { id: 'spin', icon: '🔄', name: '360° Explorer', desc: 'Turn the model a full circle by hand', pts: 20 },
+      { id: 'views', icon: '🧭', name: 'Every Angle', desc: 'Try Front, Left, Right and Top views', pts: 20 },
+      { id: 'hot1', icon: '🏛️', name: 'Architect’s Eye', desc: 'Open hotspot 1: Architecture', pts: 10 },
+      { id: 'hot2', icon: '📜', name: 'History Keeper', desc: 'Open hotspot 2: History', pts: 10 },
+      { id: 'hot3', icon: '⏳', name: 'Time Traveller', desc: 'Open hotspot 3: Timeline', pts: 10 },
+      { id: 'listen', icon: '🔊', name: 'Good Listener', desc: 'Play an audio guide', pts: 10 },
+      { id: 'quiz', icon: '✏️', name: 'Quiz Finisher', desc: 'Complete the heritage quiz', pts: 30 },
+      { id: 'perfect', icon: '👑', name: 'Melaka Master', desc: 'Answer every quiz question correctly', pts: 50 },
+    ];
+
+    // ================= BASICS =================
+    const $ = (id) => document.getElementById(id);
+    const mainMenu = $('main-menu'), scanStage = $('scan-stage'), modelStage = $('model-stage');
+    const scanVideo = $('scan-video'), photoUpload = $('photo-upload'), infoCard = $('info-card');
+    const hotspotEls = [...document.querySelectorAll('.hotspot-btn')];
+    let currentScreen = 'menu';
+
+    let toastTimer;
+    function showToast(msg) {
+      $('status-toast').textContent = msg;
+      $('status-toast').style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => ($('status-toast').style.display = 'none'), 3600);
+    }
+
+    // ================= ACHIEVEMENTS =================
+    const STORE = 'afamosa-achievements';
+    let unlocked = new Set();
+    try { unlocked = new Set(JSON.parse(localStorage.getItem(STORE) || '[]')); } catch (e) { /* private mode */ }
+    const points = () => BADGES.filter((b) => unlocked.has(b.id)).reduce((s, b) => s + b.pts, 0);
+    const unlockQueue = [];
+    let unlockBusy = false;
+
+    function unlock(id) {
+      if (unlocked.has(id)) return;
+      unlocked.add(id);
+      try { localStorage.setItem(STORE, JSON.stringify([...unlocked])); } catch (e) { /* private mode */ }
+      unlockQueue.push(BADGES.find((b) => b.id === id));
+      renderAchievements();
+      nextUnlockToast();
+    }
+    function nextUnlockToast() {
+      if (unlockBusy || !unlockQueue.length) return;
+      unlockBusy = true;
+      const b = unlockQueue.shift();
+      $('unlock-toast').textContent = `${b.icon} Badge unlocked: ${b.name}  +${b.pts} pts`;
+      $('unlock-toast').style.display = 'block';
+      setTimeout(() => {
+        $('unlock-toast').style.display = 'none';
+        unlockBusy = false;
+        nextUnlockToast();
+      }, 2200);
+    }
+    function renderAchievements() {
+      const total = BADGES.reduce((s, b) => s + b.pts, 0);
+      $('menu-points').textContent = `${points()} pts`;
+      $('achv-points').textContent = points();
+      $('achv-sub').textContent = `of ${total} points · ${unlocked.size} of ${BADGES.length} badges`;
+      $('badge-list').innerHTML = BADGES.map((b) => `
+        <div class="badge ${unlocked.has(b.id) ? 'unlocked' : ''}">
+          <div class="badge-icon">${b.icon}</div>
+          <div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div></div>
+          <div class="badge-pts">${unlocked.has(b.id) ? '✓' : ''} ${b.pts} pts</div>
+        </div>`).join('');
+    }
+
+    // ================= VOICE READING =================
+    let speakToken = 0, speakingBtn = null;
+    function stopSpeaking() {
+      speakToken++;
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (speakingBtn) { speakingBtn.textContent = '▶ Listen'; speakingBtn.classList.remove('playing'); speakingBtn = null; }
+    }
+    function toggleSpeech(btn, text) {
+      if (speakingBtn === btn) return stopSpeaking();
+      stopSpeaking();
+      if (!('speechSynthesis' in window)) return showToast('Voice reading is not supported in this browser.');
+      const token = speakToken;
+      // one sentence at a time, so long text is not cut off on phones
+      const parts = text.match(/[^.!?]+[.!?]*/g) || [text];
+      speakingBtn = btn;
+      btn.textContent = '■ Stop';
+      btn.classList.add('playing');
+      let i = 0;
+      const next = () => {
+        if (token !== speakToken) return;
+        if (i >= parts.length) return stopSpeaking();
+        const u = new SpeechSynthesisUtterance(parts[i++].trim());
+        u.lang = 'en-GB';
+        u.rate = 0.95;
+        u.onstart = () => unlock('listen');
+        u.onend = next;
+        u.onerror = () => { if (token === speakToken) { stopSpeaking(); showToast('Could not play the voice on this device.'); } };
+        window.currentUtterance = u;   // keeps Chrome from dropping the event
+        speechSynthesis.speak(u);
+      };
+      next();
+    }
+
+    // ================= REFERENCE PICTURES =================
+    const loadImage = (src) => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+    async function loadReference(n) {
+      for (const dir of ['./assets/', './']) {
+        for (const ext of ['jpg', 'png', 'jpeg', 'JPG', 'PNG']) {
+          try {
+            const img = await loadImage(`${dir}pic_ref${n}.${ext}`);
+            if (n === 1) $('home-afamosa-photo').src = img.src;
+            return Matcher.prepare(img, `pic_ref${n}`);
+          } catch (e) { /* try the next name */ }
+        }
+      }
+      return null;
+    }
+    let references = [];
+    const referencesReady = Promise.all(Array.from({ length: REF_COUNT }, (_, i) => loadReference(i + 1)))
+      .then((list) => {
+        references = list.filter(Boolean);
+        console.info(`Reference pictures loaded: ${references.length}/${REF_COUNT}`, references.map((r) => r.name));
+      });
+
+    // ================= SCREENS =================
+    function hideAll() {
+      stopSpeaking();
+      closeInfoCard();
+      for (const el of [mainMenu, scanStage, modelStage, $('quiz-screen'), $('result-screen'), $('achv-screen'), $('exit-modal'), $('fail-modal')]) el.style.display = 'none';
+    }
+    function showMainMenu() {
+      hideAll();
+      stopCamera();
+      currentScreen = 'menu';
+      mainMenu.style.display = 'flex';
+    }
+
+    // ================= CAMERA SCAN =================
+    let mediaStream = null, scanTimer = null, cameraRequest = 0;
+    function setStatus(title, sub, state = '') {
+      $('scan-status-title').textContent = title;
+      $('scan-status-sub').textContent = sub;
+      $('scan-dot').className = `banner-dot ${state}`;
+      $('viewfinder').classList.toggle('matched', state === 'detected');
+    }
+
+    async function openScanStage() {
+      hideAll();
+      stopCamera();
+      currentScreen = 'scan';
+      scanStage.style.display = 'flex';
+      setStatus('Starting camera…', 'Please allow camera access');
+      const request = ++cameraRequest;
+      let stream = null;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false });
+      } catch (err) {
+        if (request === cameraRequest) setStatus('Camera not available', 'Tap "Upload Photo" and choose an A Famosa reference picture', 'error');
+        return;
+      }
+      if (request !== cameraRequest || currentScreen !== 'scan') return stream.getTracks().forEach((t) => t.stop());
+      mediaStream = stream;
+      scanVideo.srcObject = stream;
+      scanVideo.style.display = 'block';
+      await scanVideo.play().catch(() => {});
+      await referencesReady;
+      if (request !== cameraRequest) return;
+      setStatus('Point camera at an A Famosa picture', 'Fit the whole picture inside the frame');
+      let misses = 0;
+      const tick = () => {
+        if (request !== cameraRequest) return;
+        const busy = $('help-modal').style.display === 'flex' || $('fail-modal').style.display === 'flex';
+        if (!busy && scanVideo.readyState >= 2) {
+          const res = matchFrame();
+          if (res.matched) return onRecognised(scanVideo);
+          if (++misses >= 8) setStatus('Not recognised yet', 'Only the A Famosa reference pictures work. Hold steady and avoid glare.', 'error');
+        }
+        scanTimer = setTimeout(tick, 500);
+      };
+      scanTimer = setTimeout(tick, 500);
+    }
+
+    // look only at the part of the camera picture that surrounds the frame on screen
+    function matchFrame() {
+      const vw = scanVideo.videoWidth, vh = scanVideo.videoHeight;
+      const scale = Math.max(scanVideo.clientWidth / vw, scanVideo.clientHeight / vh) || 1;
+      const box = $('viewfinder').getBoundingClientRect();
+      const w = Math.round(Math.min(vw, (box.width * 1.2) / scale));
+      const h = Math.round(Math.min(vh, (box.height * 1.35) / scale));
+      return Matcher.match(scanVideo, references, { x: (vw - w) >> 1, y: (vh - h) >> 1, w, h });
+    }
+
+    function stopCamera() {
+      cameraRequest++;
+      clearTimeout(scanTimer);
+      if (mediaStream) mediaStream.getTracks().forEach((t) => t.stop());
+      mediaStream = null;
+      scanVideo.srcObject = null;
+      scanVideo.style.display = 'none';
+    }
+
+    function showFail(text) {
+      setStatus('Unsuccessful', 'Picture not recognised', 'error');
+      $('fail-text').textContent = text;
+      $('fail-modal').style.display = 'flex';
+    }
+    const NOT_MATCHED = 'This is not one of the A Famosa reference pictures, so the 3D model cannot be shown.';
+
+    function onRecognised(source) {
+      const w = source.videoWidth || source.naturalWidth, h = source.videoHeight || source.naturalHeight;
+      const bg = $('model-bg');
+      const k = Math.min(1, 1200 / Math.max(w, h));
+      bg.width = w * k; bg.height = h * k;
+      bg.getContext('2d').drawImage(source, 0, 0, bg.width, bg.height);
+      setStatus('A Famosa recognised!', 'Opening the 3D model…', 'detected');
+      stopCamera();
+      unlock('scan');
+      openModelStage();
+    }
+
+    async function handleScanNow() {
+      if (!mediaStream || scanVideo.readyState < 2) return showToast('Camera is not active. Use "Upload Photo" instead.');
+      await referencesReady;
+      if (matchFrame().matched) onRecognised(scanVideo);
+      else showFail(NOT_MATCHED);
+    }
+
+    photoUpload.addEventListener('change', async () => {
+      const file = photoUpload.files[0];
+      photoUpload.value = '';
+      if (!file) return;
+      setStatus('Checking your picture…', 'Please wait');
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await loadImage(url);
+        await referencesReady;
+        await new Promise((r) => setTimeout(r, 60));   // let the message appear first
+        if (currentScreen !== 'scan') return;
+        if (!references.length) return showFail('No reference pictures were found. Check that pic_ref1 to pic_ref5 are in the assets folder.');
+        if (Matcher.match(img, references).matched) onRecognised(img);
+        else showFail(NOT_MATCHED);
+      } catch (e) {
+        showFail('This file could not be opened. Please use a PNG or JPEG picture.');
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    });
+
+    // ================= 3D MODEL =================
+    const glCanvas = $('model-gl-canvas'), view = $('model-view'), zoomSlider = $('zoom-slider');
+    const VIEWS = { front: { yaw: 0, pitch: 0.08 }, left: { yaw: Math.PI / 2, pitch: 0.08 }, right: { yaw: -Math.PI / 2, pitch: 0.08 }, top: { yaw: 0, pitch: Math.PI / 2 } };
+    let renderer = null, scene, camera, pivot, hotspotAnchors = [], modelRadius = 1, modelMeshes = [];
+    let yaw = 0, pitch = 0.08, zoom = 1, target = null, turned = 0, modelLoading = false, frameCount = 0;
+    const viewsSeen = new Set();
+    const raycaster = new THREE.Raycaster();
+
+    function initThree() {
+      renderer = new THREE.WebGLRenderer({ canvas: glCanvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+      scene.add(new THREE.HemisphereLight(0xfff8ee, 0x5a4a3a, 2.0));
+      const sun = new THREE.DirectionalLight(0xfff0dc, 1.6);
+      sun.position.set(-2, 4, 5);
+      scene.add(sun);
+      pivot = new THREE.Group();
+      scene.add(pivot);
+      new ResizeObserver(resizeThree).observe(view);
+    }
+    function resizeThree() {
+      const w = view.clientWidth, h = view.clientHeight;
+      if (!renderer || !w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      // keep the whole model visible at every angle
+      const half = THREE.MathUtils.degToRad(camera.fov / 2);
+      const fit = Math.min(half, Math.atan(Math.tan(half) * camera.aspect));
+      camera.position.set(0, 0, (modelRadius / Math.sin(fit)) * 0.98);
+      camera.updateProjectionMatrix();
+    }
+
+    function loadModel(pathIndex = 0) {
+      modelLoading = true;
+      $('load-msg').style.display = 'flex';
+      new OBJLoader().load(MODEL_PATHS[pathIndex], (obj) => {
+        obj.rotation.set(...['x', 'y', 'z'].map((a) => THREE.MathUtils.degToRad(MODEL_ROTATION[a])));
+        obj.traverse((child) => {
+          if (!child.isMesh) return;
+          const coloured = !!child.geometry.attributes.color;
+          child.material = new THREE.MeshStandardMaterial({ color: coloured ? 0xffffff : 0xb88a62, vertexColors: coloured, roughness: 0.85, side: THREE.DoubleSide });
+          if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals();
+          modelMeshes.push(child);
+        });
+        const wrap = new THREE.Group();
+        wrap.add(obj);
+        const box = new THREE.Box3().setFromObject(wrap);
+        const size = box.getSize(new THREE.Vector3());
+        const s = 2 / (Math.max(size.x, size.y, size.z) || 1);
+        wrap.scale.setScalar(s);
+        wrap.position.copy(box.getCenter(new THREE.Vector3())).multiplyScalar(-s);
+        pivot.add(wrap);
+        modelRadius = Math.max(0.8, size.multiplyScalar(s).length() / 2 * 0.88);
+        placeHotspots(size);
+        modelLoading = false;
+        $('load-msg').style.display = 'none';
+        resizeThree();
+      }, (e) => {
+        if (e.total) $('load-msg').textContent = `Loading 3D model… ${Math.round((e.loaded / e.total) * 100)}%`;
+      }, () => {
+        if (pathIndex + 1 < MODEL_PATHS.length) return loadModel(pathIndex + 1);
+        modelLoading = false;
+        $('load-msg').textContent = 'The 3D model (assets/3D.obj) could not be loaded. Check the file name and reload.';
+      });
+    }
+
+    // put each hotspot on the model surface: aim at a spot and take the first thing hit
+    function placeHotspots(size) {
+      pivot.rotation.set(0, 0, 0);
+      pivot.scale.setScalar(1);
+      pivot.updateMatrixWorld(true);
+      // [x, y] as a fraction of model size, seen from the front
+      hotspotAnchors = [[0.1, 0.17], [-0.0, -0.22], [-0.31, -0.02]].map(([fx, fy]) => {
+        const p = new THREE.Vector3(fx * size.x, fy * size.y, 50);
+        raycaster.set(p, new THREE.Vector3(0, 0, -1));
+        const hit = raycaster.intersectObjects(modelMeshes, false)[0];
+        const anchor = new THREE.Object3D();
+        anchor.position.set(p.x, p.y, (hit ? hit.point.z : size.z / 2) + 0.04);
+        pivot.add(anchor);
+        return anchor;
+      });
+    }
+
+    const tmp = new THREE.Vector3(), dir = new THREE.Vector3();
+    function animate() {
+      if (currentScreen !== 'model') return;
+      requestAnimationFrame(animate);
+      if (target) {
+        yaw += Math.atan2(Math.sin(target.yaw - yaw), Math.cos(target.yaw - yaw)) * 0.16;
+        pitch += (target.pitch - pitch) * 0.16;
+        if (Math.abs(Math.sin(target.yaw - yaw)) < 0.002 && Math.abs(target.pitch - pitch) < 0.002) target = null;
+      }
+      pivot.rotation.set(pitch, yaw, 0, 'XYZ');
+      pivot.scale.setScalar(zoom);
+      pivot.updateMatrixWorld(true);
+      renderer.render(scene, camera);
+
+      const checkHidden = frameCount++ % 8 === 0;
+      hotspotEls.forEach((el, i) => {
+        const anchor = hotspotAnchors[i];
+        if (!anchor) return (el.style.display = 'none');
+        anchor.getWorldPosition(tmp);
+        if (checkHidden) {
+          dir.copy(tmp).sub(camera.position);
+          const dist = dir.length();
+          raycaster.set(camera.position, dir.normalize());
+          const hit = raycaster.intersectObjects(modelMeshes, false)[0];
+          el.classList.toggle('behind', !!hit && hit.distance < dist - 0.08 * zoom);
+        }
+        tmp.project(camera);
+        const x = Math.max(18, Math.min(view.clientWidth - 18, ((tmp.x + 1) / 2) * view.clientWidth));
+        const y = Math.max(18, Math.min(view.clientHeight - 18, ((1 - tmp.y) / 2) * view.clientHeight));
+        el.style.display = 'flex';
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    }
+
+    function openModelStage() {
+      hideAll();
+      currentScreen = 'model';
+      modelStage.style.display = 'flex';
+      try {
+        if (!renderer) initThree();
+      } catch (e) {
+        $('load-msg').textContent = '3D graphics are not available on this device.';
+        return;
+      }
+      setView('front', false);
+      zoom = 1; zoomSlider.value = 1;
+      yaw = VIEWS.front.yaw; pitch = VIEWS.front.pitch; target = null;
+      resizeThree();
+      if (!modelMeshes.length && !modelLoading) loadModel();
+      requestAnimationFrame(animate);
+    }
+
+    function setView(name, byUser = true) {
+      document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
+      if (!byUser) return;
+      target = VIEWS[name];
+      viewsSeen.add(name);
+      if (viewsSeen.size === 4) unlock('views');
+    }
+
+    // drag to turn (360°), pinch or wheel to zoom
+    const pointers = new Map();
+    let pinchStart = 0, pinchZoom = 1;
+    const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    const setZoom = (z) => { zoom = Math.max(0.6, Math.min(2.4, z)); zoomSlider.value = zoom; };
+    glCanvas.addEventListener('pointerdown', (e) => {
+      glCanvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) { pinchStart = spread(); pinchZoom = zoom; }
+    });
+    glCanvas.addEventListener('pointermove', (e) => {
+      const last = pointers.get(e.pointerId);
+      if (!last) return;
+      const dx = e.clientX - last.x, dy = e.clientY - last.y;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) return setZoom(pinchZoom * (spread() / (pinchStart || 1)));
+      target = null;
+      yaw += dx * 0.01;
+      pitch = Math.max(-0.5, Math.min(Math.PI / 2, pitch + dy * 0.007));
+      turned += Math.abs(dx * 0.01);
+      if (turned >= Math.PI * 2) unlock('spin');
+      if (Math.abs(dx) + Math.abs(dy) > 1) setView('', false);
+    });
+    for (const type of ['pointerup', 'pointercancel']) glCanvas.addEventListener(type, (e) => pointers.delete(e.pointerId));
+    glCanvas.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(zoom - e.deltaY * 0.0012); }, { passive: false });
+    zoomSlider.addEventListener('input', () => setZoom(Number(zoomSlider.value)));
+    document.querySelectorAll('.view-btn').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+
+    // ================= HOTSPOT CARD =================
+    let openHotspot = 0;
+    function openInfoCard(id) {
+      const info = HOTSPOTS[id];
+      stopSpeaking();
+      openHotspot = id;
+      $('info-kicker').textContent = `HOTSPOT ${id}`;
+      $('info-title').textContent = info.title;
+      $('info-body').innerHTML = info.timeline
+        ? `<div class="timeline">${info.timeline.map(([y, n, t]) => `<div class="tl-item"><div class="tl-year">${y}</div><div class="tl-name">${n}</div><div class="tl-text">${t}</div></div>`).join('')}</div><div class="tl-hint">Swipe sideways →</div>`
+        : info.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      infoCard.style.display = 'flex';
+      infoCard.scrollTop = 0;
+      hotspotEls.forEach((el) => el.classList.toggle('active', Number(el.dataset.id) === id));
+      unlock(`hot${id}`);
+    }
+    function closeInfoCard() {
+      if (!openHotspot) return;
+      stopSpeaking();
+      openHotspot = 0;
+      infoCard.style.display = 'none';
+      hotspotEls.forEach((el) => el.classList.remove('active'));
+    }
+    const speechText = (id) => {
+      const h = HOTSPOTS[id];
+      const body = h.timeline ? h.timeline.map(([y, n, t]) => `${y.replace('–', ' to ')}, ${n}. ${t}`).join(' ') : h.paragraphs.join(' ');
+      return `${h.title}. ${body}`;
+    };
+    hotspotEls.forEach((el) => el.addEventListener('click', () => openInfoCard(Number(el.dataset.id))));
+    $('info-close-btn').addEventListener('click', closeInfoCard);
+    $('info-audio').addEventListener('click', () => toggleSpeech($('info-audio'), speechText(openHotspot)));
+    $('general-audio').addEventListener('click', () => toggleSpeech($('general-audio'), `General information. ${GENERAL_INFO}`));
+
+    // tap anywhere outside the card closes it
+    let swallowClick = false;
+    document.addEventListener('pointerdown', (e) => {
+      swallowClick = false;
+      if (!openHotspot || infoCard.contains(e.target) || e.target.closest('.hotspot-btn')) return;
+      closeInfoCard();
+      swallowClick = true;   // that tap only closes the card
+    }, true);
+    document.addEventListener('click', (e) => {
+      if (swallowClick) { e.stopPropagation(); swallowClick = false; }
+    }, true);
+
+    // ================= QUIZ =================
+    let quizIndex = 0, selectedOption = null, quizScore = 0;
+    function startQuiz() {
+      hideAll();
+      stopCamera();
+      currentScreen = 'quiz';
+      quizIndex = 0; quizScore = 0;
+      renderQuestion();
+      $('quiz-screen').style.display = 'flex';
+    }
+    function renderQuestion() {
+      const item = QUIZ_QUESTIONS[quizIndex], total = QUIZ_QUESTIONS.length, next = $('quiz-next-btn');
+      selectedOption = null;
+      $('quiz-counter').textContent = `${quizIndex + 1} / ${total}`;
+      $('quiz-progress-fill').style.width = `${((quizIndex + 1) / total) * 100}%`;
+      $('quiz-q-label').textContent = `Question ${quizIndex + 1}`;
+      $('quiz-question').textContent = item.q;
+      $('quiz-next-label').textContent = quizIndex === total - 1 ? 'Finish quiz' : 'Next question';
+      next.disabled = true;
+      next.classList.remove('ready');
+      $('quiz-options').innerHTML = '';
+      item.options.forEach((text, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.innerHTML = `<span class="opt-letter">${'ABCD'[i]}</span><span>${text}</span>`;
+        btn.addEventListener('click', () => {
+          selectedOption = i;
+          [...$('quiz-options').children].forEach((el) => el.classList.toggle('selected', el === btn));
+          next.disabled = false;
+          next.classList.add('ready');
+        });
+        $('quiz-options').appendChild(btn);
+      });
+    }
+    function advanceQuiz() {
+      if (selectedOption === null) return;
+      if (selectedOption === QUIZ_QUESTIONS[quizIndex].correct) quizScore++;
+      if (++quizIndex < QUIZ_QUESTIONS.length) return renderQuestion();
+      unlock('quiz');
+      if (quizScore === QUIZ_QUESTIONS.length) unlock('perfect');
+      $('quiz-screen').style.display = 'none';
+      $('score-num').textContent = quizScore;
+      $('score-denom').textContent = `/${QUIZ_QUESTIONS.length}`;
+      $('result-desc').textContent = `You scored ${quizScore} out of ${QUIZ_QUESTIONS.length}. Every visit keeps A Famosa’s story alive.`;
+      $('result-badges').textContent = `🏆 ${points()} points · ${unlocked.size}/${BADGES.length} badges`;
+      $('result-screen').style.display = 'flex';
+    }
+    function showAchievements() {
+      hideAll();
+      currentScreen = 'achievements';
+      $('achv-screen').style.display = 'flex';
+      $('achv-screen').scrollTop = 0;
+    }
+
+    // ================= BUTTONS =================
+    const on = (id, fn) => $(id).addEventListener('click', fn);
+    on('start', openScanStage);
+    on('help-open-btn', () => ($('help-modal').style.display = 'flex'));
+    on('scan-help-btn', () => ($('help-modal').style.display = 'flex'));
+    on('help-close-btn', () => ($('help-modal').style.display = 'none'));
+    on('scan-back-btn', showMainMenu);
+    on('scan-capture-btn', handleScanNow);
+    on('scan-upload-btn', () => photoUpload.click());
+    on('fail-close-btn', () => {
+      $('fail-modal').style.display = 'none';
+      if (mediaStream) openScanStage();
+      else setStatus('Try another picture', 'Choose one of the A Famosa reference pictures');
+    });
+    on('model-rescan-btn', openScanStage);
+    on('model-exit-btn', () => { stopSpeaking(); $('exit-modal').style.display = 'flex'; });
+    on('exit-no-btn', showMainMenu);
+    on('exit-yes-btn', startQuiz);
+    on('quiz-close-btn', showMainMenu);
+    on('quiz-next-btn', advanceQuiz);
+    on('result-menu-btn', showMainMenu);
+    on('result-retry-btn', startQuiz);
+    on('result-achv-btn', showAchievements);
+    on('achv-open-btn', showAchievements);
+    on('achv-close-btn', showMainMenu);
+    on('achv-quiz-btn', startQuiz);
+    window.addEventListener('pagehide', stopSpeaking);
+
+    $('general-text').textContent = GENERAL_INFO;
+    renderAchievements();
+  </script>
+</body>
+</html>
